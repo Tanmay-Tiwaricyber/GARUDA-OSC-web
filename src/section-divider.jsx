@@ -51,10 +51,18 @@ const dividerConfigs = {
   },
 };
 
+const ART_DIMENSIONS = {
+  "buddy-road": [1792, 557],
+  "loop-climber": [665, 414],
+  terminal: [948, 865],
+  "garuda-fly": [790, 727],
+};
+
 export default function SectionDivider({ variant = "hello", note, compact = false }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const cfg = dividerConfigs[variant] || dividerConfigs.hello;
   const patternId = `scallop-${variant}-${uid}`;
+  const dims = cfg.art ? ART_DIMENSIONS[cfg.art] : null;
 
   return (
     <div
@@ -92,8 +100,10 @@ export default function SectionDivider({ variant = "hello", note, compact = fals
         <div className={`divider-scene scene-${cfg.side} scene-art-${cfg.art}`}>
           <img
             src={`/images/illustrations/${cfg.art}.webp`}
+            width={dims ? dims[0] : undefined}
+            height={dims ? dims[1] : undefined}
             alt=""
-            loading="lazy"
+            decoding="async"
             draggable="false"
           />
         </div>
