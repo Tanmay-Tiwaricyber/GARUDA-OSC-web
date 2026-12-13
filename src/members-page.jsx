@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -239,6 +239,7 @@ function JoinMembersModal({ isOpen, onClose, onAdded, nextNumber }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [mintedMember, setMintedMember] = useState(null);
+  const nameInputRef = useRef(null);
 
   useEffect(() => {
     if (!isOpen) {
@@ -246,11 +247,17 @@ function JoinMembersModal({ isOpen, onClose, onAdded, nextNumber }) {
       setError("");
       return undefined;
     }
+    const focusTimer = setTimeout(() => {
+      if (nameInputRef.current) nameInputRef.current.focus();
+    }, 60);
     const onKey = e => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      clearTimeout(focusTimer);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -453,6 +460,7 @@ function JoinMembersModal({ isOpen, onClose, onAdded, nextNumber }) {
                 Full Name <em>*</em>
               </span>
               <input
+                ref={nameInputRef}
                 type="text"
                 placeholder="e.g. Aarav Mishra"
                 value={name}
@@ -603,15 +611,35 @@ function JoinMembersModal({ isOpen, onClose, onAdded, nextNumber }) {
   );
 }
 
-export function MembersPage({ onNavigate }) {
+export function MembersPage({ onNavigate, openFormSignal = 0 }) {
   const [members, setMembers] = useState([]);
   const [isLiveSynced, setIsLiveSynced] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTrack, setActiveTrack] = useState("All");
   const [onlyWithGithub, setOnlyWithGithub] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState(() => {
+    if (openFormSignal > 0) return true;
+    const hash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+    const params = new URLSearchParams(window.location.search || "");
+    return hash === "join" || hash === "join-form" || hash === "membership" || params.has("join");
+  });
   const [justAdded, setJustAdded] = useState(null);
   const voterId = useMemo(() => getVoterId(), []);
+
+  useEffect(() => {
+    if (openFormSignal > 0) {
+      setModalOpen(true);
+    }
+  }, [openFormSignal]);
+
+  function handleCloseModal() {
+    setModalOpen(false);
+    const hash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+    const params = new URLSearchParams(window.location.search || "");
+    if (hash === "join" || hash === "join-form" || hash === "membership" || params.has("join")) {
+      window.history.replaceState({}, "", "/members");
+    }
+  }
 
   useEffect(() => {
     const unsub = subscribeMembers(list => {
@@ -964,7 +992,7 @@ export function MembersPage({ onNavigate }) {
 
       <JoinMembersModal
         isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
+        onClose={handleCloseModal}
         onAdded={created => setJustAdded(created)}
         nextNumber={members.length + 1}
       />
