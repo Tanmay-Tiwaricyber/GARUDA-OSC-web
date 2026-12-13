@@ -627,7 +627,11 @@ export function NotesHubPage({ onNavigate }) {
           </button>
 
           <div className="hero-eyebrow">
+<<<<<<< HEAD
             <i /> GARUDA CLUB · OPEN SOURCE / BEGINNER TO ADVANCED VAULT
+=======
+            <i /> GARUDA CLUB · MIPS KANPUR / BEGINNER TO ADVANCED VAULT
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
           </div>
           <h1>
             Field notes for <br />
@@ -832,7 +836,11 @@ export function NotesHubPage({ onNavigate }) {
           <aside className="note-contribute-banner">
             <div className="note-contribute-copy">
               <span className="note-track-badge note-badge-muted">
+<<<<<<< HEAD
                 <GitBranch size={13} /> OPEN SOURCE LEARNING VAULT · STUDENT COMMUNITY
+=======
+                <GitBranch size={13} /> OPEN SOURCE LEARNING VAULT · MIPS KANPUR
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
               </span>
               <h3>
                 Want to contribute the <span>next handbook?</span>

@@ -38,12 +38,21 @@ Compiled C runs close to bare metal.`,
     ],
     mistake: "Forgetting the semicolon (;) at the end of a statement or writing print() instead of printf() — always compile with gcc -Wall so the compiler points straight to the exact line!",
     practice: {
+<<<<<<< HEAD
       prompt: "Write a complete C main() program that prints your name on line 1 and 'Garuda Club' on line 2.",
       solution: String.raw`#include <stdio.h>
 
 int main(void) {
     printf("Tanmay Tiwari\n");
     printf("Garuda Club\n");
+=======
+      prompt: "Write a complete C main() program that prints your name on line 1 and 'MIPS Kanpur' on line 2.",
+      solution: `#include <stdio.h>
+
+int main(void) {
+    printf("Tanmay Tiwari\\n");
+    printf("MIPS Kanpur\\n");
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
     return 0;
 }`,
     },
@@ -367,6 +376,7 @@ Equals 'Garuda'? Yes`,
     ],
     mistake: "Comparing strings with if (s1 == s2) in C! == compares their memory addresses, NOT their characters! Always use if (strcmp(s1, s2) == 0).",
     practice: {
+<<<<<<< HEAD
       prompt: "Count how many vowels ('a','e','i','o','u') appear in char s[] = \"garuda\"; using a loop up to s[i] != '\\0'.",
       solution: String.raw`char s[] = "garuda";
 int vowels = 0;
@@ -375,6 +385,16 @@ for (int i = 0; s[i] != '\0'; i++) {
     if (c=='a'||c=='e'||c=='i'||c=='o'||c=='u') vowels++;
 }
 printf("Vowels: %d\n", vowels); // 3`,
+=======
+      prompt: "Count how many vowels ('a','e','i','o','u') appear in char s[] = \"kanpur\"; using a loop up to s[i] != '\\0'.",
+      solution: `char s[] = "kanpur";
+int vowels = 0;
+for (int i = 0; s[i] != '\\0'; i++) {
+    char c = s[i];
+    if (c=='a'||c=='e'||c=='i'||c=='o'||c=='u') vowels++;
+}
+printf("Vowels: %d\\n", vowels); // 2`,
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
     },
   },
   {

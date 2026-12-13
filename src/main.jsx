@@ -4,22 +4,33 @@ import { createRoot } from "react-dom/client";
 import { ArrowUpRight, BookOpen, Compass, Award, FolderGit2, Menu, Minus, Plus, X, GitBranch, Zap, Globe2, Terminal, Sparkles } from "lucide-react";
 import SectionDivider from "./section-divider.jsx";
 import { NotesHubPage, TrackNotesPage } from "./notes-pages.jsx";
+<<<<<<< HEAD
 import { ShipyardPage, HomeShipyardPreview } from "./shipyard-page.jsx";
 import { MembersPage } from "./members-page.jsx";
 import { NotFoundPage } from "./not-found-page.jsx";
+=======
+import { ShipyardPage } from "./shipyard-page.jsx";
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
 
 const WHATSAPP_COMMUNITY_URL = "https://chat.whatsapp.com/JrNrBDp5DN992d0IkJh0jP";
 const navigation = [["About", "about"], ["Explore", "hub"], ["Co-Founders", "people"], ["Contact", "contact"]];
 
 function normalizeRoute(pathname) {
   const clean = (pathname || "/").replace(/\/+$/, "") || "/";
+<<<<<<< HEAD
   if (clean === "/" || clean === "/index.html") return "/";
+=======
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
   if (clean === "/notes/python") return "/notes/python";
   if (clean === "/notes/c") return "/notes/c";
   if (clean === "/notes") return "/notes";
   if (clean === "/shipyard" || clean === "/projects") return "/shipyard";
+<<<<<<< HEAD
   if (clean === "/members" || clean === "/flock") return "/members";
   return "/404";
+=======
+  return "/";
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
 }
 
 function Brand({ footer = false, onNavigate }) {
@@ -49,11 +60,18 @@ function Header({ currentPath, onNavigate, onSectionClick }) {
   const [open, setOpen] = useState(false);
   const onNotes = currentPath.startsWith("/notes");
   const onShipyard = currentPath === "/shipyard";
+<<<<<<< HEAD
   const onMembers = currentPath === "/members";
 
   useEffect(() => {
     const escape = e => { if (e.key === "Escape") setOpen(false); };
     const resize = () => { if (window.innerWidth > 1060) setOpen(false); };
+=======
+
+  useEffect(() => {
+    const escape = e => { if (e.key === "Escape") setOpen(false); };
+    const resize = () => { if (window.innerWidth > 960) setOpen(false); };
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
     window.addEventListener("keydown", escape);
     window.addEventListener("resize", resize);
     return () => {
@@ -100,6 +118,7 @@ function Header({ currentPath, onNavigate, onSectionClick }) {
             }}
           >
             Shipyard
+<<<<<<< HEAD
             <span className="nav-notes-dot" aria-hidden="true">LIVE</span>
           </a>
           <a
@@ -112,6 +131,9 @@ function Header({ currentPath, onNavigate, onSectionClick }) {
             }}
           >
             Members
+=======
+            <span className="nav-notes-dot" aria-hidden="true">NEW</span>
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
           </a>
           {navigation.slice(2).map(([label, id]) => (
             <a
@@ -170,6 +192,7 @@ function Header({ currentPath, onNavigate, onSectionClick }) {
                 onNavigate("/shipyard");
               }}
             >
+<<<<<<< HEAD
               <span>Shipyard <small className="mobile-notes-tag">UPVOTE</small></span>
               <ArrowUpRight size={19} />
             </a>
@@ -183,6 +206,9 @@ function Header({ currentPath, onNavigate, onSectionClick }) {
               }}
             >
               <span>Members <small className="mobile-notes-tag">FLOCK</small></span>
+=======
+              <span>Shipyard <small className="mobile-notes-tag">BUILDS</small></span>
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
               <ArrowUpRight size={19} />
             </a>
             {navigation.slice(2).map(([label, id]) => (
@@ -464,12 +490,20 @@ const founders = [
     channel: "CH 01 · GIT & OSS",
     liveTag: "OSS ARCHITECT",
     name: "Tanmay Tiwari",
+<<<<<<< HEAD
     role: "CO-FOUNDER · GARUDA CLUB",
+=======
+    role: "CO-FOUNDER · MIPS KANPUR",
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
     linkedin: "https://www.linkedin.com/in/tanmay-tiwari-a4a551235/",
     character: "/images/illustrations/founder-tanmay.webp",
     characterAlt: "Custom zine illustration of Tanmay's builder character with a retro terminal monitor head, crimson hoodie, sticker-covered laptop, and Garuda eagle on his shoulder",
     badgeSticker: "/images/stickers/git.webp",
+<<<<<<< HEAD
     bio: "Started Garuda Club so no student builder has to learn Git, open source, or real-world shipping alone.",
+=======
+    bio: "Started Garuda Club so nobody at MIPS has to learn Git, open source, or real-world shipping alone.",
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
     quote: "“Ship your messy v1 — we’ll debug the rest together.”",
     tags: ["Open Source", "First PR Labs", "Community"],
     specs: [
@@ -488,7 +522,11 @@ const founders = [
     channel: "CH 02 · HACK NIGHTS",
     liveTag: "SPRINT CAPTAIN",
     name: "Aditya Verma",
+<<<<<<< HEAD
     role: "CO-FOUNDER · GARUDA CLUB",
+=======
+    role: "CO-FOUNDER · MIPS KANPUR",
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
     linkedin: "https://www.linkedin.com/in/aditya-verma-413383434/",
     character: "/images/illustrations/founder-aditya.webp",
     characterAlt: "Custom zine illustration of Aditya's builder character with a pixel-grin arcade screen head, GC bomber jacket, launching rocket, coffee mug, and friendly ghost buddy",
@@ -614,13 +652,21 @@ function FounderPassCard({ founder }) {
           <span>Connect on LinkedIn</span>
           <ArrowUpRight size={15} />
         </a>
+<<<<<<< HEAD
         <span className="founder-barcode" aria-hidden="true" title={`PASS-${founder.id}-GARUDA`} />
+=======
+        <span className="founder-barcode" aria-hidden="true" title={`PASS-${founder.id}-MIPS`} />
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
       </div>
     </article>
   );
 }
 
+<<<<<<< HEAD
 function People({ onNavigate }) {
+=======
+function People() {
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
   return (
     <section className="people section section-plum sprue-backdrop" id="people">
       <div className="container">
@@ -784,6 +830,7 @@ function Footer({ onNavigate, onSectionClick }) {
             </div>
 
             <nav className="hc-footer-nav" aria-label="Garuda Club footer navigation">
+<<<<<<< HEAD
               <h4>Community</h4>
               <a href="/#about" onClick={e => { e.preventDefault(); onSectionClick("about"); }}>About Garuda</a>
               <a href="/#hub" onClick={e => { e.preventDefault(); onSectionClick("hub"); }}>Student Hub</a>
@@ -802,6 +849,28 @@ function Footer({ onNavigate, onSectionClick }) {
               <a href="/#hub" onClick={e => { e.preventDefault(); onSectionClick("hub"); }}>Roadmaps (Coming Soon)</a>
               <a href="/#hub" onClick={e => { e.preventDefault(); onSectionClick("hub"); }}>Certifications (Coming Soon)</a>
               <a href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">Join WhatsApp Community</a>
+=======
+              <h4>Garuda Club</h4>
+              <a href="/#manifesto" onClick={e => { e.preventDefault(); onSectionClick("manifesto"); }}>Philosophy</a>
+              <a href="/#people" onClick={e => { e.preventDefault(); onSectionClick("people"); }}>Our Team &amp; Flock</a>
+              <a href="/#about" onClick={e => { e.preventDefault(); onSectionClick("about"); }}>The Club</a>
+              <a href="/#wings" onClick={e => { e.preventDefault(); onSectionClick("wings"); }}>Both Wings</a>
+              <a href="/#faq" onClick={e => { e.preventDefault(); onSectionClick("faq"); }}>Good Questions</a>
+              <a href="/#join" onClick={e => { e.preventDefault(); onSectionClick("join"); }}>MIPS Kanpur</a>
+            </nav>
+
+            <nav className="hc-footer-nav" aria-label="Builder resources">
+              <h4>Resources</h4>
+              <a href="/shipyard" onClick={e => { e.preventDefault(); onNavigate("/shipyard"); }}>Shipyard (Projects)</a>
+              <a href="/notes" onClick={e => { e.preventDefault(); onNavigate("/notes"); }}>Club Notes</a>
+              <a href="/notes/python" onClick={e => { e.preventDefault(); onNavigate("/notes/python"); }}>Python Notes</a>
+              <a href="/notes/c" onClick={e => { e.preventDefault(); onNavigate("/notes/c"); }}>C Language Notes</a>
+              <a href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">Community Events</a>
+              <a href="/#wings" onClick={e => { e.preventDefault(); onSectionClick("wings"); }}>Open Source Labs</a>
+              <a href="https://summerofcode.withgoogle.com/" target="_blank" rel="noreferrer">Google Summer of Code</a>
+              <a href="https://gssoc.girlscript.tech/" target="_blank" rel="noreferrer">GirlScript Summer of Code</a>
+              <a href="https://hacktoberfest.com/" target="_blank" rel="noreferrer">Hacktoberfest</a>
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
               <button type="button" className="hc-footer-link-btn" onClick={share}>
                 {copied ? "Link copied ✓" : "Share Page Link"}
               </button>
@@ -881,6 +950,7 @@ function App() {
 
   useEffect(() => {
     const titleMap = {
+<<<<<<< HEAD
       "/": "Garuda Club — Open Student Tech Community (Notes, Roadmaps, Certifications & Shipyard)",
       "/notes": "Club Notes (Python & C) — Garuda Club",
       "/notes/python": "Python Notes (Basic to Advanced) — Garuda Club",
@@ -890,6 +960,15 @@ function App() {
       "/404": "404 Off the Map — Garuda Club",
     };
     document.title = titleMap[route] || titleMap["/404"];
+=======
+      "/": "Garuda Club — Open Source & Hackathon Community at MIPS Kanpur",
+      "/notes": "Club Notes (Python & C) — Garuda Club · MIPS Kanpur",
+      "/notes/python": "Python Notes (Basic to Advanced) — Garuda Club",
+      "/notes/c": "C Language Notes (Basic to Advanced) — Garuda Club",
+      "/shipyard": "Shipyard — What We Built · Garuda Club MIPS Kanpur",
+    };
+    document.title = titleMap[route] || titleMap["/"];
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
   }, [route]);
 
   useEffect(() => {
@@ -910,6 +989,7 @@ function App() {
   }, [route]);
 
   const skipTarget =
+<<<<<<< HEAD
     route === "/404"
       ? "#not-found-top"
       : route === "/members"
@@ -921,17 +1001,30 @@ function App() {
             : route.startsWith("/notes/")
               ? "#track-notes-top"
               : "#about";
+=======
+    route === "/shipyard"
+      ? "#shipyard-top"
+      : route === "/notes"
+        ? "#notes-top"
+        : route.startsWith("/notes/")
+          ? "#track-notes-top"
+          : "#about";
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
 
   return (
     <>
       {laserTick > 0 && <div key={laserTick} className="route-laser-bar" aria-hidden="true" />}
       <a className="skip-link" href={skipTarget}>Skip to content</a>
       <Header currentPath={route} onNavigate={navigate} onSectionClick={goToHomeSection} />
+<<<<<<< HEAD
       {route === "/404" ? (
         <NotFoundPage attemptedPath={window.location.pathname} onNavigate={navigate} />
       ) : route === "/members" ? (
         <MembersPage onNavigate={navigate} />
       ) : route === "/shipyard" ? (
+=======
+      {route === "/shipyard" ? (
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
         <ShipyardPage onNavigate={navigate} />
       ) : route === "/notes" ? (
         <NotesHubPage onNavigate={navigate} />
@@ -941,17 +1034,29 @@ function App() {
         <TrackNotesPage trackKey="c" onNavigate={navigate} initialTopic={topicAnchor} />
       ) : (
         <main>
+<<<<<<< HEAD
           <Hero onNavigate={navigate} />
           <SectionDivider variant="hello" note="good things start with a hello." />
           <About />
           <SectionDivider variant="build" note="learn out loud. ship together." />
           <StudentHub onNavigate={navigate} />
+=======
+          <Hero />
+          <SectionDivider variant="hello" note="good things start with a hello." />
+          <About />
+          <SectionDivider variant="build" note="small commits. big impact." />
+          <Wings />
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
           <SectionDivider variant="flight" note="one more commit!" />
           <Manifesto />
           <SectionDivider variant="weird" note="weird is welcome here." compact />
           <Community />
           <SectionDivider variant="people" note="find your people." />
+<<<<<<< HEAD
           <People onNavigate={navigate} />
+=======
+          <People />
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
           <SectionDivider variant="questions" note="ask the silly question." compact />
           <FAQ />
           <SectionDivider variant="launch" note="ready for takeoff?" />

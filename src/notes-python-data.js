@@ -52,7 +52,11 @@ print("12 * 5 =", 12 * 5)`,
     summary: "Store numbers, decimal values, text, and True/False flags in memory without worrying about manual type declarations.",
     analogy: "Imagine labeled tiffin boxes on a shelf: the sticker on the outside is the variable name (like score), and the food inside is the value (like 95). You can swap the contents anytime!",
     points: [
+<<<<<<< HEAD
       "int = whole numbers (10, -4, 0) | float = decimals (3.14, 98.6) | str = text (\"Garuda\") | bool = True or False | None = empty/nothing.",
+=======
+      "int = whole numbers (10, -4, 0) | float = decimals (3.14, 98.6) | str = text (\"Kanpur\") | bool = True or False | None = empty/nothing.",
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
       "Variable names can use letters, digits, and underscores (student_age), must NOT start with a digit, and are case-sensitive (age != Age).",
       "Use type(x) anytime you want Python to tell you what kind of value is stored inside x.",
     ],
@@ -73,11 +77,19 @@ Types: <class 'int'> <class 'float'> <class 'bool'>`,
     ],
     mistake: "Writing true instead of True (lowercase) gives NameError: name 'true' is not defined. Always capitalize True, False, and None!",
     practice: {
+<<<<<<< HEAD
       prompt: "Create variables club = 'Garuda' and year = 2026, then print both along with their types.",
       solution: `club = "Garuda"
 year = 2026
 print(club, type(club))
 print(year, type(year))`,
+=======
+      prompt: "Create variables city = 'Kanpur' and pin = 208001, then print both along with their types.",
+      solution: `city = "Kanpur"
+pin = 208001
+print(city, type(city))
+print(pin, type(pin))`,
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
     },
   },
   {
@@ -323,6 +335,7 @@ top, second, *rest = scores   # sequence unpacking!
 print(f"Top: {top}, Second: {second}, Others: {rest}")
 
 # Tuple (immutable record)
+<<<<<<< HEAD
 rgb_crimson = (236, 55, 80)
 r, g, b = rgb_crimson
 print(f"Garuda Crimson RGB -> r={r}, g={g}, b={b}")`,
@@ -331,6 +344,16 @@ Garuda Crimson RGB -> r=236, g=55, b=80`,
     lineByLine: [
       "top, second, *rest = scores puts the first two items in top & second and packs all remaining items into rest.",
       "rgb_crimson uses parentheses () so its values cannot be accidentally overwritten.",
+=======
+kanpur_coords = (26.4499, 80.3319)
+lat, lng = kanpur_coords
+print(f"MIPS Kanpur area -> lat={lat}, lng={lng}")`,
+    output: `Top: 95, Second: 92, Others: [88, 78, 65]
+MIPS Kanpur area -> lat=26.4499, lng=80.3319`,
+    lineByLine: [
+      "top, second, *rest = scores puts the first two items in top & second and packs all remaining items into rest.",
+      "kanpur_coords uses parentheses () so its coordinates cannot be accidentally overwritten.",
+>>>>>>> 03c943b0038f60627d37da263d899fff4d0a9bb1
     ],
     mistake: "Writing sorted_list = scores.sort() sets sorted_list to None because .sort() modifies the list in place! Use sorted(scores) when you want a new returned list.",
     practice: {
