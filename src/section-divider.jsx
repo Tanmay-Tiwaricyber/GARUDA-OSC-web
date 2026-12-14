@@ -43,6 +43,36 @@ const dividerConfigs = {
     fade: "berry-to-crimson",
     noteSide: "right",
   },
+  "roadmap-trail": {
+    art: "doodle-rm-trail-v55",
+    side: "left",
+    fade: "plum-to-dark",
+    noteSide: "right",
+  },
+  "roadmap-launch": {
+    art: "doodle-rm-rocket",
+    side: "right",
+    fade: "dark-to-plum",
+    noteSide: "left",
+  },
+  "cyber-cable": {
+    art: "doodle-cyb-cable-v55",
+    side: "left",
+    fade: "cyber-to-dark",
+    noteSide: "right",
+  },
+  "cyber-shield": {
+    art: "doodle-cyb-shield",
+    side: "left",
+    fade: "dark-to-cyber",
+    noteSide: "right",
+  },
+  "cyber-right": {
+    art: "doodle-cyb-right",
+    side: "right",
+    fade: "dark-to-dark-cyber",
+    noteSide: "left",
+  },
   footer: {
     art: null,
     side: "none",
@@ -51,10 +81,23 @@ const dividerConfigs = {
   },
 };
 
+const ART_DIMENSIONS = {
+  "buddy-road": [1792, 557],
+  "loop-climber": [665, 414],
+  terminal: [948, 865],
+  "garuda-fly": [790, 727],
+  "doodle-rm-trail-v55": [665, 413],
+  "doodle-rm-rocket": [560, 403],
+  "doodle-cyb-cable-v55": [665, 404],
+  "doodle-cyb-shield": [740, 444],
+  "doodle-cyb-right": [760, 529],
+};
+
 export default function SectionDivider({ variant = "hello", note, compact = false }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const cfg = dividerConfigs[variant] || dividerConfigs.hello;
   const patternId = `scallop-${variant}-${uid}`;
+  const dims = cfg.art ? ART_DIMENSIONS[cfg.art] : null;
 
   return (
     <div
@@ -92,8 +135,10 @@ export default function SectionDivider({ variant = "hello", note, compact = fals
         <div className={`divider-scene scene-${cfg.side} scene-art-${cfg.art}`}>
           <img
             src={`/images/illustrations/${cfg.art}.webp`}
+            width={dims ? dims[0] : undefined}
+            height={dims ? dims[1] : undefined}
             alt=""
-            loading="lazy"
+            decoding="async"
             draggable="false"
           />
         </div>
