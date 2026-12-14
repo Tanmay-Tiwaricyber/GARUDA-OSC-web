@@ -1,11 +1,12 @@
 import "./styles.css";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { ArrowUpRight, BookOpen, Compass, Award, FolderGit2, Menu, Minus, Plus, X, GitBranch, Zap, Globe2, Terminal, Sparkles } from "lucide-react";
+import { ArrowUpRight, BookOpen, Compass, Award, FolderGit2, Menu, Minus, Pause, Play, Plus, Users, X, GitBranch, Zap, Globe2, Terminal, Sparkles } from "lucide-react";
 import SectionDivider from "./section-divider.jsx";
 import { NotesHubPage, TrackNotesPage } from "./notes-pages.jsx";
-import { ShipyardPage, HomeShipyardPreview } from "./shipyard-page.jsx";
+import { ShipyardPage } from "./shipyard-page.jsx";
 import { MembersPage } from "./members-page.jsx";
+import { CertificationsPage } from "./certifications-page.jsx";
 import { NotFoundPage } from "./not-found-page.jsx";
 
 const WHATSAPP_COMMUNITY_URL = "https://chat.whatsapp.com/JrNrBDp5DN992d0IkJh0jP";
@@ -19,13 +20,14 @@ function normalizeRoute(pathname) {
   if (clean === "/notes") return "/notes";
   if (clean === "/shipyard" || clean === "/projects") return "/shipyard";
   if (clean === "/members" || clean === "/flock") return "/members";
+  if (clean === "/certifications" || clean === "/certification" || clean === "/skills") return "/certifications";
   return "/404";
 }
 
 function Brand({ footer = false, onNavigate }) {
   return (
     <a
-      className={`brand ${footer ? "footer-brand" : ""}`}
+      className={`brand brand-eagle-flag ${footer ? "footer-brand" : ""}`}
       href="/"
       aria-label="Garuda Club home"
       onClick={e => {
@@ -34,22 +36,24 @@ function Brand({ footer = false, onNavigate }) {
         onNavigate("/");
       }}
     >
-      <span className="brand-crest">
-        <img src="/images/garuda-logo.webp" alt="" draggable="false" />
-      </span>
-      <span className="brand-wordmark">
-        <strong>garuda</strong>
-        <small>CLUB</small>
-      </span>
+      <img
+        className="brand-flag-logo-img"
+        src="/images/garuda-flag-logo.webp?v=40"
+        width="680"
+        height="303"
+        alt="Garuda Club"
+        draggable="false"
+      />
     </a>
   );
 }
 
-function Header({ currentPath, onNavigate, onSectionClick }) {
+function Header({ currentPath, onNavigate, onSectionClick, onJoinFlock }) {
   const [open, setOpen] = useState(false);
   const onNotes = currentPath.startsWith("/notes");
   const onShipyard = currentPath === "/shipyard";
   const onMembers = currentPath === "/members";
+  const onCerts = currentPath === "/certifications";
 
   useEffect(() => {
     const escape = e => { if (e.key === "Escape") setOpen(false); };
@@ -91,6 +95,17 @@ function Header({ currentPath, onNavigate, onSectionClick }) {
             Notes
           </a>
           <a
+            href="/certifications"
+            className={`nav-notes-link ${onCerts ? "active" : ""}`}
+            aria-current={onCerts ? "page" : undefined}
+            onClick={e => {
+              e.preventDefault();
+              onNavigate("/certifications");
+            }}
+          >
+            Certifications
+          </a>
+          <a
             href="/shipyard"
             className={`nav-notes-link ${onShipyard ? "active" : ""}`}
             aria-current={onShipyard ? "page" : undefined}
@@ -126,7 +141,17 @@ function Header({ currentPath, onNavigate, onSectionClick }) {
             </a>
           ))}
         </nav>
-        <a className="button button-light header-join" href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">Join the flock <ArrowUpRight size={17} /></a>
+        <a
+          className="button button-light header-join"
+          href="/members#join"
+          onClick={e => {
+            e.preventDefault();
+            setOpen(false);
+            onJoinFlock();
+          }}
+        >
+          Join the flock <ArrowUpRight size={17} />
+        </a>
         <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-nav">
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -159,6 +184,18 @@ function Header({ currentPath, onNavigate, onSectionClick }) {
               }}
             >
               <span>Notes <small className="mobile-notes-tag">PY &amp; C</small></span>
+              <ArrowUpRight size={19} />
+            </a>
+            <a
+              href="/certifications"
+              className={onCerts ? "mobile-notes-active" : ""}
+              onClick={e => {
+                e.preventDefault();
+                setOpen(false);
+                onNavigate("/certifications");
+              }}
+            >
+              <span>Certifications <small className="mobile-notes-tag">PYTHON</small></span>
               <ArrowUpRight size={19} />
             </a>
             <a
@@ -199,8 +236,16 @@ function Header({ currentPath, onNavigate, onSectionClick }) {
                 <ArrowUpRight size={19} />
               </a>
             ))}
-            <a className="mobile-whatsapp-link" href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-              Join Community <ArrowUpRight size={19} />
+            <a
+              className="mobile-whatsapp-link"
+              href="/members#join"
+              onClick={e => {
+                e.preventDefault();
+                setOpen(false);
+                onJoinFlock();
+              }}
+            >
+              Join the flock <ArrowUpRight size={19} />
             </a>
           </nav>
         </>
@@ -337,113 +382,223 @@ const hubPillars = [
     num: "01",
     badge: "LIVE NOW",
     badgeTone: "live",
-    title: "Notes & Handbooks",
+    title: "Notes & Handbooks.",
+    highlight: "Python & C handbooks",
     description:
-      "Beginner-to-advanced Python & C handbooks written in plain human language with runnable analogies, line-by-line breakdowns, and practice challenges.",
+      "written in plain human language with runnable analogies, line-by-line breakdowns, and practice challenges.",
     ctaLabel: "Open Club Notes",
     route: "/notes",
     icon: BookOpen,
-    sticker: "/images/stickers/python.webp",
+    artwork: "/images/illustrations/notes-python-eagle.webp",
+    artW: 1120,
+    artH: 625,
+    artBg: "#1d1826",
   },
   {
     id: "shipyard",
     num: "02",
     badge: "LIVE · UPVOTE",
     badgeTone: "live",
-    title: "The Shipyard",
+    title: "The Shipyard.",
+    highlight: "Dock your student build",
     description:
-      "Dock your student build with a stamp icon, field notes, tech stacks, and GitHub source code link. Inspect what peers shipped and boost your favorites live!",
+      "with a stamp icon, field notes, tech stacks, and GitHub source code link. Inspect what peers shipped and boost your favorites live!",
     ctaLabel: "Enter the Shipyard",
     route: "/shipyard",
     icon: FolderGit2,
-    sticker: "/images/stickers/git.webp",
+    artwork: "/images/illustrations/shipyard-pirate-eagle.webp?v=36",
+    artW: 1360,
+    artH: 760,
+    artBg: "radial-gradient(circle at 52% 54%, #3c2233 0%, #191521 82%)",
+    artContain: true,
   },
   {
     id: "roadmaps",
     num: "03",
     badge: "COMING SOON",
     badgeTone: "soon",
-    title: "Tech Roadmaps",
+    title: "Tech Roadmaps.",
+    highlight: "Step-by-step learning paths",
     description:
-      "Step-by-step, zero-fluff learning roadmaps for Full-Stack Web, AI & Python, DSA, Systems Programming, and Open Source contributions.",
-    ctaLabel: "Structured tracks brewing",
+      "with zero fluff for Full-Stack Web, AI & Python, DSA, Systems Programming, and Open Source contributions.",
+    ctaLabel: "Coming Soon · Structured Tracks",
     route: null,
     icon: Compass,
-    sticker: "/images/stickers/react.webp",
+    artwork: "/images/illustrations/notes-dsa-eagle.webp",
+    artW: 1120,
+    artH: 625,
+    artBg: "#241b22",
   },
   {
     id: "certifications",
     num: "04",
-    badge: "COMING SOON",
-    badgeTone: "soon",
-    title: "Free Certifications",
+    badge: "LIVE · PY + CLAUDE",
+    badgeTone: "live",
+    title: "Free Certifications.",
+    highlight: "HackIndia Python & Claude 101",
     description:
-      "Curated directory of free developer certifications, student cloud packs, exam prep guides, and verified skill credentials.",
-    ctaLabel: "Curated vault brewing",
-    route: null,
+      "— earn official developer & AI fluency credentials with verified badges, PDF certificates, and GitHub proof.",
+    ctaLabel: "Explore Skill Certifications",
+    route: "/certifications",
     icon: Award,
-    sticker: "/images/stickers/dev-duck.webp",
+    artwork: "/images/illustrations/cert-claude-101.webp?v=45",
+    artW: 1040,
+    artH: 637,
+    artBg: "#1c171a",
+  },
+  {
+    id: "members-wall",
+    num: "05",
+    badge: "LIVE · FLOCK",
+    badgeTone: "live",
+    title: "Collector Member Passes.",
+    highlight: "Mint your club lanyard card",
+    description:
+      "with your college, course, LinkedIn & GitHub on the live Firebase builder wall and cheer fellow students.",
+    ctaLabel: "Mint Your Member Pass",
+    route: "/members",
+    icon: Users,
+    artwork: "/images/illustrations/members-flock-eagle.webp?v=36",
+    artW: 1280,
+    artH: 714,
+    artBg: "#221824",
+  },
+  {
+    id: "c-handbook",
+    num: "06",
+    badge: "LIVE · SYSTEMS",
+    badgeTone: "live",
+    title: "C Language Vault.",
+    highlight: "Pointers, structs & memory",
+    description:
+      "explained from absolute zero to systems mastery with visual stack-vs-heap diagrams and terminal labs.",
+    ctaLabel: "Read C Handbook",
+    route: "/notes/c",
+    icon: Terminal,
+    artwork: "/images/illustrations/notes-c-eagle.webp",
+    artW: 1120,
+    artH: 625,
+    artBg: "#1a202c",
   },
 ];
 
 function StudentHub({ onNavigate }) {
+  const [manuallyPaused, setManuallyPaused] = useState(false);
+  const marqueeItems = [...hubPillars, ...hubPillars];
+
   return (
-    <section className="student-hub section section-dark" id="hub">
+    <section className="student-hub section section-dark hub-showcase-section" id="hub">
       <div className="container">
-        <div className="wings-top-row reveal">
-          <div className="section-heading">
+        <div className="hub-showcase-header reveal">
+          <div className="hub-showcase-heading">
             <div className="section-kicker"><span>02</span> / EVERYTHING FOR STUDENTS</div>
-            <h2>One open hub. <br />Everything to <span className="red-word">level up.</span></h2>
+            <h2>One open hub. Everything to <span className="red-word">level up:</span></h2>
             <p>Notes, roadmaps, certifications, open-source peer projects, and much more — free and open to every student.</p>
           </div>
-          <figure className="wings-illustration">
+          <figure className="wings-illustration hub-showcase-figure">
             <img src="/images/illustrations/wings-builders.webp" alt="Hand-drawn Garuda eagle high-fiving a coding ghost buddy beside a laptop, rocket, and soldering iron" loading="lazy" />
             <figcaption>learn, build &amp; ship together ↗</figcaption>
           </figure>
         </div>
+      </div>
 
-        <div className="hub-pillars-grid">
-          {hubPillars.map(item => (
-            <article className="hub-pillar-card reveal" key={item.id}>
-              <div className="hub-pillar-top">
-                <span className="hub-pillar-num">{item.num} /</span>
-                <span className={`hub-status-pill ${item.badgeTone}`}>{item.badge}</span>
-              </div>
-              <div className="hub-pillar-icon-row">
-                <span className="hub-icon-chip">
-                  <item.icon size={20} />
-                </span>
-                <img src={item.sticker} alt="" loading="lazy" draggable="false" />
-              </div>
-              <h3>{item.title}<span>.</span></h3>
-              <p>{item.description}</p>
-              <div className="hub-pillar-foot">
-                {item.route ? (
-                  <a
-                    href={item.route}
-                    className="text-link"
-                    onClick={e => {
-                      e.preventDefault();
-                      onNavigate(item.route);
-                    }}
-                  >
-                    {item.ctaLabel} <ArrowUpRight size={18} />
-                  </a>
-                ) : (
-                  <span className="hub-soon-note">{item.ctaLabel} ✦</span>
-                )}
-              </div>
-            </article>
-          ))}
+      {/* Edge-to-edge infinite horizontal marquee — pauses automatically on cursor hover */}
+      <div
+        className={`hub-marquee-viewport ${manuallyPaused ? "is-paused" : ""}`}
+        aria-label="Garuda Club open student hub showcase"
+      >
+        <div className="hub-marquee-track">
+          {marqueeItems.map((item, idx) => {
+            const isClone = idx >= hubPillars.length;
+            const CardIcon = item.icon;
+            return (
+              <article
+                className={`hub-showcase-card ${item.route ? "is-clickable" : "is-soon"}`}
+                key={`${item.id}-${idx}`}
+                aria-hidden={isClone ? "true" : undefined}
+                onClick={e => {
+                  if (!item.route) return;
+                  if (e.target.closest("a")) return;
+                  onNavigate(item.route);
+                }}
+              >
+                <div
+                  className={`hub-showcase-media ${item.artContain ? "is-contain" : ""}`}
+                  style={{ background: item.artBg }}
+                >
+                  <img
+                    src={item.artwork}
+                    width={item.artW}
+                    height={item.artH}
+                    alt={isClone ? "" : item.title}
+                    draggable="false"
+                  />
+                  <div className="hub-showcase-badges">
+                    <span className="hub-showcase-num">{item.num} /</span>
+                    <span className={`hub-status-pill ${item.badgeTone}`}>{item.badge}</span>
+                  </div>
+                </div>
+
+                <div className="hub-showcase-body">
+                  <p className="hub-showcase-copy">
+                    <strong className="hub-showcase-title">{item.title}</strong>{" "}
+                    <b className="hub-showcase-highlight">{item.highlight}</b>{" "}
+                    {item.description}
+                  </p>
+
+                  <div className="hub-showcase-foot">
+                    {item.route ? (
+                      <a
+                        href={item.route}
+                        className="hub-showcase-cta"
+                        tabIndex={isClone ? -1 : undefined}
+                        onClick={e => {
+                          e.preventDefault();
+                          onNavigate(item.route);
+                        }}
+                      >
+                        <span>{item.ctaLabel}</span>
+                        <span aria-hidden="true">→</span>
+                      </a>
+                    ) : (
+                      <span className="hub-showcase-soon">{item.ctaLabel} ✦</span>
+                    )}
+
+                    <span className="hub-showcase-glyph" aria-hidden="true">
+                      <CardIcon size={15} />
+                    </span>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
+      </div>
 
-        <div className="program-chips">
-          <span><GitBranch size={17} /> Open Source Repos</span>
-          <span><Zap size={17} /> Shipyard Boosts &amp; Upvotes</span>
-          <span><Globe2 size={17} /> Roadmaps, Certifications &amp; More</span>
+      <div className="container">
+        <div className="hub-showcase-bottombar">
+          <a
+            href="/certifications"
+            className="button button-light hub-magazine-pill"
+            onClick={e => {
+              e.preventDefault();
+              onNavigate("/certifications");
+            }}
+          >
+            <span>Explore Skill Certifications &amp; Club Vault →</span>
+          </a>
+
+          <button
+            type="button"
+            className="hub-marquee-pause-btn"
+            onClick={() => setManuallyPaused(p => !p)}
+            aria-pressed={manuallyPaused}
+            aria-label={manuallyPaused ? "Resume auto-scroll" : "Pause auto-scroll"}
+            title={manuallyPaused ? "Resume auto-scroll" : "Pause auto-scroll"}
+          >
+            {manuallyPaused ? <Play size={15} /> : <Pause size={15} />}
+          </button>
         </div>
-
-        <HomeShipyardPreview onNavigate={onNavigate} />
       </div>
     </section>
   );
@@ -714,7 +869,7 @@ function Footer({ onNavigate, onSectionClick }) {
           <div className="hc-footer-columns">
             <div className="hc-footer-brand-col">
               <a
-                className="hc-footer-flag"
+                className="hc-footer-flag hc-footer-eagle-flag"
                 href="/"
                 aria-label="Garuda Club home"
                 onClick={e => {
@@ -722,8 +877,14 @@ function Footer({ onNavigate, onSectionClick }) {
                   onNavigate("/");
                 }}
               >
-                <img className="hc-footer-crest" src="/images/garuda-logo.webp" alt="" draggable="false" />
-                <span className="hc-flag-ribbon">GARUDA CLUB</span>
+                <img
+                  className="hc-footer-flag-logo"
+                  src="/images/garuda-footer-logo.webp?v=41"
+                  width="720"
+                  height="365"
+                  alt="Garuda Club"
+                  draggable="false"
+                />
               </a>
 
               <p className="hc-footer-tagline">For students, by builders.</p>
@@ -800,7 +961,7 @@ function Footer({ onNavigate, onSectionClick }) {
               <a href="/notes/c" onClick={e => { e.preventDefault(); onNavigate("/notes/c"); }}>C Language Handbook</a>
               <a href="/shipyard" onClick={e => { e.preventDefault(); onNavigate("/shipyard"); }}>Launch &amp; Upvote Ships</a>
               <a href="/#hub" onClick={e => { e.preventDefault(); onSectionClick("hub"); }}>Roadmaps (Coming Soon)</a>
-              <a href="/#hub" onClick={e => { e.preventDefault(); onSectionClick("hub"); }}>Certifications (Coming Soon)</a>
+              <a href="/certifications" onClick={e => { e.preventDefault(); onNavigate("/certifications"); }}>Skill Certifications</a>
               <a href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">Join WhatsApp Community</a>
               <button type="button" className="hc-footer-link-btn" onClick={share}>
                 {copied ? "Link copied ✓" : "Share Page Link"}
@@ -827,10 +988,19 @@ function Footer({ onNavigate, onSectionClick }) {
   );
 }
 
+function shouldAutoOpenJoinForm() {
+  const path = normalizeRoute(window.location.pathname);
+  if (path !== "/members") return false;
+  const hash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+  const params = new URLSearchParams(window.location.search || "");
+  return hash === "join" || hash === "join-form" || hash === "membership" || params.has("join");
+}
+
 function App() {
   const [route, setRoute] = useState(() => normalizeRoute(window.location.pathname));
   const [topicAnchor, setTopicAnchor] = useState(() => window.location.hash.replace(/^#/, "") || "");
   const [laserTick, setLaserTick] = useState(0);
+  const [joinFormTick, setJoinFormTick] = useState(() => (shouldAutoOpenJoinForm() ? 1 : 0));
 
   useEffect(() => {
     const finish = () => window.__finishGarudaLoader?.();
@@ -850,9 +1020,24 @@ function App() {
     }
     setRoute(target);
     setTopicAnchor(anchor);
+    if (target === "/members" && (anchor === "join" || anchor === "join-form")) {
+      setJoinFormTick(t => t + 1);
+    }
     if (!anchor) {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
+  }, []);
+
+  const openMembershipForm = useCallback(() => {
+    const url = "/members#join";
+    if (window.location.pathname + window.location.hash !== url) {
+      window.history.pushState({}, "", url);
+      setLaserTick(t => t + 1);
+    }
+    setRoute("/members");
+    setTopicAnchor("join");
+    setJoinFormTick(t => t + 1);
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
   const goToHomeSection = useCallback(sectionId => {
@@ -874,6 +1059,9 @@ function App() {
     const onPop = () => {
       setRoute(normalizeRoute(window.location.pathname));
       setTopicAnchor(window.location.hash.replace(/^#/, "") || "");
+      if (shouldAutoOpenJoinForm()) {
+        setJoinFormTick(t => t + 1);
+      }
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -885,6 +1073,7 @@ function App() {
       "/notes": "Club Notes (Python & C) — Garuda Club",
       "/notes/python": "Python Notes (Basic to Advanced) — Garuda Club",
       "/notes/c": "C Language Notes (Basic to Advanced) — Garuda Club",
+      "/certifications": "Skill Certifications (HackIndia Python & Claude 101) — Garuda Club",
       "/shipyard": "The Shipyard — Launch & Upvote Student Builds · Garuda Club",
       "/members": "Members Wall — Collector Passes · Garuda Club",
       "/404": "404 Off the Map — Garuda Club",
@@ -914,23 +1103,32 @@ function App() {
       ? "#not-found-top"
       : route === "/members"
         ? "#members-top"
-        : route === "/shipyard"
-          ? "#shipyard-top"
-          : route === "/notes"
-            ? "#notes-top"
-            : route.startsWith("/notes/")
-              ? "#track-notes-top"
-              : "#about";
+        : route === "/certifications"
+          ? "#certifications-top"
+          : route === "/shipyard"
+            ? "#shipyard-top"
+            : route === "/notes"
+              ? "#notes-top"
+              : route.startsWith("/notes/")
+                ? "#track-notes-top"
+                : "#about";
 
   return (
     <>
       {laserTick > 0 && <div key={laserTick} className="route-laser-bar" aria-hidden="true" />}
       <a className="skip-link" href={skipTarget}>Skip to content</a>
-      <Header currentPath={route} onNavigate={navigate} onSectionClick={goToHomeSection} />
+      <Header
+        currentPath={route}
+        onNavigate={navigate}
+        onSectionClick={goToHomeSection}
+        onJoinFlock={openMembershipForm}
+      />
       {route === "/404" ? (
         <NotFoundPage attemptedPath={window.location.pathname} onNavigate={navigate} />
       ) : route === "/members" ? (
-        <MembersPage onNavigate={navigate} />
+        <MembersPage onNavigate={navigate} openFormSignal={joinFormTick} />
+      ) : route === "/certifications" ? (
+        <CertificationsPage onNavigate={navigate} />
       ) : route === "/shipyard" ? (
         <ShipyardPage onNavigate={navigate} />
       ) : route === "/notes" ? (
@@ -940,7 +1138,7 @@ function App() {
       ) : route === "/notes/c" ? (
         <TrackNotesPage trackKey="c" onNavigate={navigate} initialTopic={topicAnchor} />
       ) : (
-        <main>
+        <main className="home-index">
           <Hero onNavigate={navigate} />
           <SectionDivider variant="hello" note="good things start with a hello." />
           <About />
