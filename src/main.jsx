@@ -420,7 +420,11 @@ const hubPillars = [
     title: "Tech Roadmaps.",
     highlight: "Step-by-step learning paths",
     description:
+<<<<<<< HEAD
       "with zero fluff for Full-Stack Web, AI & Python, DSA, Systems Programming, and Open Source contributions.",
+=======
+      "Step-by-step, zero-fluff learning roadmaps for Full-Stack Web, AI & Python, DSA, Systems Programming, and Open Source contributions.",
+>>>>>>> cc394de5819227f3dda1a19a8e8c3d35596ac8e4
     ctaLabel: "Coming Soon · Structured Tracks",
     route: null,
     icon: Compass,
@@ -437,9 +441,15 @@ const hubPillars = [
     title: "Free Certifications.",
     highlight: "HackIndia Python & Claude 101",
     description:
+<<<<<<< HEAD
       "— earn official developer & AI fluency credentials with verified badges, PDF certificates, and GitHub proof.",
     ctaLabel: "Explore Skill Certifications",
     route: "/certifications",
+=======
+      "Curated directory of free developer certifications, student cloud packs, exam prep guides, and verified skill credentials.",
+    ctaLabel: "Coming Soon · Curated Vault",
+    route: null,
+>>>>>>> cc394de5819227f3dda1a19a8e8c3d35596ac8e4
     icon: Award,
     artwork: "/images/illustrations/cert-claude-101.webp?v=45",
     artW: 1040,
@@ -1127,8 +1137,11 @@ function App() {
         <NotFoundPage attemptedPath={window.location.pathname} onNavigate={navigate} />
       ) : route === "/members" ? (
         <MembersPage onNavigate={navigate} openFormSignal={joinFormTick} />
+<<<<<<< HEAD
       ) : route === "/certifications" ? (
         <CertificationsPage onNavigate={navigate} />
+=======
+>>>>>>> cc394de5819227f3dda1a19a8e8c3d35596ac8e4
       ) : route === "/shipyard" ? (
         <ShipyardPage onNavigate={navigate} />
       ) : route === "/notes" ? (
