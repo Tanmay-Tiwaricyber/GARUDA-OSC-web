@@ -23,6 +23,59 @@ const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 export const db = getDatabase(app);
 
 const VOTER_STORAGE_KEY = "garuda-voter-uid-v1";
+const OWNED_SHIPS_KEY = "garuda-owned-ships-v1";
+const OWNED_MEMBERS_KEY = "garuda-owned-members-v1";
+
+function readOwnedIds(storageKey) {
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(storageKey) || "[]");
+    return Array.isArray(parsed) ? parsed.filter(Boolean) : [];
+  } catch {
+    return [];
+  }
+}
+
+function addOwnedId(storageKey, id) {
+  if (!id) return [];
+  try {
+    const prev = readOwnedIds(storageKey);
+    if (!prev.includes(id)) {
+      const next = [...prev, id];
+      window.localStorage.setItem(storageKey, JSON.stringify(next));
+      return next;
+    }
+    return prev;
+  } catch {
+    return [id];
+  }
+}
+
+export function getOwnedShipIds() {
+  return readOwnedIds(OWNED_SHIPS_KEY);
+}
+
+export function rememberOwnedShipId(id) {
+  return addOwnedId(OWNED_SHIPS_KEY, id);
+}
+
+export function getOwnedMemberIds() {
+  return readOwnedIds(OWNED_MEMBERS_KEY);
+}
+
+export function rememberOwnedMemberId(id) {
+  return addOwnedId(OWNED_MEMBERS_KEY, id);
+}
+
+export function canUserEditRecord(record, voterId, ownedIds = []) {
+  if (!record || !record.id) return false;
+  if (record.ownerId && voterId && record.ownerId === voterId) {
+    return true;
+  }
+  if (!record.ownerId && Array.isArray(ownedIds) && ownedIds.includes(record.id)) {
+    return true;
+  }
+  return false;
+}
 
 export function getVoterId() {
   try {
@@ -66,9 +119,11 @@ export function normalizeShipRecord(id, raw, shipIndex = 1) {
     techStacks: stacks,
     githubRepo: String(raw.githubRepo || ""),
     authorName: String(raw.authorName || "Student Builder"),
+    ownerId: raw.ownerId ? String(raw.ownerId) : "",
     upvotes: numericUpvotes,
     upvotedBy,
     createdAt: Number(raw.createdAt) || 0,
+    updatedAt: Number(raw.updatedAt) || 0,
   };
 }
 
@@ -106,6 +161,7 @@ export async function submitShipToRTDB({
   githubRepo,
   authorName,
 }) {
+  const ownerId = getVoterId();
   const projectsRef = ref(db, "projects");
   const newRef = push(projectsRef);
   const payload = {
@@ -117,12 +173,50 @@ export async function submitShipToRTDB({
     techStacks: techStacks.map(t => t.trim()).filter(Boolean),
     githubRepo: githubRepo.trim(),
     authorName: (authorName || "").trim() || "Student Builder",
+    ownerId,
     upvotes: 0,
     upvotedBy: {},
     createdAt: Date.now(),
   };
   await set(newRef, payload);
+  rememberOwnedShipId(newRef.key);
   return { id: newRef.key, ...payload };
+}
+
+export async function updateShipInRTDB(
+  projectId,
+  { name, icon, iconBg, hullTheme, details, techStacks, githubRepo, authorName },
+  voterId = getVoterId()
+) {
+  if (!projectId) throw new Error("Missing project ID");
+  const projectRef = ref(db, `projects/${projectId}`);
+  let updatedRecord = null;
+  const result = await runTransaction(projectRef, current => {
+    if (!current) return current;
+    if (current.ownerId && current.ownerId !== voterId) {
+      return; // Abort if owned by another user
+    }
+    const next = {
+      ...current,
+      name: name.trim(),
+      icon: (icon || "🚀").trim(),
+      iconBg: iconBg || current.iconBg || "#2b1c26",
+      hullTheme: hullTheme || current.hullTheme || "crimson",
+      details: details.trim(),
+      techStacks: techStacks.map(t => t.trim()).filter(Boolean),
+      githubRepo: githubRepo.trim(),
+      authorName: (authorName || "").trim() || "Student Builder",
+      ownerId: current.ownerId || voterId,
+      updatedAt: Date.now(),
+    };
+    updatedRecord = next;
+    return next;
+  });
+  if (!result.committed) {
+    throw new Error("You can only edit a project card that you submitted.");
+  }
+  rememberOwnedShipId(projectId);
+  return { id: projectId, ...(updatedRecord || result.snapshot.val() || {}) };
 }
 
 export async function toggleShipUpvote(projectId, voterId) {
@@ -185,9 +279,11 @@ export function subscribeMembers(onUpdate, onError) {
             techSticker: String(raw.techSticker || "/images/stickers/git.webp"),
             linkedin: String(raw.linkedin || ""),
             github: String(raw.github || ""),
+            ownerId: raw.ownerId ? String(raw.ownerId) : "",
             cheers,
             cheeredBy,
             createdAt: Number(raw.createdAt) || 0,
+            updatedAt: Number(raw.updatedAt) || 0,
           };
         })
         .filter(Boolean)
@@ -201,16 +297,55 @@ export function subscribeMembers(onUpdate, onError) {
 }
 
 export async function submitMemberToRTDB(memberPayload) {
+  const ownerId = getVoterId();
   const membersRef = ref(db, "members");
   const newRef = push(membersRef);
   const record = {
     ...memberPayload,
+    ownerId,
     cheers: 0,
     cheeredBy: {},
     createdAt: Date.now(),
   };
   await set(newRef, record);
+  rememberOwnedMemberId(newRef.key);
   return { id: newRef.key, ...record };
+}
+
+export async function updateMemberInRTDB(memberId, memberUpdates, voterId = getVoterId()) {
+  if (!memberId) throw new Error("Missing member ID");
+  const memberRef = ref(db, `members/${memberId}`);
+  let updatedRecord = null;
+  const result = await runTransaction(memberRef, current => {
+    if (!current) return current;
+    if (current.ownerId && current.ownerId !== voterId) {
+      return; // Abort if owned by another user
+    }
+    const next = {
+      ...current,
+      name: memberUpdates.name,
+      role: memberUpdates.role,
+      wing: memberUpdates.wing,
+      cardTheme: memberUpdates.cardTheme,
+      course: memberUpdates.course,
+      college: memberUpdates.college,
+      profileBio: memberUpdates.profileBio,
+      avatar: memberUpdates.avatar,
+      avatarBg: memberUpdates.avatarBg,
+      techSticker: memberUpdates.techSticker,
+      linkedin: memberUpdates.linkedin,
+      github: memberUpdates.github,
+      ownerId: current.ownerId || voterId,
+      updatedAt: Date.now(),
+    };
+    updatedRecord = next;
+    return next;
+  });
+  if (!result.committed) {
+    throw new Error("You can only edit a member card that you submitted.");
+  }
+  rememberOwnedMemberId(memberId);
+  return { id: memberId, ...(updatedRecord || result.snapshot.val() || {}) };
 }
 
 export async function toggleMemberCheer(memberId, voterId) {
