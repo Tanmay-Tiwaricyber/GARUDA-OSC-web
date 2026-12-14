@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import { ArrowUpRight, BookOpen, Compass, Award, FolderGit2, Menu, Minus, Plus, X, GitBranch, Zap, Globe2, Terminal, Sparkles } from "lucide-react";
 import SectionDivider from "./section-divider.jsx";
 import { NotesHubPage, TrackNotesPage } from "./notes-pages.jsx";
-import { ShipyardPage, HomeShipyardPreview } from "./shipyard-page.jsx";
+import { ShipyardPage } from "./shipyard-page.jsx";
 import { MembersPage } from "./members-page.jsx";
 import { NotFoundPage } from "./not-found-page.jsx";
 
@@ -25,7 +25,7 @@ function normalizeRoute(pathname) {
 function Brand({ footer = false, onNavigate }) {
   return (
     <a
-      className={`brand ${footer ? "footer-brand" : ""}`}
+      className={`brand brand-eagle-flag ${footer ? "footer-brand" : ""}`}
       href="/"
       aria-label="Garuda Club home"
       onClick={e => {
@@ -34,18 +34,19 @@ function Brand({ footer = false, onNavigate }) {
         onNavigate("/");
       }}
     >
-      <span className="brand-crest">
-        <img src="/images/garuda-logo.webp" alt="" draggable="false" />
-      </span>
-      <span className="brand-wordmark">
-        <strong>garuda</strong>
-        <small>CLUB</small>
-      </span>
+      <img
+        className="brand-flag-logo-img"
+        src="/images/garuda-flag-logo.webp?v=40"
+        width="680"
+        height="303"
+        alt="Garuda Club"
+        draggable="false"
+      />
     </a>
   );
 }
 
-function Header({ currentPath, onNavigate, onSectionClick }) {
+function Header({ currentPath, onNavigate, onSectionClick, onJoinFlock }) {
   const [open, setOpen] = useState(false);
   const onNotes = currentPath.startsWith("/notes");
   const onShipyard = currentPath === "/shipyard";
@@ -126,7 +127,17 @@ function Header({ currentPath, onNavigate, onSectionClick }) {
             </a>
           ))}
         </nav>
-        <a className="button button-light header-join" href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">Join the flock <ArrowUpRight size={17} /></a>
+        <a
+          className="button button-light header-join"
+          href="/members#join"
+          onClick={e => {
+            e.preventDefault();
+            setOpen(false);
+            onJoinFlock();
+          }}
+        >
+          Join the flock <ArrowUpRight size={17} />
+        </a>
         <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-nav">
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -199,8 +210,16 @@ function Header({ currentPath, onNavigate, onSectionClick }) {
                 <ArrowUpRight size={19} />
               </a>
             ))}
-            <a className="mobile-whatsapp-link" href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-              Join Community <ArrowUpRight size={19} />
+            <a
+              className="mobile-whatsapp-link"
+              href="/members#join"
+              onClick={e => {
+                e.preventDefault();
+                setOpen(false);
+                onJoinFlock();
+              }}
+            >
+              Join the flock <ArrowUpRight size={19} />
             </a>
           </nav>
         </>
@@ -366,7 +385,7 @@ const hubPillars = [
     title: "Tech Roadmaps",
     description:
       "Step-by-step, zero-fluff learning roadmaps for Full-Stack Web, AI & Python, DSA, Systems Programming, and Open Source contributions.",
-    ctaLabel: "Structured tracks brewing",
+    ctaLabel: "Coming Soon · Structured Tracks",
     route: null,
     icon: Compass,
     sticker: "/images/stickers/react.webp",
@@ -379,7 +398,7 @@ const hubPillars = [
     title: "Free Certifications",
     description:
       "Curated directory of free developer certifications, student cloud packs, exam prep guides, and verified skill credentials.",
-    ctaLabel: "Curated vault brewing",
+    ctaLabel: "Coming Soon · Curated Vault",
     route: null,
     icon: Award,
     sticker: "/images/stickers/dev-duck.webp",
@@ -442,8 +461,6 @@ function StudentHub({ onNavigate }) {
           <span><Zap size={17} /> Shipyard Boosts &amp; Upvotes</span>
           <span><Globe2 size={17} /> Roadmaps, Certifications &amp; More</span>
         </div>
-
-        <HomeShipyardPreview onNavigate={onNavigate} />
       </div>
     </section>
   );
@@ -714,7 +731,7 @@ function Footer({ onNavigate, onSectionClick }) {
           <div className="hc-footer-columns">
             <div className="hc-footer-brand-col">
               <a
-                className="hc-footer-flag"
+                className="hc-footer-flag hc-footer-eagle-flag"
                 href="/"
                 aria-label="Garuda Club home"
                 onClick={e => {
@@ -722,8 +739,14 @@ function Footer({ onNavigate, onSectionClick }) {
                   onNavigate("/");
                 }}
               >
-                <img className="hc-footer-crest" src="/images/garuda-logo.webp" alt="" draggable="false" />
-                <span className="hc-flag-ribbon">GARUDA CLUB</span>
+                <img
+                  className="hc-footer-flag-logo"
+                  src="/images/garuda-footer-logo.webp?v=41"
+                  width="720"
+                  height="365"
+                  alt="Garuda Club"
+                  draggable="false"
+                />
               </a>
 
               <p className="hc-footer-tagline">For students, by builders.</p>
@@ -827,10 +850,19 @@ function Footer({ onNavigate, onSectionClick }) {
   );
 }
 
+function shouldAutoOpenJoinForm() {
+  const path = normalizeRoute(window.location.pathname);
+  if (path !== "/members") return false;
+  const hash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+  const params = new URLSearchParams(window.location.search || "");
+  return hash === "join" || hash === "join-form" || hash === "membership" || params.has("join");
+}
+
 function App() {
   const [route, setRoute] = useState(() => normalizeRoute(window.location.pathname));
   const [topicAnchor, setTopicAnchor] = useState(() => window.location.hash.replace(/^#/, "") || "");
   const [laserTick, setLaserTick] = useState(0);
+  const [joinFormTick, setJoinFormTick] = useState(() => (shouldAutoOpenJoinForm() ? 1 : 0));
 
   useEffect(() => {
     const finish = () => window.__finishGarudaLoader?.();
@@ -850,9 +882,24 @@ function App() {
     }
     setRoute(target);
     setTopicAnchor(anchor);
+    if (target === "/members" && (anchor === "join" || anchor === "join-form")) {
+      setJoinFormTick(t => t + 1);
+    }
     if (!anchor) {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
+  }, []);
+
+  const openMembershipForm = useCallback(() => {
+    const url = "/members#join";
+    if (window.location.pathname + window.location.hash !== url) {
+      window.history.pushState({}, "", url);
+      setLaserTick(t => t + 1);
+    }
+    setRoute("/members");
+    setTopicAnchor("join");
+    setJoinFormTick(t => t + 1);
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
   const goToHomeSection = useCallback(sectionId => {
@@ -874,6 +921,9 @@ function App() {
     const onPop = () => {
       setRoute(normalizeRoute(window.location.pathname));
       setTopicAnchor(window.location.hash.replace(/^#/, "") || "");
+      if (shouldAutoOpenJoinForm()) {
+        setJoinFormTick(t => t + 1);
+      }
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -926,11 +976,16 @@ function App() {
     <>
       {laserTick > 0 && <div key={laserTick} className="route-laser-bar" aria-hidden="true" />}
       <a className="skip-link" href={skipTarget}>Skip to content</a>
-      <Header currentPath={route} onNavigate={navigate} onSectionClick={goToHomeSection} />
+      <Header
+        currentPath={route}
+        onNavigate={navigate}
+        onSectionClick={goToHomeSection}
+        onJoinFlock={openMembershipForm}
+      />
       {route === "/404" ? (
         <NotFoundPage attemptedPath={window.location.pathname} onNavigate={navigate} />
       ) : route === "/members" ? (
-        <MembersPage onNavigate={navigate} />
+        <MembersPage onNavigate={navigate} openFormSignal={joinFormTick} />
       ) : route === "/shipyard" ? (
         <ShipyardPage onNavigate={navigate} />
       ) : route === "/notes" ? (
@@ -940,7 +995,7 @@ function App() {
       ) : route === "/notes/c" ? (
         <TrackNotesPage trackKey="c" onNavigate={navigate} initialTopic={topicAnchor} />
       ) : (
-        <main>
+        <main className="home-index">
           <Hero onNavigate={navigate} />
           <SectionDivider variant="hello" note="good things start with a hello." />
           <About />
