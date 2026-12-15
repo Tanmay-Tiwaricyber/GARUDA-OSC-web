@@ -1,149 +1,44 @@
 import React from "react";
-import {
-  Anchor,
-  ArrowLeft,
-  ArrowUpRight,
-  BookOpen,
-  Compass,
-  Home,
-  Users,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Compass, Home, Sparkles, Rocket } from "lucide-react";
 import SectionDivider from "./section-divider.jsx";
 
-const WHATSAPP_COMMUNITY_URL = "https://chat.whatsapp.com/JrNrBDp5DN992d0IkJh0jP";
+const destinations = [
+  { label: "Club Notes", sub: "Learn something new", path: "/notes", icon: BookOpen, number: "01" },
+  { label: "Roadmaps", sub: "Find your next path", path: "/roadmaps", icon: Compass, number: "02" },
+  { label: "The Shipyard", sub: "See what we’re building", path: "/shipyard", icon: Rocket, number: "03" },
+];
 
 export function NotFoundPage({ attemptedPath = "/404", onNavigate }) {
+  const go = path => e => { e.preventDefault(); onNavigate(path); };
   return (
-    <main className="nf-page" id="not-found-top">
-      <section className="nf-hero sprue-backdrop">
-        <div className="container">
-          <div className="nf-topbar">
-            <a
-              href="/"
-              className="notes-back-link"
-              onClick={e => {
-                e.preventDefault();
-                onNavigate("/");
-              }}
-            >
-              <ArrowLeft size={16} />
-              <span>Back to Home Base</span>
-            </a>
-            <span className="members-directory-stamp">
-              <Compass size={14} /> ERR // 404 · OFF THE MAP
-            </span>
+    <main className="lost-page" id="not-found-top">
+      <section className="lost-hero sprue-backdrop" aria-labelledby="lost-title">
+        <div className="container lost-wrap">
+          <div className="lost-topline"><span><span className="lost-status-dot" /> FLIGHT LOG · GARUDA CLUB</span><span>ERROR / 404</span></div>
+          <div className="lost-grid">
+            <div className="lost-copy">
+              <div className="lost-kicker"><Sparkles size={15} /> WELL, THIS IS AWKWARD</div>
+              <h1 id="lost-title">Looks like we <em>took a wrong turn.</em></h1>
+              <p>Even the best explorers get a little lost. This page has flown off the map, but your next adventure is just a click away.</p>
+              <div className="lost-route"><span>FLIGHT PATH NOT FOUND</span><code>{attemptedPath || "/unknown"}</code></div>
+              <div className="lost-actions">
+                <a href="/" className="button button-red lost-home" onClick={go("/")}><Home size={18} /> Take me home <ArrowRight size={18} /></a>
+                <a href="/notes" className="lost-notes-link" onClick={go("/notes")}>Explore club notes <ArrowUpRight size={17} /></a>
+              </div>
+            </div>
+            <div className="lost-visual">
+              <div className="lost-big-number" aria-hidden="true">4<span>0</span>4</div>
+              <img className="lost-eagle" src="/images/illustrations/lost-eagle-flight-v76.webp" alt="A puzzled Garuda eagle and a ghost buddy navigate with a map on a paper airplane" />
+              <div className="lost-field-note"><span>✦ FIELD NOTE #404</span><strong>We’re not lost.<br />We’re exploring.</strong></div>
+              <div className="lost-hand-note">wrong turn, right vibe! ↗</div>
+            </div>
           </div>
-
-          <div className="nf-grid">
-            <div className="nf-art-col">
-              <figure className="nf-zine-postcard">
-                <span className="sy-masking-tape nf-tape-top" aria-hidden="true" />
-                <div className="nf-scene-frame">
-                  <img
-                    src="/images/illustrations/not-found-scene.webp"
-                    alt="Hand-drawn indie zine illustration of the Garuda eagle in a red scarf and two ghost buddies holding an upside-down map beside a 404 Not Found wooden signpost and unplugged retro CRT monitor under a starry night sky"
-                    draggable="false"
-                  />
-                </div>
-                <figcaption className="nf-postcard-caption">
-                  <span>even our eagle held the map upside down...</span>
-                  <strong>SECTOR 404 // UNPLUGGED</strong>
-                </figcaption>
-              </figure>
-            </div>
-
-            <div className="nf-copy-col">
-              <div className="hero-eyebrow">
-                <i /> ROUTE NOT FOUND · LOST IN THE NIGHT SKY
-              </div>
-              <h1>
-                This page flew <br />
-                <span>off the map.</span>
-              </h1>
-              <p className="nf-lead">
-                Looks like someone tripped over the VGA cable or took a wrong turn past the
-                signpost. The route{" "}
-                <code className="nf-lost-path">{attemptedPath || "/unknown"}</code> doesn’t live
-                here — but the rest of the flock is wide awake!
-              </p>
-
-              <div className="nf-primary-actions">
-                <a
-                  href="/"
-                  className="button button-red"
-                  onClick={e => {
-                    e.preventDefault();
-                    onNavigate("/");
-                  }}
-                >
-                  <Home size={18} />
-                  Return to Home
-                </a>
-                <a
-                  href="/shipyard"
-                  className="button button-light"
-                  onClick={e => {
-                    e.preventDefault();
-                    onNavigate("/shipyard");
-                  }}
-                >
-                  <Anchor size={17} />
-                  Visit the Shipyard
-                </a>
-              </div>
-
-              <div className="nf-quick-jumps" aria-label="Helpful destinations">
-                <a
-                  href="/notes"
-                  className="nf-jump-ticket"
-                  onClick={e => {
-                    e.preventDefault();
-                    onNavigate("/notes");
-                  }}
-                >
-                  <BookOpen size={16} />
-                  <div>
-                    <strong>Club Notes</strong>
-                    <span>Python &amp; C Handbooks</span>
-                  </div>
-                  <ArrowUpRight size={15} />
-                </a>
-
-                <a
-                  href="/members"
-                  className="nf-jump-ticket"
-                  onClick={e => {
-                    e.preventDefault();
-                    onNavigate("/members");
-                  }}
-                >
-                  <Users size={16} />
-                  <div>
-                    <strong>Members Wall</strong>
-                    <span>Collector Builder Passes</span>
-                  </div>
-                  <ArrowUpRight size={15} />
-                </a>
-
-                <a
-                  href={WHATSAPP_COMMUNITY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="nf-jump-ticket"
-                >
-                  <span className="community-live-dot" aria-hidden="true" />
-                  <div>
-                    <strong>Join Community</strong>
-                    <span>Official WhatsApp Flock</span>
-                  </div>
-                  <ArrowUpRight size={15} />
-                </a>
-              </div>
-            </div>
+          <div className="lost-destinations">
+            <div className="lost-dest-head"><div><span>THE FLOCK KNOWS THE WAY</span><h2>Pick a new destination<span>.</span></h2></div><p>There’s plenty more to discover around here.</p></div>
+            <div className="lost-dest-grid">{destinations.map(({label,sub,path,icon: Icon,number}) => <a className="lost-dest-card" href={path} key={path} onClick={go(path)}><span className="lost-dest-icon"><Icon size={21} /></span><span className="lost-dest-copy"><strong>{label}</strong><small>{sub}</small></span><span className="lost-dest-end"><small>{number} /</small><ArrowUpRight size={19} /></span></a>)}</div>
           </div>
         </div>
       </section>
-
       <SectionDivider variant="footer" compact />
     </main>
   );

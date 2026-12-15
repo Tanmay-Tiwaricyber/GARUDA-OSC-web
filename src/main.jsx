@@ -1,31 +1,112 @@
 import "./styles.css";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { ArrowUpRight, BookOpen, Compass, Award, FolderGit2, Menu, Minus, Plus, X, GitBranch, Zap, Globe2, Terminal, Sparkles } from "lucide-react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  Compass,
+  Award,
+  FolderGit2,
+  Menu,
+  Minus,
+  Pause,
+  Play,
+  Plus,
+  Users,
+  X,
+  Terminal,
+  Sparkles,
+  ChevronDown,
+  MessageCircle,
+  HelpCircle,
+  HeartHandshake,
+  Rocket,
+  ShieldCheck,
+  Network,
+} from "lucide-react";
 import SectionDivider from "./section-divider.jsx";
 import { NotesHubPage, TrackNotesPage } from "./notes-pages.jsx";
-import { ShipyardPage, HomeShipyardPreview } from "./shipyard-page.jsx";
+import { ShipyardPage } from "./shipyard-page.jsx";
 import { MembersPage } from "./members-page.jsx";
+import { CertificationsPage } from "./certifications-page.jsx";
+import { RoadmapsPage } from "./roadmaps-page.jsx";
+import { CybersecurityPage } from "./cybersecurity-page.jsx";
+import { BlogPage } from "./blog-page.jsx";
 import { NotFoundPage } from "./not-found-page.jsx";
+import { LinkedInGuidePage } from "./linkedin-guide-page.jsx";
+import { subscribeShipyard, subscribeMembers } from "./firebase.js";
 
 const WHATSAPP_COMMUNITY_URL = "https://chat.whatsapp.com/JrNrBDp5DN992d0IkJh0jP";
-const navigation = [["About", "about"], ["Explore", "hub"], ["Co-Founders", "people"], ["Contact", "contact"]];
+
+const communityMenuItems = [
+  {
+    label: "About Garuda",
+    id: "about",
+    desc: "Why we learn & ship in the open",
+    icon: HeartHandshake,
+  },
+  {
+    label: "Student Hub",
+    id: "hub",
+    desc: "Handbooks, roadmaps & live vault",
+    icon: Compass,
+  },
+  {
+    label: "What You Get",
+    id: "perks",
+    desc: "WhatsApp flock, Shipyard & free certs",
+    icon: Rocket,
+  },
+  {
+    label: "Team",
+    id: "team",
+    desc: "Tanmay, Aditya, ShadowXg & Mayank leading the flock",
+    icon: Users,
+  },
+  {
+    label: "Good Questions",
+    id: "faq",
+    desc: "Zero-gatekeeping club FAQ",
+    icon: HelpCircle,
+  },
+  {
+    label: "Contact & Socials",
+    id: "contact",
+    desc: "Community links & quick share",
+    icon: MessageCircle,
+  },
+];
 
 function normalizeRoute(pathname) {
   const clean = (pathname || "/").replace(/\/+$/, "") || "/";
   if (clean === "/" || clean === "/index.html") return "/";
+  if (clean === "/notes/javascript" || clean === "/notes/js") return "/notes/javascript";
+  if (clean === "/notes/css") return "/notes/css";
+  if (clean === "/notes/html") return "/notes/html";
   if (clean === "/notes/python") return "/notes/python";
   if (clean === "/notes/c") return "/notes/c";
   if (clean === "/notes") return "/notes";
+  if (clean === "/blog/linkedin-profile-setup") return "/blog/linkedin-profile-setup";
+  if (clean === "/blog") return "/blog";
+  if (clean === "/roadmaps" || clean === "/roadmap") return "/roadmaps";
+  if (
+    clean === "/cybersecurity" ||
+    clean === "/cybersec" ||
+    clean === "/cyber" ||
+    clean === "/notes/linux"
+  ) {
+    return "/cybersecurity";
+  }
   if (clean === "/shipyard" || clean === "/projects") return "/shipyard";
   if (clean === "/members" || clean === "/flock") return "/members";
+  if (clean === "/certifications" || clean === "/certification" || clean === "/skills") return "/certifications";
   return "/404";
 }
 
 function Brand({ footer = false, onNavigate }) {
   return (
     <a
-      className={`brand ${footer ? "footer-brand" : ""}`}
+      className={`brand brand-eagle-flag ${footer ? "footer-brand" : ""}`}
       href="/"
       aria-label="Garuda Club home"
       onClick={e => {
@@ -34,31 +115,53 @@ function Brand({ footer = false, onNavigate }) {
         onNavigate("/");
       }}
     >
-      <span className="brand-crest">
-        <img src="/images/garuda-logo.webp" alt="" draggable="false" />
-      </span>
-      <span className="brand-wordmark">
-        <strong>garuda</strong>
-        <small>CLUB</small>
-      </span>
+      <img
+        className="brand-flag-logo-img"
+        src="/images/garuda-flag-logo.webp?v=40"
+        width="680"
+        height="303"
+        alt="Garuda Club"
+        draggable="false"
+      />
     </a>
   );
 }
 
-function Header({ currentPath, onNavigate, onSectionClick }) {
+function Header({ currentPath, onNavigate, onSectionClick, onJoinFlock }) {
   const [open, setOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  const onBlog = currentPath === "/blog";
   const onNotes = currentPath.startsWith("/notes");
+  const onRoadmaps = currentPath === "/roadmaps";
+  const onCyber = currentPath === "/cybersecurity";
   const onShipyard = currentPath === "/shipyard";
   const onMembers = currentPath === "/members";
+  const onCerts = currentPath === "/certifications";
 
   useEffect(() => {
-    const escape = e => { if (e.key === "Escape") setOpen(false); };
-    const resize = () => { if (window.innerWidth > 1060) setOpen(false); };
+    const escape = e => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        setDropdownOpen(false);
+      }
+    };
+    const resize = () => {
+      if (window.innerWidth > 1060) setOpen(false);
+    };
+    const outsideClick = e => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setDropdownOpen(false);
+      }
+    };
     window.addEventListener("keydown", escape);
     window.addEventListener("resize", resize);
+    document.addEventListener("pointerdown", outsideClick);
     return () => {
       window.removeEventListener("keydown", escape);
       window.removeEventListener("resize", resize);
+      document.removeEventListener("pointerdown", outsideClick);
     };
   }, []);
 
@@ -66,19 +169,53 @@ function Header({ currentPath, onNavigate, onSectionClick }) {
     <header className="site-header">
       <div className="header-inner">
         <Brand onNavigate={onNavigate} />
+
         <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.slice(0, 2).map(([label, id]) => (
-            <a
-              href={`/#${id}`}
-              key={id}
-              onClick={e => {
-                e.preventDefault();
-                onSectionClick(id);
-              }}
+          <div
+            className={`nav-dropdown-wrap ${dropdownOpen ? "is-open" : ""}`}
+            ref={dropdownRef}
+            onMouseEnter={() => setDropdownOpen(true)}
+            onMouseLeave={() => setDropdownOpen(false)}
+          >
+            <button
+              type="button"
+              className="nav-dropdown-trigger"
+              aria-expanded={dropdownOpen}
+              aria-haspopup="true"
+              onClick={() => setDropdownOpen(v => !v)}
             >
-              {label}
-            </a>
-          ))}
+              <span>Community</span>
+              <ChevronDown size={15} className="nav-chevron" aria-hidden="true" />
+            </button>
+
+            <div className="nav-dropdown-menu" role="menu" hidden={!dropdownOpen}>
+              {communityMenuItems.map(item => {
+                const ItemIcon = item.icon;
+                return (
+                  <a
+                    key={item.id}
+                    href={`/#${item.id}`}
+                    role="menuitem"
+                    className="nav-dropdown-item"
+                    onClick={e => {
+                      e.preventDefault();
+                      setDropdownOpen(false);
+                      onSectionClick(item.id);
+                    }}
+                  >
+                    <span className="nav-dropdown-icon" aria-hidden="true">
+                      <ItemIcon size={15} />
+                    </span>
+                    <span className="nav-dropdown-text">
+                      <strong>{item.label}</strong>
+                      <small>{item.desc}</small>
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+
           <a
             href="/notes"
             className={`nav-notes-link ${onNotes ? "active" : ""}`}
@@ -89,6 +226,40 @@ function Header({ currentPath, onNavigate, onSectionClick }) {
             }}
           >
             Notes
+          </a>
+          <a
+            href="/roadmaps"
+            className={`nav-notes-link ${onRoadmaps ? "active" : ""}`}
+            aria-current={onRoadmaps ? "page" : undefined}
+            onClick={e => {
+              e.preventDefault();
+              onNavigate("/roadmaps");
+            }}
+          >
+            Roadmaps
+          </a>
+          <a
+            href="/cybersecurity"
+            className={`nav-notes-link ${onCyber ? "active" : ""}`}
+            aria-current={onCyber ? "page" : undefined}
+            onClick={e => {
+              e.preventDefault();
+              onNavigate("/cybersecurity");
+            }}
+          >
+            CyberSec
+          </a>
+          <a href="/blog" className={`nav-notes-link ${onBlog ? "active" : ""}`} aria-current={onBlog ? "page" : undefined} onClick={e => { e.preventDefault(); onNavigate("/blog"); }}>Blog</a>
+          <a
+            href="/certifications"
+            className={`nav-notes-link ${onCerts ? "active" : ""}`}
+            aria-current={onCerts ? "page" : undefined}
+            onClick={e => {
+              e.preventDefault();
+              onNavigate("/certifications");
+            }}
+          >
+            Certifications
           </a>
           <a
             href="/shipyard"
@@ -113,42 +284,47 @@ function Header({ currentPath, onNavigate, onSectionClick }) {
           >
             Members
           </a>
-          {navigation.slice(2).map(([label, id]) => (
-            <a
-              href={`/#${id}`}
-              key={id}
-              onClick={e => {
-                e.preventDefault();
-                onSectionClick(id);
-              }}
-            >
-              {label}
-            </a>
-          ))}
+          <a
+            href="/#team"
+            className="nav-notes-link"
+            onClick={e => {
+              e.preventDefault();
+              onSectionClick("team");
+            }}
+          >
+            Team
+          </a>
         </nav>
-        <a className="button button-light header-join" href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">Join the flock <ArrowUpRight size={17} /></a>
-        <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-nav">
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+
+        <div className="header-actions-group">
+          <a
+            className="button button-light header-join"
+            href="/members#join"
+            onClick={e => {
+              e.preventDefault();
+              setOpen(false);
+              onJoinFlock();
+            }}
+          >
+            Join the flock <ArrowUpRight size={17} />
+          </a>
+
+          <button
+            className="menu-toggle"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
+
       {open && (
         <>
           <div className="mobile-nav-scrim" onClick={() => setOpen(false)} aria-hidden="true" />
           <nav className="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-            {navigation.slice(0, 2).map(([label, id]) => (
-              <a
-                key={id}
-                href={`/#${id}`}
-                onClick={e => {
-                  e.preventDefault();
-                  setOpen(false);
-                  onSectionClick(id);
-                }}
-              >
-                {label}
-                <ArrowUpRight size={19} />
-              </a>
-            ))}
             <a
               href="/notes"
               className={onNotes ? "mobile-notes-active" : ""}
@@ -159,6 +335,43 @@ function Header({ currentPath, onNavigate, onSectionClick }) {
               }}
             >
               <span>Notes <small className="mobile-notes-tag">PY &amp; C</small></span>
+              <ArrowUpRight size={19} />
+            </a>
+            <a
+              href="/roadmaps"
+              className={onRoadmaps ? "mobile-notes-active" : ""}
+              onClick={e => {
+                e.preventDefault();
+                setOpen(false);
+                onNavigate("/roadmaps");
+              }}
+            >
+              <span>Roadmaps <small className="mobile-notes-tag">SOON</small></span>
+              <ArrowUpRight size={19} />
+            </a>
+            <a
+              href="/cybersecurity"
+              className={onCyber ? "mobile-notes-active" : ""}
+              onClick={e => {
+                e.preventDefault();
+                setOpen(false);
+                onNavigate("/cybersecurity");
+              }}
+            >
+              <span>CyberSec <small className="mobile-notes-tag">LINUX</small></span>
+              <ArrowUpRight size={19} />
+            </a>
+            <a href="/blog" className={onBlog ? "mobile-notes-active" : ""} onClick={e => { e.preventDefault(); setOpen(false); onNavigate("/blog"); }}><span>Blog <small className="mobile-notes-tag">SOON</small></span><ArrowUpRight size={19}/></a>
+            <a
+              href="/certifications"
+              className={onCerts ? "mobile-notes-active" : ""}
+              onClick={e => {
+                e.preventDefault();
+                setOpen(false);
+                onNavigate("/certifications");
+              }}
+            >
+              <span>Certifications <small className="mobile-notes-tag">FREE</small></span>
               <ArrowUpRight size={19} />
             </a>
             <a
@@ -185,22 +398,30 @@ function Header({ currentPath, onNavigate, onSectionClick }) {
               <span>Members <small className="mobile-notes-tag">FLOCK</small></span>
               <ArrowUpRight size={19} />
             </a>
-            {navigation.slice(2).map(([label, id]) => (
+            {communityMenuItems.slice(0, 4).map(item => (
               <a
-                key={id}
-                href={`/#${id}`}
+                key={item.id}
+                href={`/#${item.id}`}
                 onClick={e => {
                   e.preventDefault();
                   setOpen(false);
-                  onSectionClick(id);
+                  onSectionClick(item.id);
                 }}
               >
-                {label}
+                {item.label}
                 <ArrowUpRight size={19} />
               </a>
             ))}
-            <a className="mobile-whatsapp-link" href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-              Join Community <ArrowUpRight size={19} />
+            <a
+              className="mobile-whatsapp-link"
+              href="/members#join"
+              onClick={e => {
+                e.preventDefault();
+                setOpen(false);
+                onJoinFlock();
+              }}
+            >
+              Join the flock <ArrowUpRight size={19} />
             </a>
           </nav>
         </>
@@ -210,70 +431,187 @@ function Header({ currentPath, onNavigate, onSectionClick }) {
 }
 
 const stickers = [
-  { id: "python", name: "Python", file: "python", className: "sticker-python", angle: -13 },
-  { id: "javascript", name: "JavaScript", file: "javascript", className: "sticker-js", angle: 10 },
-  { id: "react", name: "React", file: "react", className: "sticker-react", angle: 13 },
-  { id: "git", name: "Git", file: "git", className: "sticker-git", angle: -11 },
-  { id: "html", name: "HTML", file: "html5", className: "sticker-html", angle: 8 },
-  { id: "cpp", name: "C++", file: "cplusplus", className: "sticker-cpp", angle: -9 },
+  { id: "vibe-prompt", name: "Magic prompt", file: "vibe-prompt-v67", className: "sticker-garuda-cpu", angle: -9 },
+  { id: "vibe-cassette", name: "Code and chill", file: "vibe-cassette-v67", className: "sticker-garuda-rocket", angle: 9 },
+  { id: "vibe-eagle", name: "Coding vibes", file: "vibe-cup-v67", className: "sticker-garuda-terminal", angle: 8 },
+  { id: "eagle-debug", name: "Bug hunter eagle", file: "funny-eagle-debug-v68", className: "sticker-eagle-debug", angle: -7 },
+  { id: "eagle-coffee", name: "Sleepy coffee eagle", file: "funny-eagle-coffee-v68", className: "sticker-eagle-coffee", angle: 7 },
+  { id: "eagle-ship", name: "Rocket eagle", file: "funny-eagle-ship-v68", className: "sticker-eagle-ship", angle: -8 },
 ];
 
 function DraggableSticker({ sticker, position, setPosition, resetKey }) {
-  const ref = useRef(null); const drag = useRef(null); const [dragging, setDragging] = useState(false);
-  useEffect(() => { setDragging(false); drag.current = null; }, [resetKey]);
-  function start(e) { if (e.button !== undefined && e.button !== 0) return; e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); drag.current = { x: e.clientX, y: e.clientY, dx: position.x, dy: position.y }; setDragging(true); }
-  function move(e) { if (!drag.current || !ref.current) return; const hero = ref.current.closest(".hero"); const rect = ref.current.getBoundingClientRect(); const bounds = hero.getBoundingClientRect(); let x = drag.current.dx + e.clientX - drag.current.x; let y = drag.current.dy + e.clientY - drag.current.y; const baseX = rect.left - position.x; const baseY = rect.top - position.y; x = Math.max(bounds.left + 8 - baseX, Math.min(bounds.right - rect.width - 8 - baseX, x)); y = Math.max(bounds.top + 8 - baseY, Math.min(bounds.bottom - rect.height - 8 - baseY, y)); setPosition({ x, y }); }
-  function end(e) { if (e.currentTarget.hasPointerCapture?.(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); drag.current = null; setDragging(false); }
-  function keyboard(e) { if (e.key === "Home") { e.preventDefault(); setPosition({ x: 0, y: 0 }); return; } const keys = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }; if (keys[e.key]) { e.preventDefault(); const [x, y] = keys[e.key]; setPosition(p => ({ x: p.x + x, y: p.y + y })); } }
-  return <button ref={ref} className={`language-sticker ${sticker.className} ${dragging ? "dragging" : ""}`} style={{ "--angle": `${sticker.angle}deg`, "--dx": `${position.x}px`, "--dy": `${position.y}px` }} aria-label={`Drag ${sticker.name} sticker; use arrow keys to move`} title={`${sticker.name} — drag me!`} onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onKeyDown={keyboard} onDoubleClick={() => setPosition({ x: 0, y: 0 })}><img src={`/images/stickers/${sticker.file}.webp`} alt="" draggable="false" /><span>{sticker.name}</span></button>;
+  const ref = useRef(null);
+  const drag = useRef(null);
+  const [dragging, setDragging] = useState(false);
+
+  useEffect(() => {
+    setDragging(false);
+    drag.current = null;
+  }, [resetKey]);
+
+  function start(e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    drag.current = { x: e.clientX, y: e.clientY, dx: position.x, dy: position.y };
+    setDragging(true);
+  }
+
+  function move(e) {
+    if (!drag.current || !ref.current) return;
+    const hero = ref.current.closest(".hero");
+    const rect = ref.current.getBoundingClientRect();
+    const bounds = hero.getBoundingClientRect();
+    let x = drag.current.dx + e.clientX - drag.current.x;
+    let y = drag.current.dy + e.clientY - drag.current.y;
+    const baseX = rect.left - position.x;
+    const baseY = rect.top - position.y;
+    x = Math.max(bounds.left + 8 - baseX, Math.min(bounds.right - rect.width - 8 - baseX, x));
+    y = Math.max(bounds.top + 8 - baseY, Math.min(bounds.bottom - rect.height - 8 - baseY, y));
+    setPosition({ x, y });
+  }
+
+  function end(e) {
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+    drag.current = null;
+    setDragging(false);
+  }
+
+  function keyboard(e) {
+    if (e.key === "Home") {
+      e.preventDefault();
+      setPosition({ x: 0, y: 0 });
+      return;
+    }
+    const keys = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] };
+    if (keys[e.key]) {
+      e.preventDefault();
+      const [x, y] = keys[e.key];
+      setPosition(p => ({ x: p.x + x, y: p.y + y }));
+    }
+  }
+
+  return (
+    <button
+      ref={ref}
+      className={`language-sticker ${sticker.className} ${dragging ? "dragging" : ""}`}
+      style={{ "--angle": `${sticker.angle}deg`, "--dx": `${position.x}px`, "--dy": `${position.y}px` }}
+      aria-label={`Drag ${sticker.name} sticker; use arrow keys to move`}
+      title={`${sticker.name} — drag me!`}
+      onPointerDown={start}
+      onPointerMove={move}
+      onPointerUp={end}
+      onPointerCancel={end}
+      onKeyDown={keyboard}
+      onDoubleClick={() => setPosition({ x: 0, y: 0 })}
+    >
+      <img src={`/images/stickers/${sticker.file}.webp`} alt="" draggable="false" />
+      <span>{sticker.name}</span>
+    </button>
+  );
 }
 
-function Hero({ onNavigate }) {
-  const [positions, setPositions] = useState({}); const [resetKey, setResetKey] = useState(0);
-  const setPosition = (id, value) => setPositions(prev => ({ ...prev, [id]: typeof value === "function" ? value(prev[id] || { x: 0, y: 0 }) : value }));
+function Hero({ onNavigate, onJoinFlock }) {
+  const [positions, setPositions] = useState({});
+  const [resetKey, setResetKey] = useState(0);
+  const setPosition = (id, value) =>
+    setPositions(prev => ({
+      ...prev,
+      [id]: typeof value === "function" ? value(prev[id] || { x: 0, y: 0 }) : value,
+    }));
+
   return (
-    <section className="hero" id="home" aria-labelledby="hero-title">
+    <section className="hero hero-v47" id="home" aria-labelledby="hero-title">
       <div className="hero-sprue-wrap" aria-hidden="true">
         <img className="hero-sprue hero-sprue-main" src="/images/illustrations/hero-sprue.webp" alt="" draggable="false" />
       </div>
-      <div className="hero-collage" aria-hidden="true">
-        <figure className="hero-photo photo-left-one"><img src="/images/club-team.webp" alt="" /><figcaption>build together.</figcaption></figure>
-        <figure className="hero-photo photo-left-two"><img src="/images/club-hack.webp" alt="" /><figcaption>hello, builder!</figcaption></figure>
-        <figure className="hero-photo photo-left-three"><img src="/images/club-table.webp" alt="" /><figcaption>one more commit.</figcaption></figure>
-        <figure className="hero-photo photo-right-one"><img src="/images/club-room.webp" alt="" /><figcaption>make cool stuff.</figcaption></figure>
-        <figure className="hero-photo photo-right-two"><img src="/images/club-hardware.webp" alt="" /><figcaption>your people.</figcaption></figure>
-        <figure className="hero-photo photo-right-three"><img src="/images/club-build.webp" alt="" /><figcaption>ship it together.</figcaption></figure>
+
+      <div className="hero-collage hero-collage-fanned" aria-hidden="true">
+        <figure className="hero-photo photo-left-one">
+          <img src="/images/club-team.webp" alt="" />
+          <figcaption>build together.</figcaption>
+        </figure>
+        <figure className="hero-photo photo-left-two">
+          <img src="/images/club-hack.webp" alt="" />
+          <figcaption>hello, builder!</figcaption>
+        </figure>
+        <figure className="hero-photo photo-left-three">
+          <img src="/images/club-table.webp" alt="" />
+          <figcaption>one more commit.</figcaption>
+        </figure>
+
+        {/* Tactile die-cut mascot & club stickers overlapping the photo fan like Hack Club */}
+        <img
+          className="hero-collage-pin hero-pin-left"
+          src="/images/garuda-flag-logo.webp?v=40"
+          alt=""
+          draggable="false"
+        />
+
+        <figure className="hero-photo photo-right-one">
+          <img src="/images/club-room.webp" alt="" />
+          <figcaption>make cool stuff.</figcaption>
+        </figure>
+        <figure className="hero-photo photo-right-two">
+          <img src="/images/club-hardware.webp" alt="" />
+          <figcaption>your people.</figcaption>
+        </figure>
+        <figure className="hero-photo photo-right-three">
+          <img src="/images/club-build.webp" alt="" />
+          <figcaption>ship it together.</figcaption>
+        </figure>
+
+        <img
+          className="hero-collage-pin hero-pin-right"
+          src="/images/stickers/dev-duck.webp"
+          alt=""
+          draggable="false"
+        />
       </div>
+
       <div className="hero-copy">
         <div className="hero-eyebrow"><i /> OPEN-FOR-ALL STUDENT TECH COMMUNITY</div>
         <h1 id="hero-title">Where <span>builders</span> <br />make cool stuff.</h1>
-        <p>Notes, roadmaps, free certifications, and open-source student projects —<br className="desktop-break" /> all in one community built for curious students everywhere.</p>
-        <div className="hero-cta-wrap hero-cta-dual">
+        <p className="hero-subtitle-clean">
+          Notes, roadmaps, free certifications &amp; open-source student projects —{" "}
+          <br className="desktop-break" />
+          all in one community built for curious students everywhere.
+        </p>
+
+        {/* Hack Club-style tactile airmail postcard pass */}
+        <div className="hero-airmail-card" role="region" aria-label="Join the Garuda Club community">
+          <div className="airmail-top-row">
+            <div className="airmail-origin">
+              <strong>GARUDA CLUB HQ</strong>
+              <span>OPEN BUILDER MOVEMENT · INDIA</span>
+            </div>
+            <div className="airmail-stamp" aria-hidden="true">
+              <img src="/images/garuda-flag-logo.webp?v=40" alt="" draggable="false" />
+              <small>FLOCK MAIL</small>
+            </div>
+          </div>
+
+          <div className="airmail-to-lines">
+            <span className="airmail-to-label">TO:</span>
+            <div className="airmail-to-hand">
+              <span>you, a curious builder</span>
+              <span>any college, anywhere</span>
+            </div>
+          </div>
+
           <a
-            className="button button-red hero-community-btn"
             href={WHATSAPP_COMMUNITY_URL}
+            className="airmail-cta-pill"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span className="community-live-dot" aria-hidden="true" />
-            Join Community
-            <span className="community-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a
-            className="button button-light hero-secondary-btn"
-            href="/shipyard"
-            onClick={e => {
-              e.preventDefault();
-              onNavigate("/shipyard");
-            }}
-          >
-            Open Shipyard
-            <span className="community-arrow" aria-hidden="true">→</span>
+            <span>Join Community</span>
+            <span aria-hidden="true">→</span>
           </a>
         </div>
-        <span className="hero-note">Open for all students · <strong>Notes · Roadmaps · Certifications · Shipyard</strong></span>
       </div>
-      <div className="hero-stickers" aria-label="Draggable programming language stickers">
+
+      <div className="hero-stickers" aria-label="Draggable vibe coding stickers">
         {stickers.map(sticker => (
           <DraggableSticker
             key={sticker.id}
@@ -284,14 +622,23 @@ function Hero({ onNavigate }) {
           />
         ))}
       </div>
-      <div className="sticker-hint" id="sticker-hint"><span>drag the stickers!</span><span aria-hidden="true">↙</span></div>
-      <button className="sticker-reset" onClick={() => { setPositions({}); setResetKey(k => k + 1); }} aria-label="Reset sticker positions">↺ reset</button>
+
+      <button
+        className="sticker-reset"
+        onClick={() => {
+          setPositions({});
+          setResetKey(k => k + 1);
+        }}
+        aria-label="Reset sticker positions"
+      >
+        ↺ reset
+      </button>
       <a className="hero-scroll" href="#about"><span aria-hidden="true">↓</span> scroll for the good stuff</a>
     </section>
   );
 }
 
-function About() {
+function About({ shipCount, memberCount }) {
   return (
     <section className="about section section-plum sprue-backdrop" id="about">
       <div className="container">
@@ -301,7 +648,7 @@ function About() {
           <p>100% open for all students — learn from crisp handbooks, follow clear roadmaps, earn certifications, and ship real projects together.</p>
         </div>
         <div className="about-grid">
-          <div className="about-art reveal">
+          <div className="about-art about-art-v47 reveal">
             <div className="about-paper about-tv-card">
               <span className="paper-kicker">CH 01 // BOOT SEQUENCE</span>
               <img
@@ -309,10 +656,14 @@ function About() {
                 alt="Hand-drawn retro CRT television displaying hello, world! on its glowing terminal screen"
                 loading="lazy"
               />
-              <span className="paper-bottom">made of curiosity & a little chaos.</span>
+              <span className="paper-bottom">made of curiosity &amp; a little chaos.</span>
             </div>
-            <div className="about-sticker"><span>START<br />SOMEWHERE.</span></div>
-            <div className="about-note">your first commit<br />is a big deal.<span aria-hidden="true">↗</span></div>
+            <div className="about-sticker about-sticker-v47">
+              <span>START<br />SOMEWHERE.</span>
+            </div>
+            <div className="about-note about-note-v47">
+              your first commit<br />is a big deal.<span aria-hidden="true">↗</span>
+            </div>
           </div>
           <div className="about-copy reveal">
             <h3>We’re better <span>together.</span></h3>
@@ -320,9 +671,18 @@ function About() {
             <p>Submit your GitHub repos, get upvoted by fellow builders, find collaborators across colleges, and level up step by step — no fancy résumé required.</p>
             <a className="text-link" href="#hub">Explore everything inside the hub <ArrowUpRight size={19} /></a>
             <div className="about-stats">
-              <div><strong>FREE</strong><span>notes, roadmaps &amp; guides.</span></div>
-              <div><strong>LIVE</strong><span>projects &amp; peer upvotes.</span></div>
-              <div><strong>100%</strong><span>open for all students.</span></div>
+              <div>
+                <strong>FREE</strong>
+                <span>notes, certs &amp; guides.</span>
+              </div>
+              <div>
+                <strong>{shipCount > 0 ? `${shipCount}+` : "LIVE"}</strong>
+                <span>student builds docked.</span>
+              </div>
+              <div>
+                <strong>{memberCount > 0 ? `${memberCount}+` : "OPEN"}</strong>
+                <span>verified builder passes.</span>
+              </div>
             </div>
           </div>
         </div>
@@ -337,174 +697,598 @@ const hubPillars = [
     num: "01",
     badge: "LIVE NOW",
     badgeTone: "live",
-    title: "Notes & Handbooks",
+    title: "Notes & Handbooks.",
+    highlight: "Python, C, HTML & CSS handbooks",
     description:
-      "Beginner-to-advanced Python & C handbooks written in plain human language with runnable analogies, line-by-line breakdowns, and practice challenges.",
+      "written in plain human language with runnable analogies, line-by-line breakdowns, and practice challenges.",
     ctaLabel: "Open Club Notes",
     route: "/notes",
     icon: BookOpen,
-    sticker: "/images/stickers/python.webp",
+    artwork: "/images/illustrations/notes-python-eagle.webp",
+    artW: 1120,
+    artH: 625,
+    artBg: "#1d1826",
   },
   {
     id: "shipyard",
     num: "02",
     badge: "LIVE · UPVOTE",
     badgeTone: "live",
-    title: "The Shipyard",
+    title: "The Shipyard.",
+    highlight: "Dock your student build",
     description:
-      "Dock your student build with a stamp icon, field notes, tech stacks, and GitHub source code link. Inspect what peers shipped and boost your favorites live!",
+      "with a stamp icon, field notes, tech stacks, and GitHub source code link. Inspect what peers shipped and boost your favorites live!",
     ctaLabel: "Enter the Shipyard",
     route: "/shipyard",
     icon: FolderGit2,
-    sticker: "/images/stickers/git.webp",
+    artwork: "/images/illustrations/shipyard-pirate-eagle.webp?v=36",
+    artW: 1360,
+    artH: 760,
+    artBg: "radial-gradient(circle at 52% 54%, #3c2233 0%, #191521 82%)",
+    artContain: true,
   },
   {
     id: "roadmaps",
     num: "03",
     badge: "COMING SOON",
     badgeTone: "soon",
-    title: "Tech Roadmaps",
+    title: "Tech Roadmaps.",
+    highlight: "Every tech & career path",
     description:
-      "Step-by-step, zero-fluff learning roadmaps for Full-Stack Web, AI & Python, DSA, Systems Programming, and Open Source contributions.",
-    ctaLabel: "Structured tracks brewing",
-    route: null,
+      "mapped step-by-step for Full-Stack Web, AI, Cybersecurity, Linux, DSA, Cloud, Design, Open Source & Internships.",
+    ctaLabel: "Preview All Roadmaps",
+    route: "/roadmaps",
     icon: Compass,
-    sticker: "/images/stickers/react.webp",
+    artwork: "/images/illustrations/roadmaps-hero-diorama-v56.webp?v=56",
+    artW: 980,
+    artH: 1045,
+    artBg: "#1f1826",
+    artContain: true,
+  },
+  {
+    id: "cybersecurity",
+    num: "04",
+    badge: "LIVE · LINUX",
+    badgeTone: "live",
+    title: "CyberSec & Linux.",
+    highlight: "Linux security field notes",
+    description:
+      "with copy-ready Bash commands, permissions, SUID, log hunting, SSH hardening & live browser CTF decoder labs.",
+    ctaLabel: "Enter CyberSec Wing",
+    route: "/cybersecurity",
+    icon: ShieldCheck,
+    artwork: "/images/illustrations/cyber-linux-card.webp?v=52",
+    artW: 1280,
+    artH: 714,
+    artBg: "#111b20",
   },
   {
     id: "certifications",
-    num: "04",
-    badge: "COMING SOON",
-    badgeTone: "soon",
-    title: "Free Certifications",
+    num: "05",
+    badge: "LIVE · PY + CLAUDE",
+    badgeTone: "live",
+    title: "Free Certifications.",
+    highlight: "HackIndia Python & Claude 101",
     description:
-      "Curated directory of free developer certifications, student cloud packs, exam prep guides, and verified skill credentials.",
-    ctaLabel: "Curated vault brewing",
-    route: null,
+      "— earn official developer & AI fluency credentials with verified badges, PDF certificates, and GitHub proof.",
+    ctaLabel: "Explore Skill Certifications",
+    route: "/certifications",
     icon: Award,
-    sticker: "/images/stickers/dev-duck.webp",
+    artwork: "/images/illustrations/cert-claude-101.webp?v=45",
+    artW: 1040,
+    artH: 637,
+    artBg: "#1c171a",
+  },
+  {
+    id: "members-wall",
+    num: "06",
+    badge: "LIVE · FLOCK",
+    badgeTone: "live",
+    title: "Collector Member Passes.",
+    highlight: "Mint your club lanyard card",
+    description:
+      "with your college, course, LinkedIn & GitHub on the live Firebase builder wall and cheer fellow students.",
+    ctaLabel: "Mint Your Member Pass",
+    route: "/members",
+    icon: Users,
+    artwork: "/images/illustrations/members-flock-eagle.webp?v=36",
+    artW: 1280,
+    artH: 714,
+    artBg: "#221824",
+  },
+  {
+    id: "c-handbook",
+    num: "07",
+    badge: "LIVE · SYSTEMS",
+    badgeTone: "live",
+    title: "C Language Vault.",
+    highlight: "Pointers, structs & memory",
+    description:
+      "explained from absolute zero to systems mastery with visual stack-vs-heap diagrams and terminal labs.",
+    ctaLabel: "Read C Handbook",
+    route: "/notes/c",
+    icon: Terminal,
+    artwork: "/images/illustrations/notes-c-eagle.webp",
+    artW: 1120,
+    artH: 625,
+    artBg: "#1a202c",
   },
 ];
 
 function StudentHub({ onNavigate }) {
+  const [manuallyPaused, setManuallyPaused] = useState(false);
+  const marqueeItems = [...hubPillars, ...hubPillars];
+
   return (
-    <section className="student-hub section section-dark" id="hub">
+    <section className="student-hub section section-dark hub-showcase-section" id="hub">
       <div className="container">
-        <div className="wings-top-row reveal">
-          <div className="section-heading">
+        <div className="hub-showcase-header reveal">
+          <div className="hub-showcase-heading">
             <div className="section-kicker"><span>02</span> / EVERYTHING FOR STUDENTS</div>
-            <h2>One open hub. <br />Everything to <span className="red-word">level up.</span></h2>
+            <h2>One open hub. Everything to <span className="red-word">level up:</span></h2>
             <p>Notes, roadmaps, certifications, open-source peer projects, and much more — free and open to every student.</p>
           </div>
-          <figure className="wings-illustration">
+          <figure className="wings-illustration hub-showcase-figure">
             <img src="/images/illustrations/wings-builders.webp" alt="Hand-drawn Garuda eagle high-fiving a coding ghost buddy beside a laptop, rocket, and soldering iron" loading="lazy" />
             <figcaption>learn, build &amp; ship together ↗</figcaption>
           </figure>
         </div>
+      </div>
 
-        <div className="hub-pillars-grid">
-          {hubPillars.map(item => (
-            <article className="hub-pillar-card reveal" key={item.id}>
-              <div className="hub-pillar-top">
-                <span className="hub-pillar-num">{item.num} /</span>
-                <span className={`hub-status-pill ${item.badgeTone}`}>{item.badge}</span>
-              </div>
-              <div className="hub-pillar-icon-row">
-                <span className="hub-icon-chip">
-                  <item.icon size={20} />
-                </span>
-                <img src={item.sticker} alt="" loading="lazy" draggable="false" />
-              </div>
-              <h3>{item.title}<span>.</span></h3>
-              <p>{item.description}</p>
-              <div className="hub-pillar-foot">
-                {item.route ? (
-                  <a
-                    href={item.route}
-                    className="text-link"
-                    onClick={e => {
-                      e.preventDefault();
-                      onNavigate(item.route);
-                    }}
-                  >
-                    {item.ctaLabel} <ArrowUpRight size={18} />
-                  </a>
-                ) : (
-                  <span className="hub-soon-note">{item.ctaLabel} ✦</span>
-                )}
-              </div>
-            </article>
-          ))}
+      {/* Edge-to-edge infinite horizontal marquee — pauses automatically on cursor hover */}
+      <div
+        className={`hub-marquee-viewport ${manuallyPaused ? "is-paused" : ""}`}
+        aria-label="Garuda Club open student hub showcase"
+      >
+        <div className="hub-marquee-track">
+          {marqueeItems.map((item, idx) => {
+            const isClone = idx >= hubPillars.length;
+            const CardIcon = item.icon;
+            return (
+              <article
+                className={`hub-showcase-card ${item.route ? "is-clickable" : "is-soon"}`}
+                key={`${item.id}-${idx}`}
+                aria-hidden={isClone ? "true" : undefined}
+                onClick={e => {
+                  if (!item.route) return;
+                  if (e.target.closest("a")) return;
+                  onNavigate(item.route);
+                }}
+              >
+                <div
+                  className={`hub-showcase-media ${item.artContain ? "is-contain" : ""}`}
+                  style={{ background: item.artBg }}
+                >
+                  <img
+                    src={item.artwork}
+                    width={item.artW}
+                    height={item.artH}
+                    alt={isClone ? "" : item.title}
+                    draggable="false"
+                  />
+                  <div className="hub-showcase-badges">
+                    <span className="hub-showcase-num">{item.num} /</span>
+                    <span className={`hub-status-pill ${item.badgeTone}`}>{item.badge}</span>
+                  </div>
+                </div>
+
+                <div className="hub-showcase-body">
+                  <p className="hub-showcase-copy">
+                    <strong className="hub-showcase-title">{item.title}</strong>{" "}
+                    <b className="hub-showcase-highlight">{item.highlight}</b>{" "}
+                    {item.description}
+                  </p>
+
+                  <div className="hub-showcase-foot">
+                    {item.route ? (
+                      <a
+                        href={item.route}
+                        className="hub-showcase-cta"
+                        tabIndex={isClone ? -1 : undefined}
+                        onClick={e => {
+                          e.preventDefault();
+                          onNavigate(item.route);
+                        }}
+                      >
+                        <span>{item.ctaLabel}</span>
+                        <span aria-hidden="true">→</span>
+                      </a>
+                    ) : (
+                      <span className="hub-showcase-soon">{item.ctaLabel} ✦</span>
+                    )}
+
+                    <span className="hub-showcase-glyph" aria-hidden="true">
+                      <CardIcon size={15} />
+                    </span>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
+      </div>
 
-        <div className="program-chips">
-          <span><GitBranch size={17} /> Open Source Repos</span>
-          <span><Zap size={17} /> Shipyard Boosts &amp; Upvotes</span>
-          <span><Globe2 size={17} /> Roadmaps, Certifications &amp; More</span>
+      <div className="container">
+        <div className="hub-showcase-bottombar">
+          <a
+            href="/certifications"
+            className="button button-light hub-magazine-pill"
+            onClick={e => {
+              e.preventDefault();
+              onNavigate("/certifications");
+            }}
+          >
+            <span>Explore Skill Certifications &amp; Club Vault →</span>
+          </a>
+
+          <button
+            type="button"
+            className="hub-marquee-pause-btn"
+            onClick={() => setManuallyPaused(p => !p)}
+            aria-pressed={manuallyPaused}
+            aria-label={manuallyPaused ? "Resume auto-scroll" : "Pause auto-scroll"}
+            title={manuallyPaused ? "Resume auto-scroll" : "Pause auto-scroll"}
+          >
+            {manuallyPaused ? <Play size={15} /> : <Pause size={15} />}
+          </button>
         </div>
-
-        <HomeShipyardPreview onNavigate={onNavigate} />
       </div>
     </section>
   );
 }
 
 function Manifesto() {
-  return <section className="manifesto section-plum sprue-backdrop" id="manifesto"><div className="container"><div className="manifesto-heading reveal"><div><div className="section-kicker"><span>03</span> / THE GARUDA WAY</div><h2>A little less gatekeeping. <br />A lot more <span>making.</span></h2></div><img src="/images/illustrations/ghost.webp" alt="" loading="lazy" /></div><div className="values"><article className="reveal"><span className="value-number">01.</span><h3>Start small. <br />Ship anyway.</h3><p>Real repos. Real impact. Your first contribution matters more than a perfect plan.</p></article><article className="reveal"><span className="value-number">02.</span><h3>Learn <br />out loud.</h3><p>Ask the “silly” question. Share what broke. We’re all figuring it out together.</p></article><article className="reveal"><span className="value-number">03.</span><h3>Find your <br />kind of weird.</h3><p>Squad over solo. Find people who’ll debug with you at 2 AM and celebrate when it works.</p></article></div><div className="manifesto-note">Ambitious by nature. Open by choice. <span aria-hidden="true">♥</span></div></div></section>;
+  return (
+    <section className="manifesto section-plum sprue-backdrop" id="manifesto">
+      <div className="container">
+        <div className="manifesto-heading reveal">
+          <div>
+            <div className="section-kicker"><span>03</span> / THE GARUDA WAY</div>
+            <h2>A little less gatekeeping. <br />A lot more <span>making.</span></h2>
+          </div>
+          <img src="/images/illustrations/ghost.webp" alt="" loading="lazy" />
+        </div>
+
+        <div className="values values-v47">
+          <article className="value-card-crimson reveal">
+            <div className="value-card-top">
+              <span className="value-number">01.</span>
+              <code className="value-cmd-pill">$ git push origin v1</code>
+            </div>
+            <h3>Start small. <br />Ship anyway.</h3>
+            <p>Real repos. Real impact. Your messy weekend prototype matters infinitely more than a perfect plan that stays in your head.</p>
+          </article>
+
+          <article className="value-card-amber reveal">
+            <div className="value-card-top">
+              <span className="value-number">02.</span>
+              <code className="value-cmd-pill">#ask-anything</code>
+            </div>
+            <h3>Learn <br />out loud.</h3>
+            <p>Ask the “silly” question. Share the bug that broke your build. Nobody here pretends to know everything — we figure it out together.</p>
+          </article>
+
+          <article className="value-card-teal reveal">
+            <div className="value-card-top">
+              <span className="value-number">03.</span>
+              <code className="value-cmd-pill">2:15 AM squad</code>
+            </div>
+            <h3>Find your <br />kind of weird.</h3>
+            <p>Squad over solo. Meet builders across colleges who’ll debug C pointers with you at midnight and hype your launch day.</p>
+          </article>
+        </div>
+
+        <div className="manifesto-note">Ambitious by nature. Open by choice. <span aria-hidden="true">♥</span></div>
+      </div>
+    </section>
+  );
 }
 
-function Community() {
-  return <section className="community" aria-labelledby="community-title"><div className="community-photos" aria-hidden="true"><img src="/images/club-room.webp" alt="" loading="lazy" /><img src="/images/club-team.webp" alt="" loading="lazy" /><img src="/images/club-build.webp" alt="" loading="lazy" /><img src="/images/club-table.webp" alt="" loading="lazy" /></div><div className="community-card reveal"><span className="community-kicker">THE GOOD STUFF HAPPENS TOGETHER.</span><h2 id="community-title">Find your people. <br />Make your <span>thing.</span></h2><p>Big ideas, small beginnings, and a room full of people who get it. That’s the kind of community we’re building.</p><a className="button button-red" href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">Join Community <ArrowUpRight size={19} /></a></div></section>;
+function JoiningBentoSection({ onNavigate, onJoinFlock, shipCount, memberCount, totalUpvotes }) {
+  return (
+    <section className="joining-bento-section section" id="perks" aria-labelledby="perks-title">
+      <div className="container">
+        <div className="joining-bento-header reveal">
+          <div className="section-kicker"><span>03B</span> / EVERYTHING THAT COMES WITH JOINING</div>
+          <h2 id="perks-title">Not just a chat group — <br />your <span className="red-word">builder launchpad.</span></h2>
+          <p>Every tool, handbook, certification track, and showcase below is 100% free and unlocked the second you hop in.</p>
+        </div>
+
+        {/* Wide Hack Club-style Community Bento Card with Floating White Stat Pills */}
+        <div className="hc-bento-community reveal">
+          <div className="hc-bento-photo-grid" aria-hidden="true">
+            <img src="/images/club-room.webp" alt="" loading="lazy" />
+            <img src="/images/club-team.webp" alt="" loading="lazy" />
+            <img src="/images/club-build.webp" alt="" loading="lazy" />
+            <img src="/images/club-table.webp" alt="" loading="lazy" />
+          </div>
+
+          <div className="hc-bento-community-copy">
+            <div className="hc-bento-title-row">
+              <span className="hc-bento-wa-icon" aria-hidden="true">
+                <MessageCircle size={22} />
+              </span>
+              <h3>Our online community</h3>
+            </div>
+            <p>
+              Hang out, collaborate, and build alongside curious student makers across colleges. Get unstuck when your code breaks, team up for hackathons, or drop your latest repo in discussion.
+            </p>
+            <p className="hc-bento-subcopy">
+              Plus dedicated <strong>Garuda Updates</strong> drops for free developer certifications, open-source sprints, and peer showcases — zero spam.
+            </p>
+            <a
+              className="button button-red hc-bento-cta"
+              href={WHATSAPP_COMMUNITY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Join WhatsApp Community <ArrowUpRight size={18} />
+            </a>
+          </div>
+
+          <div className="hc-floating-stats" aria-label="Live Garuda Club highlights">
+            <div className="hc-stat-pill">
+              <span className="hc-stat-dot is-live" aria-hidden="true" />
+              <strong>24/7</strong>
+              <span>Active Builder Community</span>
+            </div>
+            <div className="hc-stat-pill">
+              <span className="hc-stat-symbol" aria-hidden="true">#</span>
+              <strong>{shipCount > 0 ? shipCount : "Live"}</strong>
+              <span>Student Ships in Shipyard</span>
+            </div>
+            <div className="hc-stat-pill">
+              <span className="hc-stat-symbol" aria-hidden="true">▲</span>
+              <strong>{totalUpvotes > 0 ? `${totalUpvotes}+` : "Peer"}</strong>
+              <span>Builder Upvotes &amp; Cheers</span>
+            </div>
+            <div className="hc-stat-pill">
+              <span className="hc-stat-symbol" aria-hidden="true">✦</span>
+              <strong>{memberCount > 0 ? `${memberCount}+` : "Open"}</strong>
+              <span>Verified Member Passes</span>
+            </div>
+          </div>
+        </div>
+
+        {/* 2x2 Vibrant Editorial Program Cards with Custom Die-Cut Garuda Mascots */}
+        <div className="hc-program-grid">
+          <article className="hc-program-card theme-coral reveal">
+            <div className="hc-program-body">
+              <div className="hc-program-top">
+                <span className="hc-program-logo-chip">⚓ THE SHIPYARD</span>
+                <span className="hc-program-status-pill">
+                  <i aria-hidden="true" /> LIVE · UPVOTE
+                </span>
+              </div>
+              <h3 className="hc-program-title">Dock your GitHub builds.</h3>
+              <p className="hc-program-lead">
+                Ship any project, attach your source repo &amp; climb the live peer upvote board with fellow student builders.
+              </p>
+              <div className="hc-program-actions">
+                <a
+                  href="/shipyard"
+                  className="hc-program-btn btn-cream"
+                  onClick={e => {
+                    e.preventDefault();
+                    onNavigate("/shipyard");
+                  }}
+                >
+                  Launch a Ship →
+                </a>
+                <span className="hc-program-channel">Open to all stacks</span>
+              </div>
+            </div>
+            <div className="hc-program-art-wrap" aria-hidden="true">
+              <span className="hc-program-art-glow" />
+              <img
+                className="hc-program-mascot"
+                src="/images/illustrations/perk-shipyard.webp?v=50"
+                width="458"
+                height="520"
+                alt=""
+                loading="lazy"
+                draggable="false"
+              />
+            </div>
+          </article>
+
+          <article className="hc-program-card theme-paper-stamp reveal">
+            <div className="hc-program-body">
+              <div className="hc-program-top">
+                <span className="hc-program-logo-chip chip-ink">📖 CLUB HANDBOOKS</span>
+                <span className="hc-program-status-pill pill-ink">
+                  <i aria-hidden="true" /> PY + C FREE
+                </span>
+              </div>
+              <h3 className="hc-program-title">Master Python&nbsp;&amp;&nbsp;C.</h3>
+              <p className="hc-program-lead">
+                Go from absolute zero to memory pointers with plain-human notes, visual analogies &amp; runnable terminal labs.
+              </p>
+              <div className="hc-program-actions">
+                <a
+                  href="/notes"
+                  className="hc-program-btn btn-dark"
+                  onClick={e => {
+                    e.preventDefault();
+                    onNavigate("/notes");
+                  }}
+                >
+                  Read Handbooks →
+                </a>
+                <span className="hc-program-channel">2 full tracks live</span>
+              </div>
+            </div>
+            <div className="hc-program-art-wrap" aria-hidden="true">
+              <span className="hc-program-art-glow" />
+              <img
+                className="hc-program-mascot"
+                src="/images/illustrations/perk-handbooks.webp?v=50"
+                width="520"
+                height="280"
+                alt=""
+                loading="lazy"
+                draggable="false"
+              />
+            </div>
+          </article>
+
+          <article className="hc-program-card theme-navy reveal">
+            <div className="hc-program-body">
+              <div className="hc-program-top">
+                <span className="hc-program-logo-chip chip-cyan">🎓 SKILL CERTIFICATIONS</span>
+                <span className="hc-program-status-pill pill-cyan">
+                  <i aria-hidden="true" /> 100% FREE
+                </span>
+              </div>
+              <h3 className="hc-program-title">Earn official credentials.</h3>
+              <p className="hc-program-lead">
+                Complete HackIndia Python &amp; Anthropic Claude 101 tracks to unlock verified certificates &amp; LinkedIn badges.
+              </p>
+              <div className="hc-program-actions">
+                <a
+                  href="/certifications"
+                  className="hc-program-btn btn-crimson"
+                  onClick={e => {
+                    e.preventDefault();
+                    onNavigate("/certifications");
+                  }}
+                >
+                  Start Free Track →
+                </a>
+                <span className="hc-program-channel">2 official credentials</span>
+              </div>
+            </div>
+            <div className="hc-program-art-wrap" aria-hidden="true">
+              <span className="hc-program-art-glow" />
+              <img
+                className="hc-program-mascot"
+                src="/images/illustrations/perk-certs.webp?v=50"
+                width="520"
+                height="422"
+                alt=""
+                loading="lazy"
+                draggable="false"
+              />
+            </div>
+          </article>
+
+          <article className="hc-program-card theme-plum-gold reveal">
+            <div className="hc-program-body">
+              <div className="hc-program-top">
+                <span className="hc-program-logo-chip chip-gold">🪪 COLLECTOR PASS</span>
+                <span className="hc-program-status-pill pill-gold">
+                  <i aria-hidden="true" /> ONGOING
+                </span>
+              </div>
+              <h3 className="hc-program-title">Claim your builder&nbsp;ID.</h3>
+              <p className="hc-program-lead">
+                Mint your personalized Garuda lanyard pass with your college, course, GitHub &amp; LinkedIn on the live wall!
+              </p>
+              <div className="hc-program-actions">
+                <a
+                  href="/members#join"
+                  className="hc-program-btn btn-gold"
+                  onClick={e => {
+                    e.preventDefault();
+                    onJoinFlock();
+                  }}
+                >
+                  Mint Your Pass →
+                </a>
+                <span className="hc-program-channel">Instant Firebase pass</span>
+              </div>
+            </div>
+            <div className="hc-program-art-wrap" aria-hidden="true">
+              <span className="hc-program-art-glow" />
+              <img
+                className="hc-program-mascot"
+                src="/images/illustrations/perk-pass.webp?v=50"
+                width="520"
+                height="507"
+                alt=""
+                loading="lazy"
+                draggable="false"
+              />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  );
 }
 
-const founders = [
+const teamMembers = [
   {
     id: "01",
-    initials: "TT",
-    channel: "CH 01 · GIT & OSS",
-    liveTag: "OSS ARCHITECT",
     name: "Tanmay Tiwari",
-    role: "CO-FOUNDER · GARUDA CLUB",
+    roleBadge: "CO-FOUNDER",
+    subRole: "Co-Founder · OSS & Git",
+    handle: "@Tanmay-Tiwaricyber",
     linkedin: "https://www.linkedin.com/in/tanmay-tiwari-a4a551235/",
-    character: "/images/illustrations/founder-tanmay.webp",
-    characterAlt: "Custom zine illustration of Tanmay's builder character with a retro terminal monitor head, crimson hoodie, sticker-covered laptop, and Garuda eagle on his shoulder",
-    badgeSticker: "/images/stickers/git.webp",
-    bio: "Started Garuda Club so no student builder has to learn Git, open source, or real-world shipping alone.",
+    character: "/images/illustrations/founder-tanmay.webp?v=49",
+    characterW: 271,
+    characterH: 520,
+    platform: "/images/illustrations/team-platform-crimson.webp?v=49",
+    characterAlt: "Full-body standing cartoon illustration of Tanmay with a retro terminal monitor head, crimson hoodie, sticker-covered laptop, and Garuda eagle on his shoulder",
+    about: "Co-founded Garuda Club so no student builder has to learn Git, Linux, open source, or real-world shipping alone.",
     quote: "“Ship your messy v1 — we’ll debug the rest together.”",
-    tags: ["Open Source", "First PR Labs", "Community"],
-    specs: [
-      ["handle", "@Tanmay-Tiwaricyber"],
-      ["wing", "Git, Linux & Open Source"],
-      ["fuel", "Adrak Chai · 2:15 AM commits"],
-      ["motto", "0 gatekeeping, 100% shipping"],
-    ],
-    stamp: "flock #001",
+    tags: ["Open Source", "Git & Linux", "Community"],
     icon: Terminal,
-    className: "founder-card-one",
+    theme: "crimson",
   },
   {
     id: "02",
-    initials: "AV",
-    channel: "CH 02 · HACK NIGHTS",
-    liveTag: "SPRINT CAPTAIN",
     name: "Aditya Verma",
-    role: "CO-FOUNDER · GARUDA CLUB",
+    roleBadge: "CO-FOUNDER",
+    subRole: "Co-Founder · Build Sprints",
+    handle: "@Aditya-Verma",
     linkedin: "https://www.linkedin.com/in/aditya-verma-413383434/",
-    character: "/images/illustrations/founder-aditya.webp",
-    characterAlt: "Custom zine illustration of Aditya's builder character with a pixel-grin arcade screen head, GC bomber jacket, launching rocket, coffee mug, and friendly ghost buddy",
-    badgeSticker: "/images/stickers/react.webp",
-    bio: "Turns wild midnight “what ifs” into 48-hour hackathon sprints, working prototypes, and fearless builder squads.",
+    character: "/images/illustrations/founder-aditya.webp?v=49",
+    characterW: 361,
+    characterH: 520,
+    platform: "/images/illustrations/team-platform-amber.webp?v=49",
+    characterAlt: "Full-body standing cartoon illustration of Aditya with an arcade screen head, GC bomber jacket, launching rocket, coffee mug, and friendly ghost buddy",
+    about: "Co-founded Garuda Club to turn midnight “what ifs” into 48-hour hackathon sprints, working prototypes, and fearless builder squads.",
     quote: "“Give a small team a weekend and watch magic happen.”",
-    tags: ["Hackathons", "Build Sprints", "Ship Fast"],
-    specs: [
-      ["handle", "@Aditya-Verma"],
-      ["wing", "48h Hackathons & Prototypes"],
-      ["fuel", "Lightning Brew + Hardware Rigs"],
-      ["motto", "Demo day > slide decks"],
-    ],
-    stamp: "flock #002",
+    tags: ["Hackathons", "48h Sprints", "Prototypes"],
     icon: Sparkles,
-    className: "founder-card-two",
+    theme: "amber",
+  },
+  {
+    id: "03",
+    name: "ShadowXg",
+    roleBadge: "CYBERSECURITY LEAD",
+    subRole: "Cybersecurity Lead · SecOps",
+    handle: "@ShadowXg",
+    linkedin: "https://www.linkedin.com/in/shadowxg/",
+    character: "/images/illustrations/founder-mangal.webp?v=49",
+    characterW: 316,
+    characterH: 520,
+    platform: "/images/illustrations/team-platform-emerald.webp?v=49",
+    characterAlt: "Full-body standing cartoon illustration of ShadowXg with a dark cyber-shield monitor head, charcoal hoodie, golden microchip shield, security laptop, and cyber-goggles Garuda eagle",
+    about: "Leads cybersecurity labs, CTF challenges, and ethical hacking sessions so Garuda builders ship resilient, secure-by-design projects.",
+    quote: "“Think like an attacker — engineer like a defender.”",
+    tags: ["Cybersecurity", "CTF & Pentest", "AppSec"],
+    icon: ShieldCheck,
+    theme: "emerald",
+  },
+  {
+    id: "04",
+    name: "Mayank Tiwari",
+    roleBadge: "NETWORK ENGINEER",
+    subRole: "Network Engineer · Infra & Routing",
+    handle: "@Mayank-Tiwari",
+    linkedin: "https://www.linkedin.com/in/mayank-tiwari-2b176b251/",
+    character: "/images/illustrations/founder-mayank.webp?v=58",
+    characterW: 314,
+    characterH: 520,
+    platform: "/images/illustrations/team-platform-cyan.webp?v=58",
+    characterAlt: "Full-body standing cartoon illustration of Mayank Tiwari with a twin-antenna network topology monitor head, navy tech utility jacket, glowing cyan wireless router, RJ45/BGP laptop with coiled patch cables, and headset Garuda eagle",
+    about: "Architects network topologies, routing & switching labs, packet-level diagnostics, and resilient infrastructure guides for Garuda builders.",
+    quote: "“Every great system runs on clean packets and rock-solid links.”",
+    tags: ["Networking", "TCP/IP & Routing", "Infra"],
+    icon: Network,
+    theme: "cyan",
   },
 ];
 
@@ -516,143 +1300,167 @@ function LinkedInIcon() {
   );
 }
 
-function FounderPassCard({ founder }) {
-  const [view, setView] = useState("art");
-  const Icon = founder.icon;
+function TeamStandCard({ member, isActive, onSelect }) {
+  const Icon = member.icon;
 
   return (
-    <article className={`founder-card ${founder.className} reveal`}>
-      <span className="founder-tape" aria-hidden="true" />
-      <div className="founder-lanyard-slot" aria-hidden="true">
-        <span />
-      </div>
-
-      <div className="founder-card-top">
-        <span className="founder-pass-id">
-          <Icon size={13} /> PASS #{founder.id}
+    <article
+      className={`team-stand-card theme-${member.theme} ${isActive ? "is-active" : ""} reveal`}
+      tabIndex={0}
+      aria-label={`${member.name} — ${member.subRole}`}
+      onClick={e => {
+        if (e.target.closest("a")) return;
+        onSelect(isActive ? null : member.id);
+      }}
+      onKeyDown={e => {
+        if (e.key === "Enter" || e.key === " ") {
+          if (e.target.closest("a")) return;
+          e.preventDefault();
+          onSelect(isActive ? null : member.id);
+        }
+      }}
+    >
+      {/* Top Floating Role Pill */}
+      <div className="team-stand-top-pill">
+        <span className="team-stand-num">#{member.id}</span>
+        <span className="team-stand-role-badge">
+          <Icon size={12} aria-hidden="true" />
+          {member.roleBadge}
         </span>
-        <div className="founder-top-right">
-          <span className="founder-live-pill">
-            <i aria-hidden="true" /> {founder.liveTag}
-          </span>
-          <span className="founder-monogram" aria-hidden="true">{founder.initials}</span>
-        </div>
       </div>
 
-      <div className={`founder-character-stage ${view === "specs" ? "is-specs" : ""}`}>
-        <span className="founder-channel-pill">{founder.channel}</span>
+      {/* Individual Full-Body Standing Character on Hand-Drawn Stage Platform */}
+      <div className="team-character-figure">
+        <div className="team-character-aura" aria-hidden="true" />
+        <img
+          className="team-character-stand-img"
+          src={member.character}
+          width={member.characterW}
+          height={member.characterH}
+          alt={member.characterAlt}
+          loading="lazy"
+          draggable="false"
+        />
+        <img
+          className="team-stage-platform-img"
+          src={member.platform}
+          width="456"
+          height="195"
+          alt=""
+          aria-hidden="true"
+          draggable="false"
+        />
+      </div>
 
-        <button
-          type="button"
-          className="founder-stage-toggle"
-          onClick={() => setView(v => (v === "art" ? "specs" : "art"))}
-          aria-label={view === "art" ? `View ${founder.name} terminal specs` : `View ${founder.name} character illustration`}
-        >
-          {view === "art" ? ">_ Specs" : "✦ Art"}
-        </button>
+      {/* Default Clean Plinth Nameplate (fades smoothly when hover dossier opens) */}
+      <div className="team-stand-plinth">
+        <h3>{member.name}<span>.</span></h3>
+        <p className="team-stand-subrole">{member.subRole}</p>
+        <span className="team-hover-cue" aria-hidden="true">
+          ✦ Hover for details &amp; LinkedIn
+        </span>
+      </div>
 
-        {view === "art" ? (
-          <>
-            <img
-              className="founder-character-img"
-              src={founder.character}
-              alt={founder.characterAlt}
-              loading="lazy"
-              draggable="false"
-            />
-            <img
-              className="founder-stage-sticker"
-              src={founder.badgeSticker}
-              alt=""
-              aria-hidden="true"
-              draggable="false"
-            />
-          </>
-        ) : (
-          <div className="founder-specs-terminal" role="region" aria-label={`${founder.name} builder dossier`}>
-            <div className="founder-specs-cmd">$ garuda whoami --pass={founder.id}</div>
-            <dl className="founder-specs-list">
-              {founder.specs.map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
+      {/* Hover / Focus / Tap-Revealed Dossier Card */}
+      <div className="team-hover-dossier" role="region" aria-label={`About ${member.name}`}>
+        <span className="team-dossier-tape" aria-hidden="true" />
+
+        <div className="team-dossier-head">
+          <div>
+            <h4>{member.name}<span>.</span></h4>
+            <span className="team-dossier-role">{member.subRole}</span>
           </div>
-        )}
-      </div>
-
-      <div className="founder-title-wrap">
-        <div className="founder-name-row">
-          <h3>{founder.name}<span>.</span></h3>
-          <span className="founder-stamp">{founder.stamp}</span>
+          <code className="team-dossier-handle">{member.handle}</code>
         </div>
-        <span className="founder-role">{founder.role}</span>
-      </div>
 
-      <p className="founder-bio">{founder.bio}</p>
-      <blockquote className="founder-quote">{founder.quote}</blockquote>
+        <p className="team-dossier-bio">{member.about}</p>
+        <blockquote className="team-dossier-quote">{member.quote}</blockquote>
 
-      <div className="founder-tags">
-        {founder.tags.map(tag => <span key={tag}>{tag}</span>)}
-      </div>
+        <div className="team-dossier-tags">
+          {member.tags.map(tag => (
+            <span key={tag}>{tag}</span>
+          ))}
+        </div>
 
-      <div className="founder-divider" aria-hidden="true" />
-
-      <div className="founder-card-bottom">
-        <a
-          className="founder-linkedin-btn"
-          href={founder.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Connect with ${founder.name} on LinkedIn`}
-        >
-          <span className="founder-in-badge" aria-hidden="true">
-            <LinkedInIcon />
-          </span>
-          <span>Connect on LinkedIn</span>
-          <ArrowUpRight size={15} />
-        </a>
-        <span className="founder-barcode" aria-hidden="true" title={`PASS-${founder.id}-GARUDA`} />
+        <div className="team-dossier-foot">
+          <a
+            className="founder-linkedin-btn team-linkedin-cta"
+            href={member.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Connect with ${member.name} on LinkedIn`}
+          >
+            <span className="founder-in-badge" aria-hidden="true">
+              <LinkedInIcon />
+            </span>
+            <span>Connect on LinkedIn</span>
+            <ArrowUpRight size={15} />
+          </a>
+        </div>
       </div>
     </article>
   );
 }
 
 function People({ onNavigate }) {
+  const [activeMemberId, setActiveMemberId] = useState(null);
+
   return (
-    <section className="people section section-plum sprue-backdrop" id="people">
+    <section className="people team-lineup-section section section-plum sprue-backdrop" id="team">
+      <span id="people" className="team-legacy-anchor" aria-hidden="true" />
       <div className="container">
         <div className="people-heading reveal">
           <div>
-            <div className="section-kicker"><span>04</span> / THE FLOCK</div>
-            <h2>Meet the humans <br />behind <span className="red-word">the bird.</span></h2>
+            <div className="section-kicker"><span>04</span> / THE TEAM</div>
+            <h2>Meet the team <br />behind <span className="red-word">the bird.</span></h2>
           </div>
-          <div className="people-handnote">small flock,<br />big dreams!<span aria-hidden="true">↙</span></div>
+          <div className="people-handnote">hover any builder<br />to inspect!<span aria-hidden="true">↙</span></div>
         </div>
-        <div className="people-grid">
-          {founders.map(founder => (
-            <FounderPassCard key={founder.id} founder={founder} />
+
+        <div className="team-stand-grid" onMouseLeave={() => setActiveMemberId(null)}>
+          {teamMembers.map(member => (
+            <TeamStandCard
+              key={member.id}
+              member={member}
+              isActive={activeMemberId === member.id}
+              onSelect={setActiveMemberId}
+            />
           ))}
-          <div className="people-invite reveal">
-            <img className="invite-illustration" src="/images/illustrations/flock-campfire.webp" alt="Hand-drawn Garuda and coding buddies gathered around a glowing red laptop with coffee mugs" loading="lazy" />
-            <h3>Your name <br />could be <span>next.</span></h3>
-            <p>Students from every college &amp; course are building here. Browse the member directory or pull up a chair!</p>
-            <div className="people-invite-actions">
-              <a
-                className="button button-red"
-                href="/members"
-                onClick={e => {
-                  e.preventDefault();
-                  onNavigate("/members");
-                }}
-              >
-                Meet All Members <ArrowUpRight size={18} />
-              </a>
-              <a className="button button-light" href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">Join Community <ArrowUpRight size={18} /></a>
+        </div>
+
+        <div className="team-flock-strip reveal">
+          <div className="team-flock-strip-left">
+            <img
+              className="team-flock-strip-art"
+              src="/images/illustrations/flock-campfire.webp"
+              alt=""
+              loading="lazy"
+            />
+            <div>
+              <h3>Your name could be <span>next on the wall.</span></h3>
+              <p>Students across every college &amp; course are building together here — mint your free collector pass or hop into the community!</p>
             </div>
-            <span className="invite-note">yes, you. <span aria-hidden="true">↖</span></span>
+          </div>
+
+          <div className="team-flock-strip-actions">
+            <a
+              className="button button-red"
+              href="/members"
+              onClick={e => {
+                e.preventDefault();
+                onNavigate("/members");
+              }}
+            >
+              Meet All Members <ArrowUpRight size={18} />
+            </a>
+            <a
+              className="button button-light"
+              href={WHATSAPP_COMMUNITY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Join Community <ArrowUpRight size={18} />
+            </a>
           </div>
         </div>
       </div>
@@ -661,19 +1469,60 @@ function People({ onNavigate }) {
 }
 
 const faqs = [
-  ["Do I need coding experience to join?", "Nope! Curiosity is enough. Start with our beginner-friendly Python & C handbooks, ask questions freely, and learn step by step with fellow students."],
+  ["Do I need coding experience to join?", "Nope! Curiosity is enough. Start with our beginner-friendly Python, C, HTML & CSS handbooks, ask questions freely, and learn step by step with fellow students."],
   ["Who can join Garuda Club?", "Garuda Club is 100% open for all students across any college, any course (B.Tech, BCA, MCA, B.Sc, Diploma, and beyond), and any year."],
-  ["What can I find & do here?", "Free coding notes & handbooks, upcoming developer roadmaps & free certification directories, the live Shipyard where you can dock your GitHub repo and collect peer upvotes, and collector member passes."],
+  ["What can I find & do here?", "Free coding notes & handbooks, official HackIndia Python & Claude 101 certifications, the live Shipyard where you can dock your GitHub repo and collect peer upvotes, and collector member passes."],
   ["How do I dock a build or mint my member pass?", "Head to Shipyard to launch your build (name, stamp icon, details, tech stacks & GitHub link) live to Firebase, mint your pass on Members, and hop into our WhatsApp community!"],
 ];
 
 function FAQ() {
   const [open, setOpen] = useState(0);
-  return <section className="faq section section-berry" id="faq"><div className="container faq-grid"><div className="faq-heading reveal"><div className="section-kicker"><span>05</span> / GOOD QUESTIONS</div><h2>Everything you <br />want to <span className="red-word">know.</span></h2><p>No gatekeeping. Not even in the FAQ.</p><img className="faq-doodle" src="/images/illustrations/ghost.webp" alt="" loading="lazy" /></div><div className="faq-list reveal">{faqs.map(([question, answer], i) => <article key={question} className={open === i ? "faq-item open" : "faq-item"}><button onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i} aria-controls={`faq-${i}`}>{question}{open === i ? <Minus size={20} /> : <Plus size={20} />}</button><div id={`faq-${i}`} hidden={open !== i}><p>{answer}</p></div></article>)}</div></div></section>;
+  return (
+    <section className="faq section section-berry" id="faq">
+      <div className="container faq-grid">
+        <div className="faq-heading reveal">
+          <div className="section-kicker"><span>05</span> / GOOD QUESTIONS</div>
+          <h2>Everything you <br />want to <span className="red-word">know.</span></h2>
+          <p>No gatekeeping. Not even in the FAQ.</p>
+          <img className="faq-doodle" src="/images/illustrations/ghost.webp" alt="" loading="lazy" />
+        </div>
+        <div className="faq-list reveal">
+          {faqs.map(([question, answer], i) => (
+            <article key={question} className={open === i ? "faq-item open" : "faq-item"}>
+              <button onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i} aria-controls={`faq-${i}`}>
+                {question}
+                {open === i ? <Minus size={20} /> : <Plus size={20} />}
+              </button>
+              <div id={`faq-${i}`} hidden={open !== i}>
+                <p>{answer}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function Join() {
-  return <section className="join sprue-backdrop-strong" id="join"><div className="container join-inner"><div className="join-copy reveal"><div className="section-kicker"><span>06</span> / YOUR NEXT CHAPTER</div><h2>Got an idea? <br />Let’s give it <span>wings.</span></h2><p>No experience required. Just curiosity.</p><div className="join-actions"><a className="button button-light" href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">Join Community <ArrowUpRight size={20} /></a></div></div><img className="join-mascot" src="/images/illustrations/wings-builders.webp" alt="" loading="lazy" /><div className="join-note">let’s make<br />something cool.<span aria-hidden="true">↙</span></div></div></section>;
+  return (
+    <section className="join sprue-backdrop-strong" id="join">
+      <div className="container join-inner">
+        <div className="join-copy reveal">
+          <div className="section-kicker"><span>06</span> / YOUR NEXT CHAPTER</div>
+          <h2>Got an idea? <br />Let’s give it <span>wings.</span></h2>
+          <p>No experience required. Just curiosity.</p>
+          <div className="join-actions">
+            <a className="button button-light" href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">
+              Join Community <ArrowUpRight size={20} />
+            </a>
+          </div>
+        </div>
+        <img className="join-mascot" src="/images/illustrations/wings-builders.webp" alt="" loading="lazy" />
+        <div className="join-note">let’s make<br />something cool.<span aria-hidden="true">↙</span></div>
+      </div>
+    </section>
+  );
 }
 
 function Footer({ onNavigate, onSectionClick }) {
@@ -714,7 +1563,7 @@ function Footer({ onNavigate, onSectionClick }) {
           <div className="hc-footer-columns">
             <div className="hc-footer-brand-col">
               <a
-                className="hc-footer-flag"
+                className="hc-footer-flag hc-footer-eagle-flag"
                 href="/"
                 aria-label="Garuda Club home"
                 onClick={e => {
@@ -722,8 +1571,14 @@ function Footer({ onNavigate, onSectionClick }) {
                   onNavigate("/");
                 }}
               >
-                <img className="hc-footer-crest" src="/images/garuda-logo.webp" alt="" draggable="false" />
-                <span className="hc-flag-ribbon">GARUDA CLUB</span>
+                <img
+                  className="hc-footer-flag-logo"
+                  src="/images/garuda-footer-logo.webp?v=41"
+                  width="720"
+                  height="365"
+                  alt="Garuda Club"
+                  draggable="false"
+                />
               </a>
 
               <p className="hc-footer-tagline">For students, by builders.</p>
@@ -768,12 +1623,12 @@ function Footer({ onNavigate, onSectionClick }) {
                   </svg>
                 </a>
                 <a
-                  href="/#people"
-                  aria-label="Co-Founders and Flock"
-                  title="Meet the Flock"
+                  href="/#team"
+                  aria-label="Core Team and Flock"
+                  title="Meet the Team"
                   onClick={e => {
                     e.preventDefault();
-                    onSectionClick("people");
+                    onSectionClick("team");
                   }}
                 >
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
@@ -787,20 +1642,26 @@ function Footer({ onNavigate, onSectionClick }) {
               <h4>Community</h4>
               <a href="/#about" onClick={e => { e.preventDefault(); onSectionClick("about"); }}>About Garuda</a>
               <a href="/#hub" onClick={e => { e.preventDefault(); onSectionClick("hub"); }}>Student Hub</a>
+              <a href="/#perks" onClick={e => { e.preventDefault(); onSectionClick("perks"); }}>What You Get</a>
               <a href="/shipyard" onClick={e => { e.preventDefault(); onNavigate("/shipyard"); }}>The Shipyard</a>
               <a href="/members" onClick={e => { e.preventDefault(); onNavigate("/members"); }}>Members Directory</a>
-              <a href="/#people" onClick={e => { e.preventDefault(); onSectionClick("people"); }}>Co-Founders</a>
+              <a href="/#team" onClick={e => { e.preventDefault(); onSectionClick("team"); }}>Team</a>
               <a href="/#faq" onClick={e => { e.preventDefault(); onSectionClick("faq"); }}>Good Questions</a>
             </nav>
 
             <nav className="hc-footer-nav" aria-label="Builder resources">
               <h4>Learn &amp; Ship</h4>
               <a href="/notes" onClick={e => { e.preventDefault(); onNavigate("/notes"); }}>Club Notes Hub</a>
+              <a href="/blog" onClick={e => { e.preventDefault(); onNavigate("/blog"); }}>Garuda Blog</a>
+              <a href="/roadmaps" onClick={e => { e.preventDefault(); onNavigate("/roadmaps"); }}>Tech Roadmaps</a>
+              <a href="/cybersecurity" onClick={e => { e.preventDefault(); onNavigate("/cybersecurity"); }}>CyberSec &amp; Linux Notes</a>
+              <a href="/notes/javascript" onClick={e => { e.preventDefault(); onNavigate("/notes/javascript"); }}>JavaScript Handbook</a>
+              <a href="/notes/css" onClick={e => { e.preventDefault(); onNavigate("/notes/css"); }}>CSS Handbook</a>
+              <a href="/notes/html" onClick={e => { e.preventDefault(); onNavigate("/notes/html"); }}>HTML Handbook</a>
               <a href="/notes/python" onClick={e => { e.preventDefault(); onNavigate("/notes/python"); }}>Python Handbook</a>
               <a href="/notes/c" onClick={e => { e.preventDefault(); onNavigate("/notes/c"); }}>C Language Handbook</a>
               <a href="/shipyard" onClick={e => { e.preventDefault(); onNavigate("/shipyard"); }}>Launch &amp; Upvote Ships</a>
-              <a href="/#hub" onClick={e => { e.preventDefault(); onSectionClick("hub"); }}>Roadmaps (Coming Soon)</a>
-              <a href="/#hub" onClick={e => { e.preventDefault(); onSectionClick("hub"); }}>Certifications (Coming Soon)</a>
+              <a href="/certifications" onClick={e => { e.preventDefault(); onNavigate("/certifications"); }}>Skill Certifications</a>
               <a href={WHATSAPP_COMMUNITY_URL} target="_blank" rel="noopener noreferrer">Join WhatsApp Community</a>
               <button type="button" className="hc-footer-link-btn" onClick={share}>
                 {copied ? "Link copied ✓" : "Share Page Link"}
@@ -827,10 +1688,61 @@ function Footer({ onNavigate, onSectionClick }) {
   );
 }
 
+function shouldAutoOpenJoinForm() {
+  const path = normalizeRoute(window.location.pathname);
+  if (path !== "/members") return false;
+  const hash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+  const params = new URLSearchParams(window.location.search || "");
+  return hash === "join" || hash === "join-form" || hash === "membership" || params.has("join");
+}
+
 function App() {
   const [route, setRoute] = useState(() => normalizeRoute(window.location.pathname));
   const [topicAnchor, setTopicAnchor] = useState(() => window.location.hash.replace(/^#/, "") || "");
   const [laserTick, setLaserTick] = useState(0);
+  const [joinFormTick, setJoinFormTick] = useState(() => (shouldAutoOpenJoinForm() ? 1 : 0));
+  const [liveStats, setLiveStats] = useState({ ships: 0, members: 0, interactions: 0 });
+
+  useEffect(() => {
+    document.documentElement.removeAttribute("data-theme");
+    try {
+      window.localStorage.removeItem("garuda-theme-v1");
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  useEffect(() => {
+    let shipsArr = [];
+    let membersArr = [];
+    const recompute = () => {
+      const shipVotes = shipsArr.reduce((acc, s) => acc + (Number(s.upvotes) || 0), 0);
+      const memberCheers = membersArr.reduce((acc, m) => acc + (Number(m.cheers) || 0), 0);
+      setLiveStats({
+        ships: shipsArr.length,
+        members: membersArr.length,
+        interactions: shipVotes + memberCheers,
+      });
+    };
+    const unsubShips = subscribeShipyard(
+      list => {
+        shipsArr = Array.isArray(list) ? list : [];
+        recompute();
+      },
+      () => {}
+    );
+    const unsubMembers = subscribeMembers(
+      list => {
+        membersArr = Array.isArray(list) ? list : [];
+        recompute();
+      },
+      () => {}
+    );
+    return () => {
+      if (typeof unsubShips === "function") unsubShips();
+      if (typeof unsubMembers === "function") unsubMembers();
+    };
+  }, []);
 
   useEffect(() => {
     const finish = () => window.__finishGarudaLoader?.();
@@ -850,9 +1762,24 @@ function App() {
     }
     setRoute(target);
     setTopicAnchor(anchor);
+    if (target === "/members" && (anchor === "join" || anchor === "join-form")) {
+      setJoinFormTick(t => t + 1);
+    }
     if (!anchor) {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
+  }, []);
+
+  const openMembershipForm = useCallback(() => {
+    const url = "/members#join";
+    if (window.location.pathname + window.location.hash !== url) {
+      window.history.pushState({}, "", url);
+      setLaserTick(t => t + 1);
+    }
+    setRoute("/members");
+    setTopicAnchor("join");
+    setJoinFormTick(t => t + 1);
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
   const goToHomeSection = useCallback(sectionId => {
@@ -874,6 +1801,9 @@ function App() {
     const onPop = () => {
       setRoute(normalizeRoute(window.location.pathname));
       setTopicAnchor(window.location.hash.replace(/^#/, "") || "");
+      if (shouldAutoOpenJoinForm()) {
+        setJoinFormTick(t => t + 1);
+      }
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
@@ -881,12 +1811,20 @@ function App() {
 
   useEffect(() => {
     const titleMap = {
-      "/": "Garuda Club — Open Student Tech Community (Notes, Roadmaps, Certifications & Shipyard)",
-      "/notes": "Club Notes (Python & C) — Garuda Club",
+      "/": "Garuda Club — Open Student Tech Community (Notes, Roadmaps, CyberSec, Certifications & Shipyard)",
+      "/notes": "Club Notes (Python, C, HTML, CSS & JavaScript) — Garuda Club",
+      "/notes/javascript": "JavaScript Notes: Beginner to Advanced — Garuda Club",
+      "/notes/css": "CSS Notes: Basic to Advanced — Garuda Club",
+      "/notes/html": "HTML Notes: Basic to Advanced — Garuda Club",
       "/notes/python": "Python Notes (Basic to Advanced) — Garuda Club",
       "/notes/c": "C Language Notes (Basic to Advanced) — Garuda Club",
+      "/blog": "The Garuda Blog — Coming Soon · Garuda Club",
+      "/roadmaps": "Tech & Career Roadmaps (Coming Soon) — Garuda Club",
+      "/cybersecurity": "Cybersecurity & Linux Notes Hub — Garuda Club",
+      "/certifications": "Skill Certifications (HackIndia Python & Claude 101) — Garuda Club",
       "/shipyard": "The Shipyard — Launch & Upvote Student Builds · Garuda Club",
       "/members": "Members Wall — Collector Passes · Garuda Club",
+      "/blog/linkedin-profile-setup": "LinkedIn Profile Setup for Students — Garuda Club",
       "/404": "404 Off the Map — Garuda Club",
     };
     document.title = titleMap[route] || titleMap["/404"];
@@ -903,56 +1841,90 @@ function App() {
             observer.unobserve(entry.target);
           }
         }),
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, [route]);
 
   const skipTarget =
-    route === "/404"
+    route === "/blog/linkedin-profile-setup"
+      ? "#linkedin-guide-top"
+      : route === "/blog"
+      ? "#blog-top"
+      : route === "/404"
       ? "#not-found-top"
       : route === "/members"
         ? "#members-top"
-        : route === "/shipyard"
-          ? "#shipyard-top"
-          : route === "/notes"
-            ? "#notes-top"
-            : route.startsWith("/notes/")
-              ? "#track-notes-top"
-              : "#about";
+        : route === "/roadmaps"
+          ? "#roadmaps-top"
+          : route === "/cybersecurity"
+            ? "#cybersecurity-top"
+            : route === "/certifications"
+              ? "#certifications-top"
+              : route === "/shipyard"
+                ? "#shipyard-top"
+                : route === "/notes"
+                  ? "#notes-top"
+                  : route.startsWith("/notes/")
+                    ? "#track-notes-top"
+                    : "#about";
 
   return (
     <>
       {laserTick > 0 && <div key={laserTick} className="route-laser-bar" aria-hidden="true" />}
       <a className="skip-link" href={skipTarget}>Skip to content</a>
-      <Header currentPath={route} onNavigate={navigate} onSectionClick={goToHomeSection} />
-      {route === "/404" ? (
+      <Header
+        currentPath={route}
+        onNavigate={navigate}
+        onSectionClick={goToHomeSection}
+        onJoinFlock={openMembershipForm}
+      />
+      {route === "/blog/linkedin-profile-setup" ? (
+        <LinkedInGuidePage onNavigate={navigate} />
+      ) : route === "/blog" ? (
+        <BlogPage onNavigate={navigate} />
+      ) : route === "/404" ? (
         <NotFoundPage attemptedPath={window.location.pathname} onNavigate={navigate} />
       ) : route === "/members" ? (
-        <MembersPage onNavigate={navigate} />
+        <MembersPage onNavigate={navigate} openFormSignal={joinFormTick} />
+      ) : route === "/roadmaps" ? (
+        <RoadmapsPage onNavigate={navigate} />
+      ) : route === "/cybersecurity" ? (
+        <CybersecurityPage onNavigate={navigate} />
+      ) : route === "/certifications" ? (
+        <CertificationsPage onNavigate={navigate} />
       ) : route === "/shipyard" ? (
         <ShipyardPage onNavigate={navigate} />
       ) : route === "/notes" ? (
         <NotesHubPage onNavigate={navigate} />
+      ) : route === "/notes/javascript" ? (
+        <TrackNotesPage trackKey="javascript" onNavigate={navigate} initialTopic={topicAnchor} />
+      ) : route === "/notes/css" ? (
+        <TrackNotesPage trackKey="css" onNavigate={navigate} initialTopic={topicAnchor} />
+      ) : route === "/notes/html" ? (
+        <TrackNotesPage trackKey="html" onNavigate={navigate} initialTopic={topicAnchor} />
       ) : route === "/notes/python" ? (
         <TrackNotesPage trackKey="python" onNavigate={navigate} initialTopic={topicAnchor} />
       ) : route === "/notes/c" ? (
         <TrackNotesPage trackKey="c" onNavigate={navigate} initialTopic={topicAnchor} />
       ) : (
-        <main>
-          <Hero onNavigate={navigate} />
+        <main className="home-index">
+          <Hero onNavigate={navigate} onJoinFlock={openMembershipForm} />
           <SectionDivider variant="hello" note="good things start with a hello." />
-          <About />
-          <SectionDivider variant="build" note="learn out loud. ship together." />
+          <About shipCount={liveStats.ships} memberCount={liveStats.members} />
           <StudentHub onNavigate={navigate} />
           <SectionDivider variant="flight" note="one more commit!" />
           <Manifesto />
-          <SectionDivider variant="weird" note="weird is welcome here." compact />
-          <Community />
+          <JoiningBentoSection
+            onNavigate={navigate}
+            onJoinFlock={openMembershipForm}
+            shipCount={liveStats.ships}
+            memberCount={liveStats.members}
+            totalUpvotes={liveStats.interactions}
+          />
           <SectionDivider variant="people" note="find your people." />
           <People onNavigate={navigate} />
-          <SectionDivider variant="questions" note="ask the silly question." compact />
           <FAQ />
           <SectionDivider variant="launch" note="ready for takeoff?" />
           <Join />
