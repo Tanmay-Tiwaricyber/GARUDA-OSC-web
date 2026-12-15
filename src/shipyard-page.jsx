@@ -3,10 +3,12 @@ import {
   Anchor,
   ArrowLeft,
   ArrowUpRight,
+  Check,
   ChevronUp,
   Flame,
   LayoutGrid,
   List,
+  Pencil,
   Plus,
   Search,
   Sparkles,
@@ -14,10 +16,13 @@ import {
 } from "lucide-react";
 import SectionDivider from "./section-divider.jsx";
 import {
+  canUserEditRecord,
+  getOwnedShipIds,
   getVoterId,
   subscribeShipyard,
   submitShipToRTDB,
   toggleShipUpvote,
+  updateShipInRTDB,
 } from "./firebase.js";
 import {
   POPULAR_TECH_STACKS,
@@ -154,7 +159,15 @@ export function ShipIconStamp({ icon, iconBg = "#261c28", name = "Ship" }) {
   );
 }
 
-export function ShipCrateCard({ ship, index = 0, voterId, onUpvote, onStackClick }) {
+export function ShipCrateCard({
+  ship,
+  index = 0,
+  voterId,
+  isOwner = false,
+  onUpvote,
+  onStackClick,
+  onEdit,
+}) {
   const [busy, setBusy] = useState(false);
   const hasUpvoted = Boolean(ship.upvotedBy && ship.upvotedBy[voterId]);
   const theme = getHullTheme(ship.hullTheme);
@@ -172,7 +185,7 @@ export function ShipCrateCard({ ship, index = 0, voterId, onUpvote, onStackClick
 
   return (
     <article
-      className={`sy-ship-card ${hasUpvoted ? "is-upvoted" : ""}`}
+      className={`sy-ship-card ${hasUpvoted ? "is-upvoted" : ""} ${isOwner ? "is-owner-card" : ""}`}
       style={{
         "--sy-accent": theme.accent,
         "--sy-tape": theme.tape,
@@ -183,7 +196,21 @@ export function ShipCrateCard({ ship, index = 0, voterId, onUpvote, onStackClick
 
       <div className="sy-card-top">
         <div className="sy-serial-group">
-          <span className="sy-ship-serial">{ship.shipNo}</span>
+          <div className="sy-serial-row">
+            <span className="sy-ship-serial">{ship.shipNo}</span>
+            {isOwner && (
+              <button
+                type="button"
+                className="card-owner-edit-btn"
+                onClick={() => onEdit && onEdit(ship)}
+                aria-label={`Edit your project (${ship.name})`}
+                title="Only you can see this — edit your Project Card"
+              >
+                <Pencil size={11.5} />
+                <span>Edit Project</span>
+              </button>
+            )}
+          </div>
           <span className="sy-dock-time">{formatDockedTime(ship.createdAt)}</span>
         </div>
 
@@ -259,7 +286,14 @@ export function ShipCrateCard({ ship, index = 0, voterId, onUpvote, onStackClick
   );
 }
 
-export function LaunchShipModal({ isOpen, onClose, onSubmitted }) {
+export function LaunchShipModal({
+  isOpen,
+  onClose,
+  onSubmitted,
+  onUpdated,
+  editingShip = null,
+}) {
+  const isEditing = Boolean(editingShip && editingShip.id);
   const [name, setName] = useState("");
   const [selectedPreset, setSelectedPreset] = useState(SHIPYARD_ICON_PRESETS[0].id);
   const [customIcon, setCustomIcon] = useState("");
@@ -273,13 +307,47 @@ export function LaunchShipModal({ isOpen, onClose, onSubmitted }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!isOpen) return undefined;
+    if (!isOpen) {
+      setError("");
+      return undefined;
+    }
+    if (editingShip && editingShip.id) {
+      setName(editingShip.name || "");
+      setHullTheme(editingShip.hullTheme || SHIP_HULL_THEMES[0].id);
+      setDetails(editingShip.details || "");
+      setTechStacks(
+        Array.isArray(editingShip.techStacks) && editingShip.techStacks.length > 0
+          ? [...editingShip.techStacks]
+          : ["React"]
+      );
+      setCustomStackInput("");
+      setGithubRepo(editingShip.githubRepo || "");
+      setAuthorName(editingShip.authorName || "");
+      const matchedPreset = SHIPYARD_ICON_PRESETS.find(p => p.value === editingShip.icon);
+      if (matchedPreset) {
+        setSelectedPreset(matchedPreset.id);
+        setCustomIcon("");
+      } else {
+        setSelectedPreset(SHIPYARD_ICON_PRESETS[0].id);
+        setCustomIcon(editingShip.icon || "");
+      }
+    } else {
+      setName("");
+      setSelectedPreset(SHIPYARD_ICON_PRESETS[0].id);
+      setCustomIcon("");
+      setHullTheme(SHIP_HULL_THEMES[0].id);
+      setDetails("");
+      setTechStacks(["React", "Firebase"]);
+      setCustomStackInput("");
+      setGithubRepo("");
+      setAuthorName("");
+    }
     const onKey = e => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [isOpen, onClose]);
+  }, [isOpen, editingShip, onClose]);
 
   if (!isOpen) return null;
 
@@ -354,7 +422,7 @@ export function LaunchShipModal({ isOpen, onClose, onSubmitted }) {
 
     setSubmitting(true);
     try {
-      const created = await submitShipToRTDB({
+      const shipPayload = {
         name: cleanName,
         icon: iconToSave,
         iconBg: activePreset.bg,
@@ -363,7 +431,16 @@ export function LaunchShipModal({ isOpen, onClose, onSubmitted }) {
         techStacks: finalStacks,
         githubRepo: cleanRepo,
         authorName: authorName.trim() || "Student Builder",
-      });
+      };
+
+      if (isEditing) {
+        const updated = await updateShipInRTDB(editingShip.id, shipPayload, getVoterId());
+        if (onUpdated) onUpdated(updated);
+        onClose();
+        return;
+      }
+
+      const created = await submitShipToRTDB(shipPayload);
       setName("");
       setCustomIcon("");
       setDetails("");
@@ -373,8 +450,11 @@ export function LaunchShipModal({ isOpen, onClose, onSubmitted }) {
       setAuthorName("");
       if (onSubmitted) onSubmitted(created);
       onClose();
-    } catch {
-      setError("Could not save to Firebase Realtime Database right now. Please check your connection and try again.");
+    } catch (err) {
+      setError(
+        err?.message ||
+          "Could not save to Firebase Realtime Database right now. Please check your connection and try again."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -396,8 +476,22 @@ export function LaunchShipModal({ isOpen, onClose, onSubmitted }) {
       >
         <div className="members-modal-head">
           <div>
-            <span className="members-modal-kicker">GARUDA SHIPYARD MANIFEST · LIVE FIREBASE RTDB</span>
-            <h2 id="launch-ship-modal-title">Dock your Ship in the Yard.</h2>
+            <span className="members-modal-kicker">
+              {isEditing
+                ? `${editingShip.shipNo || "YOUR SHIP"} · EDIT YOUR PROJECT CARD`
+                : "GARUDA SHIPYARD MANIFEST · LIVE FIREBASE RTDB"}
+            </span>
+            <h2 id="launch-ship-modal-title">
+              {isEditing ? (
+                <>
+                  Edit your <span>Project Card.</span>
+                </>
+              ) : (
+                <>
+                  Dock your <span>Ship in the Yard.</span>
+                </>
+              )}
+            </h2>
           </div>
           <button
             type="button"
@@ -595,15 +689,23 @@ export function LaunchShipModal({ isOpen, onClose, onSubmitted }) {
 
           <div className="members-modal-foot">
             <span className="members-foot-note">
-              Saved directly to Firebase Realtime DB — live for every student to inspect &amp; upvote!
+              {isEditing
+                ? "Updates your live project card immediately while keeping your upvotes & ship number intact!"
+                : "Saved directly to Firebase Realtime DB — live for every student to inspect & upvote!"}
             </span>
             <div className="members-foot-btns">
               <button type="button" className="button button-ghost-dark" onClick={onClose}>
                 Cancel
               </button>
               <button type="submit" className="button button-red" disabled={submitting}>
-                <Anchor size={17} />
-                {submitting ? "Docking Ship..." : "Launch Ship"}
+                {isEditing ? <Check size={17} /> : <Anchor size={17} />}
+                {submitting
+                  ? isEditing
+                    ? "Saving Changes..."
+                    : "Docking Ship..."
+                  : isEditing
+                    ? "Save Changes"
+                    : "Launch Ship"}
               </button>
             </div>
           </div>
@@ -744,8 +846,26 @@ export function ShipyardPage({ onNavigate }) {
   const [sortBy, setSortBy] = useState("upvotes");
   const [compactView, setCompactView] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const [editingShip, setEditingShip] = useState(null);
   const [justLaunched, setJustLaunched] = useState(null);
+  const [justUpdatedShip, setJustUpdatedShip] = useState(null);
+  const [ownedShipIds, setOwnedShipIds] = useState(() => getOwnedShipIds());
   const voterId = useMemo(() => getVoterId(), []);
+
+  function openCreateModal() {
+    setEditingShip(null);
+    setModalOpen(true);
+  }
+
+  function openEditModal(ship) {
+    setEditingShip(ship);
+    setModalOpen(true);
+  }
+
+  function closeModal() {
+    setModalOpen(false);
+    setEditingShip(null);
+  }
 
   useEffect(() => {
     const unsub = subscribeShipyard(list => {
@@ -863,7 +983,7 @@ export function ShipyardPage({ onNavigate }) {
                 <button
                   type="button"
                   className="button button-red"
-                  onClick={() => setModalOpen(true)}
+                  onClick={openCreateModal}
                 >
                   <Anchor size={18} />
                   Launch Your Ship
@@ -900,14 +1020,16 @@ export function ShipyardPage({ onNavigate }) {
               <div className="sy-flagship-lantern-glow" aria-hidden="true" />
               <img
                 className="sy-flagship-vessel"
-                src="/images/illustrations/shipyard-flagship.webp"
-                alt="Majestic hand-illustrated three-masted tall flagship with cream canvas sails, crimson pennant, and warm glowing lantern portholes sailing through calm night waters"
+                src="/images/illustrations/shipyard-pirate-eagle.webp?v=36"
+                width="1360"
+                height="760"
+                alt="Hand-drawn cartoon Garuda eagle pirate captain in a tricorn hat and red scarf steering a wooden three-masted pirate galleon with a brass spyglass alongside a lantern-holding ghost first-mate"
                 draggable="false"
                 loading="eager"
               />
               <div className="sy-flagship-caption" aria-hidden="true">
                 <span className="sy-caption-line" />
-                <span>VESSEL 01 // NIGHT WATCH · OPEN FLEET</span>
+                <span>CAPTAIN GARUDA // PIRATE FLAGSHIP · OPEN FLEET</span>
               </div>
             </div>
           </div>
@@ -918,6 +1040,29 @@ export function ShipyardPage({ onNavigate }) {
 
       <section className="members-directory-section section-plum" aria-label="Shipyard builds">
         <div className="container">
+          {justUpdatedShip && (
+            <div className="members-added-banner" role="status">
+              <div className="members-added-text">
+                <Check size={18} />
+                <div>
+                  <strong>“{justUpdatedShip.name}” has been updated live!</strong>
+                  <span>
+                    Saved to Firebase Realtime Database — your updated project details are now live
+                    in the Shipyard.
+                  </span>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="members-banner-dismiss"
+                onClick={() => setJustUpdatedShip(null)}
+                aria-label="Dismiss update notification"
+              >
+                <X size={16} />
+              </button>
+            </div>
+          )}
+
           {justLaunched && (
             <div className="members-added-banner" role="status">
               <div className="members-added-text">
@@ -1041,7 +1186,9 @@ export function ShipyardPage({ onNavigate }) {
                 />
               </div>
               <span className="sy-dock-badge">DRYDOCK #001 · 100% REAL STUDENT REPOS</span>
-              <h2>The harbor is ready for Ship #001.</h2>
+              <h2>
+                The harbor is ready for <span>Ship #001.</span>
+              </h2>
               <p>
                 No filler or dummy projects — every ship in this yard is built and launched by a
                 real student. Drop your repo link, stamp an icon, tag your tech stack, and claim
@@ -1066,7 +1213,7 @@ export function ShipyardPage({ onNavigate }) {
               <button
                 type="button"
                 className="button button-red"
-                onClick={() => setModalOpen(true)}
+                onClick={openCreateModal}
               >
                 <Anchor size={18} />
                 Launch Ship #001
@@ -1092,7 +1239,7 @@ export function ShipyardPage({ onNavigate }) {
                 <button
                   type="button"
                   className="button button-red"
-                  onClick={() => setModalOpen(true)}
+                  onClick={openCreateModal}
                 >
                   <Anchor size={17} /> Launch a Ship
                 </button>
@@ -1106,8 +1253,10 @@ export function ShipyardPage({ onNavigate }) {
                   ship={ship}
                   index={idx}
                   voterId={voterId}
+                  isOwner={canUserEditRecord(ship, voterId, ownedShipIds)}
                   onUpvote={handleUpvote}
                   onStackClick={stack => setSelectedStack(stack)}
+                  onEdit={openEditModal}
                 />
               ))}
 
@@ -1131,7 +1280,7 @@ export function ShipyardPage({ onNavigate }) {
                 <button
                   type="button"
                   className="button button-red"
-                  onClick={() => setModalOpen(true)}
+                  onClick={openCreateModal}
                 >
                   <Anchor size={17} />
                   Launch Your Ship
@@ -1146,10 +1295,16 @@ export function ShipyardPage({ onNavigate }) {
 
       <LaunchShipModal
         isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
+        onClose={closeModal}
+        editingShip={editingShip}
         onSubmitted={created => {
+          setOwnedShipIds(getOwnedShipIds());
           setJustLaunched(created);
           setSortBy("newest");
+        }}
+        onUpdated={updated => {
+          setOwnedShipIds(getOwnedShipIds());
+          setJustUpdatedShip(updated);
         }}
       />
     </main>

@@ -43,6 +43,44 @@ const dividerConfigs = {
     fade: "berry-to-crimson",
     noteSide: "right",
   },
+  "js-trail": { art: "doodle-js-left-v73", side: "left", fade: "plum-to-dark", noteSide: "right" },
+  "js-launch": { art: "doodle-js-right-v74", side: "right", fade: "dark-to-plum", noteSide: "left" },
+  "css-trail": { art: "doodle-css-left-v72", side: "left", fade: "plum-to-dark", noteSide: "right" },
+  "css-launch": { art: "doodle-css-right-v74", side: "right", fade: "dark-to-plum", noteSide: "left" },
+  "html-trail": { art: "doodle-html-left-v69", side: "left", fade: "plum-to-dark", noteSide: "right" },
+  "html-launch": { art: "doodle-html-right-v69", side: "right", fade: "dark-to-plum", noteSide: "left" },
+  "blog-reading": { art: "doodle-blog-left-v63", side: "left", fade: "plum-to-dark", noteSide: "right" },
+  "blog-writing": { art: "doodle-blog-right-v63", side: "right", fade: "dark-to-plum", noteSide: "left" },
+  "roadmap-trail": {
+    art: "doodle-rm-trail-v55",
+    side: "left",
+    fade: "plum-to-dark",
+    noteSide: "right",
+  },
+  "roadmap-launch": {
+    art: "doodle-rm-rocket",
+    side: "right",
+    fade: "dark-to-plum",
+    noteSide: "left",
+  },
+  "cyber-cable": {
+    art: "doodle-cyb-cable-v55",
+    side: "left",
+    fade: "cyber-to-dark",
+    noteSide: "right",
+  },
+  "cyber-shield": {
+    art: "doodle-cyb-shield",
+    side: "left",
+    fade: "dark-to-cyber",
+    noteSide: "right",
+  },
+  "cyber-right": {
+    art: "doodle-cyb-right",
+    side: "right",
+    fade: "dark-to-dark-cyber",
+    noteSide: "left",
+  },
   footer: {
     art: null,
     side: "none",
@@ -51,10 +89,31 @@ const dividerConfigs = {
   },
 };
 
+const ART_DIMENSIONS = {
+  "buddy-road": [1792, 557],
+  "loop-climber": [665, 414],
+  terminal: [948, 865],
+  "garuda-fly": [790, 727],
+  "doodle-js-left-v73": [1200, 700],
+  "doodle-js-right-v74": [1200, 700],
+  "doodle-css-left-v72": [1200, 700],
+  "doodle-css-right-v74": [1200, 700],
+  "doodle-html-left-v69": [1200, 700],
+  "doodle-html-right-v69": [1200, 650],
+  "doodle-blog-left-v63": [1376, 430],
+  "doodle-blog-right-v63": [1344, 660],
+  "doodle-rm-trail-v55": [665, 413],
+  "doodle-rm-rocket": [560, 403],
+  "doodle-cyb-cable-v55": [665, 404],
+  "doodle-cyb-shield": [740, 444],
+  "doodle-cyb-right": [760, 529],
+};
+
 export default function SectionDivider({ variant = "hello", note, compact = false }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const cfg = dividerConfigs[variant] || dividerConfigs.hello;
   const patternId = `scallop-${variant}-${uid}`;
+  const dims = cfg.art ? ART_DIMENSIONS[cfg.art] : null;
 
   return (
     <div
@@ -92,8 +151,10 @@ export default function SectionDivider({ variant = "hello", note, compact = fals
         <div className={`divider-scene scene-${cfg.side} scene-art-${cfg.art}`}>
           <img
             src={`/images/illustrations/${cfg.art}.webp`}
+            width={dims ? dims[0] : undefined}
+            height={dims ? dims[1] : undefined}
             alt=""
-            loading="lazy"
+            decoding="async"
             draggable="false"
           />
         </div>

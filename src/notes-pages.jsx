@@ -27,6 +27,9 @@ import {
   PYTHON_QUIZ,
 } from "./notes-python-data.js";
 import { C_CHEATSHEET, C_LEVELS, C_MODULES, C_QUIZ } from "./notes-c-data.js";
+import { HTML_CHEATSHEET, HTML_LEVELS, HTML_MODULES, HTML_QUIZ } from "./notes-html-data.js";
+import { CSS_CHEATSHEET, CSS_LEVELS, CSS_MODULES, CSS_QUIZ } from "./notes-css-data.js";
+import { JS_CHEATSHEET, JS_LEVELS, JS_MODULES, JS_QUIZ } from "./notes-javascript-data.js";
 
 const REPO_URL = "https://github.com/Tanmay-Tiwaricyber/GARUDA-OSC-web";
 
@@ -433,12 +436,59 @@ export function StickerBreakZone({ note, stickers, positions, setStickerPos, onR
 }
 
 const TRACK_CONFIGS = {
+  javascript: {
+    key: "javascript", route: "/notes/javascript", storageKey: "garuda-javascript-notes-done-v1",
+    trackBadge: "TRACK 05 // BUILD WITH JAVASCRIPT", levelBadge: "Zero Experience → Advanced",
+    zineIssue: "ZINE #05 · JAVASCRIPT LAB", coverArt: "/images/illustrations/notes-javascript-cover-v73.webp",
+    coverAlt: "Cartoon Garuda eagle coding JavaScript with a ghost buddy at a cozy desk", coverNote: "one click, endless ideas! ⚡",
+    sticker: "/images/stickers/javascript.webp", stickerAlt: "JavaScript logo", title: "JavaScript Notes",
+    subtitle: "JAVASCRIPT · BASICS, DOM, ASYNC, MODULES & MODERN JS",
+    cardDesc: "Go from your first JavaScript statement to interactive browser projects, DOM events, promises, async/await, modules and the event loop — with examples and practice.",
+    heroLead: "Start from the basics and build toward confident modern JavaScript — learn variables, functions, arrays, DOM events, async programming and advanced concepts with explanations, examples and mini challenges.",
+    readEstimate: "~105 min Full Track", levels: JS_LEVELS, modules: JS_MODULES, stickerBreaks: {},
+    cheatsheetTitle: "JavaScript Quick Reference", cheatsheetDesc: "A pocket guide to useful JavaScript syntax and concepts.",
+    cheatsheetHeaders: ["Syntax", "Example", "Result / detail", "Purpose", "Note", "Category"],
+    cheatsheetRows: JS_CHEATSHEET, quiz: JS_QUIZ, accentClass: "track-javascript",
+  },
+  css: {
+    key: "css", route: "/notes/css", storageKey: "garuda-css-notes-done-v1",
+    trackBadge: "TRACK 04 // DESIGN THE WEB", levelBadge: "Zero Experience → Advanced",
+    zineIssue: "ZINE #04 · CSS DESIGN STUDIO", coverArt: "/images/illustrations/notes-css-cover-v72.webp",
+    coverAlt: "Cartoon Garuda eagle designing a responsive webpage with a ghost and blue design tools", coverNote: "make the web yours! ✨",
+    sticker: "/images/stickers/css-v72.webp", stickerAlt: "Blue CSS shield", title: "CSS Notes",
+    subtitle: "CSS · SELECTORS, BOX MODEL, FLEXBOX, GRID & RESPONSIVE DESIGN",
+    cardDesc: "From your first styles to flexible layouts, accessible interactions, custom properties and modern responsive techniques — learn to bring web pages to life.",
+    heroLead: "Start with colors and selectors, then build confidently with the box model, Flexbox, Grid, responsive design and modern CSS — with explanations, examples, practice challenges and a handy reference.",
+    readEstimate: "~90 min Full Track", levels: CSS_LEVELS, modules: CSS_MODULES, stickerBreaks: {},
+    cheatsheetTitle: "CSS Properties Quick Reference", cheatsheetDesc: "A handy guide to key properties and the roles they play in a layout.",
+    cheatsheetHeaders: ["Property", "Example", "Detail", "Purpose", "Context", "Category"],
+    cheatsheetRows: CSS_CHEATSHEET, quiz: CSS_QUIZ, accentClass: "track-css",
+  },
+  html: {
+    key: "html", route: "/notes/html", storageKey: "garuda-html-notes-done-v1",
+    trackBadge: "TRACK 03 // WEB FOUNDATIONS", levelBadge: "Zero Experience → Advanced",
+    zineIssue: "ZINE #03 · HTML WEB LAB", coverArt: "/images/illustrations/notes-html-cover-v70.webp",
+    coverAlt: "Cartoon Garuda eagle creating a webpage while a ghost buddy holds an HTML5 shield", coverNote: "every great page starts here! ✨",
+    sticker: "/images/stickers/html5.webp", stickerAlt: "HTML5 shield", title: "HTML Notes",
+    subtitle: "HTML5 · SEMANTICS, FORMS, ACCESSIBILITY & MODERN WEB",
+    cardDesc: "Build a solid web foundation from your first HTML page through semantic structure, forms, accessibility, responsive media and practical publishing.",
+    heroLead: "Start from your very first web page and build toward confident, accessible HTML — with clear explanations, practical examples, common mistakes, mini challenges and a handy reference.",
+    readEstimate: "~90 min Full Track", levels: HTML_LEVELS, modules: HTML_MODULES, stickerBreaks: {},
+    cheatsheetTitle: "HTML Elements Quick Reference", cheatsheetDesc: "A pocket guide to the elements you'll use most often.",
+    cheatsheetHeaders: ["Element", "Meaning", "Key detail", "Closing tag?", "Purpose", "Category"],
+    cheatsheetRows: HTML_CHEATSHEET, quiz: HTML_QUIZ, accentClass: "track-html",
+  },
   python: {
     key: "python",
     route: "/notes/python",
     storageKey: "garuda-python-notes-done-v2",
     trackBadge: "TRACK 01 // ZERO TO ADVANCED",
     levelBadge: "Zero Experience → Advanced",
+    zineIssue: "ZINE #01 · PYTHON NIGHT LAB",
+    coverArt: "/images/illustrations/notes-python-cover-v70.webp",
+    coverAlt:
+      "Cartoon Garuda eagle studying Python at a cozy desk with a laptop, a little snake and a ghost buddy",
+    coverNote: "snake = best study buddy! 🐍",
     sticker: "/images/stickers/python.webp",
     stickerAlt: "Python logo sticker",
     title: "Python Notes",
@@ -465,6 +515,11 @@ const TRACK_CONFIGS = {
     storageKey: "garuda-c-notes-done-v2",
     trackBadge: "TRACK 02 // SYSTEMS & POINTERS",
     levelBadge: "Zero Experience → Systems Pro",
+    zineIssue: "ZINE #02 · POINTER WORKBENCH",
+    coverArt: "/images/illustrations/notes-c-cover-v70.webp",
+    coverAlt:
+      "Cartoon Garuda eagle and ghost buddy working together on a glowing circuit board with a C chip",
+    coverNote: "pointers finally make sense! ⚡",
     sticker: "/images/stickers/c.webp",
     stickerAlt: "C programming language logo sticker",
     title: "C Language Notes",
@@ -486,6 +541,110 @@ const TRACK_CONFIGS = {
     accentClass: "track-c",
   },
 };
+
+const CREATIVE_ZINE_CARDS = [
+  {
+    id: "zine-dsa",
+    issue: "ZINE #03 · TREE CLIMBER",
+    status: "COMING SOON",
+    tone: "amber",
+    coverArt: "/images/illustrations/notes-dsa-eagle.webp",
+    coverAlt:
+      "Hand-drawn cartoon Garuda eagle climbing a glowing tree of connected graph nodes and array blocks while a ghost buddy holds a compass and map",
+    coverNote: "climbing O(log n) branch by branch!",
+    title: "DSA & Problem Solving",
+    subtitle: "ARRAYS · HASH MAPS · TWO POINTERS · TREES & GRAPHS",
+    desc: "Visual mental models for turning scary O(n²) brute-force loops into crisp O(n) hash-map, sliding-window, and binary-search solutions without memorizing blind templates.",
+    chips: ["Two Pointers", "Sliding Window", "Binary Search", "BFS / DFS Trees"],
+    peekTitle: "3-Step Pattern Finder (Pocket Cheat-Card)",
+    peekTips: [
+      "Sorted array + target/boundary? Think Binary Search O(log n) or Two Pointers O(n).",
+      "Repeatedly checking 'have I seen X before?' Swap nested loop for a Hash Set / Dict O(1).",
+      "Shortest path in unweighted grid/graph? Always reach for Queue-based BFS level by level.",
+    ],
+    peekCode: `# Classic O(n) Two-Sum mental model:
+seen = {}
+for i, num in enumerate(nums):
+    need = target - num
+    if need in seen:
+        return [seen[need], i]
+    seen[num] = i`,
+  },
+  {
+    id: "zine-web",
+    issue: "ZINE #04 · PIXEL FOUNDRY",
+    status: "COMING SOON",
+    tone: "coral",
+    coverArt: "/images/illustrations/notes-web-eagle.webp",
+    coverAlt:
+      "Hand-drawn cartoon Garuda eagle holding a paintbrush and colorful keyboard beside floating browser wireframes, color swatches, and a ghost buddy with a ruler",
+    coverNote: "sketch it, flex it, ship it! 🎨",
+    title: "Full-Stack Web Projects",
+    subtitle: "FRONTEND PROJECTS · BACKEND APIS · DEPLOYMENT",
+    desc: "Build on the live HTML, CSS and JavaScript handbooks with complete projects, backend APIs and deployment.",
+    chips: ["Flexbox & Grid", "DOM Events", "Async / Fetch", "Responsive Craft"],
+    peekTitle: "Layout & Fetch Survival Rules",
+    peekTips: [
+      "1D row/pill bar → display: flex; 2D card gallery → display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)).",
+      "Always pair async fetch() with res.ok check so 404/500 errors never fail silently.",
+      "Use clamp(min, vw, max) for fluid headlines that scale cleanly from mobile to desktop.",
+    ],
+    peekCode: `async function loadProjects(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
+  return await res.json();
+}`,
+  },
+  {
+    id: "zine-git",
+    issue: "ZINE #05 · MERGE EXPRESS",
+    status: "COMING SOON",
+    tone: "mint",
+    coverArt: "/images/illustrations/notes-git-eagle.webp",
+    coverAlt:
+      "Hand-drawn cartoon Garuda eagle in a train conductor cap pulling a railway switch to merge glowing commit tracks beside a retro git terminal and ghost buddy waving a flag",
+    coverNote: "zero fear of merge conflicts! 🚂",
+    title: "Git, Linux & Open Source",
+    subtitle: "TERMINAL BASICS · BRANCHING · PULL REQUESTS & DOTFILES",
+    desc: "Stop fearing the command line and merge conflicts — learn how commits actually snapshot your code, how to open your first clean Pull Request, and undo git oopsies safely.",
+    chips: ["Linux Shell", "Branches & Merge", "First PR Flow", "git reflog Rescue"],
+    peekTitle: "First Open-Source PR Flow",
+    peekTips: [
+      "Never code directly on main — create a focused branch: git switch -c fix/navbar-link.",
+      "Run git status and git diff before staging so debug logs never sneak into your commit.",
+      "Accidentally reset something? git reflog remembers every local HEAD state for 30+ days!",
+    ],
+    peekCode: `git switch -c feat/my-first-pr
+git add src/
+git commit -m "feat: add keyboard shortcut to search"
+git push -u origin feat/my-first-pr`,
+  },
+  {
+    id: "zine-ai",
+    issue: "ZINE #06 · BOT GARAGE",
+    status: "COMING SOON",
+    tone: "gold",
+    coverArt: "/images/illustrations/notes-ai-eagle.webp",
+    coverAlt:
+      "Hand-drawn cartoon Garuda eagle high-fiving a friendly cardboard-and-vacuum-tube retro robot buddy on a hackathon workbench with notebooks and paper airplanes",
+    coverNote: "cardboard bots & 3 AM demos! 🤖",
+    title: "AI, APIs & Hackathon Kit",
+    subtitle: "REST & JSON · LLM TOOL-CALLING · .ENV SECRETS & DEPLOY",
+    desc: "Turn a raw weekend idea into a working live demo — calling AI & REST APIs cleanly, structuring JSON outputs, keeping API keys safe, and deploying in minutes.",
+    chips: ["REST & JSON", "Structured Prompts", ".env Security", "36-Hr Ship Guide"],
+    peekTitle: "Hackathon Golden Rules",
+    peekTips: [
+      "Never commit API keys! Load via process.env / os.environ and add .env to .gitignore on minute 1.",
+      "Build the vertical slice (1 real input → 1 real output on screen) in the first 3 hours.",
+      "Ask LLMs for strict JSON schemas so your frontend UI never crashes on prose replies.",
+    ],
+    peekCode: `import os, requests
+
+API_KEY = os.environ["GROQ_OR_GEMINI_KEY"]  # never hardcode!
+res = requests.post(ENDPOINT, headers={"Authorization": f"Bearer {API_KEY}"}, json=payload)
+data = res.json()`,
+  },
+];
 
 function getLevelBadgeClass(category) {
   if (category.startsWith("Level 1")) return "lvl-1";
@@ -577,8 +736,10 @@ function PracticeBox({ practice }) {
 
 export function NotesHubPage({ onNavigate }) {
   const [query, setQuery] = useState("");
-  const [progressMap, setProgressMap] = useState({ python: [], c: [] });
+  const [progressMap, setProgressMap] = useState({ python: [], c: [], html: [], css: [], javascript: [] });
   const [stickerPos, setStickerPosState] = useState({});
+  const [openZineId, setOpenZineId] = useState(null);
+  const [copiedZineId, setCopiedZineId] = useState(null);
 
   function updateStickerPos(id, val) {
     setStickerPosState(prev => ({
@@ -593,12 +754,15 @@ export function NotesHubPage({ onNavigate }) {
     setProgressMap({
       python: readSavedIds(TRACK_CONFIGS.python.storageKey),
       c: readSavedIds(TRACK_CONFIGS.c.storageKey),
+      html: readSavedIds(TRACK_CONFIGS.html.storageKey),
+      css: readSavedIds(TRACK_CONFIGS.css.storageKey),
+      javascript: readSavedIds(TRACK_CONFIGS.javascript.storageKey),
     });
   }, []);
 
   const tracks = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return [TRACK_CONFIGS.python, TRACK_CONFIGS.c].filter(t => {
+    return [TRACK_CONFIGS.python, TRACK_CONFIGS.c, TRACK_CONFIGS.html, TRACK_CONFIGS.css, TRACK_CONFIGS.javascript].filter(t => {
       if (!q) return true;
       const haystack = [
         t.title,
@@ -612,22 +776,54 @@ export function NotesHubPage({ onNavigate }) {
     });
   }, [query]);
 
-  const totalChapters = PYTHON_MODULES.length + C_MODULES.length;
+  const filteredZines = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return CREATIVE_ZINE_CARDS.filter(card => {
+      if (!q) return true;
+      const haystack = [
+        card.title,
+        card.subtitle,
+        card.desc,
+        ...card.chips,
+        ...card.peekTips,
+        card.peekCode,
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+  }, [query]);
+
+  async function copyZineSnippet(id, code) {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopiedZineId(id);
+      setTimeout(() => setCopiedZineId(curr => (curr === id ? null : curr)), 1800);
+    } catch {
+      setCopiedZineId(null);
+    }
+  }
+
+  const totalChapters = PYTHON_MODULES.length + C_MODULES.length + HTML_MODULES.length + CSS_MODULES.length + JS_MODULES.length;
 
   return (
     <main className="notes-page" id="notes-top">
       <section className="notes-hero sprue-backdrop">
         <div className="container notes-hero-inner">
-          <button
-            type="button"
-            className="notes-back-pill"
-            onClick={() => onNavigate("/")}
-          >
-            <ArrowLeft size={15} /> Back to Garuda Club Home
-          </button>
+          <div className="notes-hero-topstack">
+            <button
+              type="button"
+              className="notes-back-pill"
+              onClick={() => onNavigate("/")}
+            >
+              <ArrowLeft size={15} />
+              <span>Back to Garuda Club Home</span>
+            </button>
 
-          <div className="hero-eyebrow">
-            <i /> GARUDA CLUB · OPEN SOURCE / BEGINNER TO ADVANCED VAULT
+            <div className="hero-eyebrow notes-hero-eyebrow">
+              <i aria-hidden="true" />
+              <span>GARUDA CLUB · OPEN SOURCE / BEGINNER TO ADVANCED VAULT</span>
+            </div>
           </div>
           <h1>
             Field notes for <br />
@@ -655,7 +851,7 @@ export function NotesHubPage({ onNavigate }) {
               type="search"
               value={query}
               onChange={e => setQuery(e.target.value)}
-              placeholder="Search Python or C topics (e.g. pointers, loops, scanf, dictionary, OOP)..."
+              placeholder="Search Python, C, HTML, CSS, JavaScript, or AI notes (e.g. pointers, dict, binary search, merge)..."
               aria-label="Search club notes"
             />
             {query && (
@@ -667,21 +863,21 @@ export function NotesHubPage({ onNavigate }) {
         </div>
       </section>
 
-      <SectionDivider variant="hello" note="pick Python or C & start from zero." compact />
+      <SectionDivider variant="hello" note="pick a handbook & start from zero." compact />
 
       <section className="notes-catalog section section-plum sprue-backdrop" aria-labelledby="catalog-heading">
         <div className="container">
           <div className="notes-section-head">
             <div>
               <div className="section-kicker">
-                <span>01</span> / COMPLETE HANDBOOKS
+                <span>01</span> / COMPLETE ILLUSTRATED HANDBOOKS
               </div>
               <h2 id="catalog-heading">
                 Club <span className="red-word">Notes.</span>
               </h2>
             </div>
             <span className="notes-count-pill">
-              <BookOpen size={15} /> 02 Live Tracks · {totalChapters} Chapters
+              <BookOpen size={15} /> 05 Live Handbooks · 04 Coming Soon · {totalChapters}+ Modules
             </span>
           </div>
 
@@ -695,138 +891,294 @@ export function NotesHubPage({ onNavigate }) {
             boundarySelector=".notes-page"
           />
 
-          {tracks.length === 0 ? (
+          {tracks.length === 0 && filteredZines.length === 0 ? (
             <div className="notes-empty-state" style={{ marginTop: 36 }}>
-              <h3>No handbooks matched “{query}”.</h3>
-              <p>Try searching for Python, C, pointers, arrays, functions, structs, or OOP.</p>
+              <h3>No handbooks or pocket zines matched “{query}”.</h3>
+              <p>Try searching for Python, C, HTML, pointers, arrays, binary search, git merge, flexbox, or API.</p>
               <button type="button" className="button button-light" onClick={() => setQuery("")}>
-                Show All Handbooks
+                Show All Notes &amp; Zines
               </button>
             </div>
           ) : (
-            <div className="notes-tracks-two-col">
-              {tracks.map((track, idx) => {
-                const doneCount = (progressMap[track.key] || []).length;
-                return (
-                  <article
-                    key={track.key}
-                    className={`note-track-card note-track-featured ${track.accentClass}`}
-                  >
-                    <span className="founder-tape" aria-hidden="true" />
+            <>
+              {tracks.length > 0 && (
+                <div className="notes-tracks-two-col">
+                  {tracks.map((track, idx) => {
+                    const doneCount = (progressMap[track.key] || []).length;
+                    return (
+                      <article
+                        key={track.key}
+                        className={`note-track-card note-track-featured ${track.accentClass}`}
+                      >
+                        <span className="founder-tape" aria-hidden="true" />
+                        <img className="note-frame-eagle" src={`/images/illustrations/notes-${track.key}-corner-eagle-v71.webp`} alt="" aria-hidden="true" draggable="false" />
+                        <div className="note-editorial-topline"><span>GARUDA CLUB / FIELD GUIDE</span><span>✦ &nbsp; VOL. {track.key === "python" ? "01" : track.key === "c" ? "02" : track.key === "html" ? "03" : track.key === "css" ? "04" : "05"}</span></div>
+                        <div className="note-card-header">
+                          <span className="note-track-badge">
+                            <Sparkles size={13} /> {track.trackBadge}
+                          </span>
+                          <span className="note-level-pill">{track.levelBadge}</span>
+                        </div>
 
-                    <div className="note-card-header">
-                      <span className="note-track-badge">
-                        <Sparkles size={13} /> {track.trackBadge}
-                      </span>
-                      <span className="note-level-pill">{track.levelBadge}</span>
-                    </div>
+                        <a
+                          href={track.route}
+                          className="note-zine-cover"
+                          aria-label={`Open ${track.title}`}
+                          onClick={e => {
+                            e.preventDefault();
+                            onNavigate(track.route);
+                          }}
+                        >
+                          <div className="note-zine-art-frame">
+                            <img
+                              src={track.coverArt}
+                              alt={track.coverAlt}
+                              width="1120"
+                              height="625"
+                              decoding="async"
+                              draggable="false"
+                            />
+                            <span className="note-cover-corner" aria-hidden="true">✦</span>
+                            <span className="note-zine-issue-stamp">{track.zineIssue}</span>
+                            <span className="note-zine-doodle-caption">{track.coverNote}</span>
+                          </div>
+                        </a>
 
-                    <div className="note-card-identity">
-                      <div className={`note-sticker-box sticker-box-${track.key}`}>
-                        <img src={track.sticker} alt={track.stickerAlt} draggable="false" />
-                      </div>
-                      <div>
-                        <h3>
+                        <div className="note-card-identity">
+                          <div className={`note-sticker-box sticker-box-${track.key}`}>
+                            <img src={track.sticker} alt={track.stickerAlt} draggable="false" />
+                          </div>
+                          <div>
+                            <h3>
+                              <a
+                                href={track.route}
+                                onClick={e => {
+                                  e.preventDefault();
+                                  onNavigate(track.route);
+                                }}
+                              >
+                                {track.title}
+                                <span>.</span>
+                              </a>
+                            </h3>
+                            <p className="note-card-sub">{track.subtitle}</p>
+                          </div>
+                        </div>
+
+                        <p className="note-card-desc">{track.cardDesc}</p>
+
+                        <div className="note-level-summary">
+                          {track.levels.slice(1).map(lvl => (
+                            <span key={lvl} className={`note-lvl-chip ${getLevelBadgeClass(lvl)}`}>
+                              {lvl}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="note-chapter-Jumpers" aria-label={`Jump to ${track.title} chapter`}>
+                          {track.modules.slice(0, 5).map(mod => (
+                            <a
+                              key={mod.id}
+                              href={`${track.route}#${mod.id}`}
+                              className="note-chapter-chip"
+                              onClick={e => {
+                                e.preventDefault();
+                                onNavigate(track.route, mod.id);
+                              }}
+                            >
+                              <span>{mod.num}</span> {mod.title.split("(")[0].split("&")[0].trim()}
+                            </a>
+                          ))}
                           <a
                             href={track.route}
+                            className="note-chapter-chip note-chapter-more"
                             onClick={e => {
                               e.preventDefault();
                               onNavigate(track.route);
                             }}
                           >
-                            {track.title}
-                            <span>.</span>
+                            +{track.modules.length - 5} more chapters →
                           </a>
-                        </h3>
-                        <p className="note-card-sub">{track.subtitle}</p>
-                      </div>
-                    </div>
-
-                    <p className="note-card-desc">{track.cardDesc}</p>
-
-                    <div className="note-level-summary">
-                      {track.levels.slice(1).map(lvl => (
-                        <span key={lvl} className={`note-lvl-chip ${getLevelBadgeClass(lvl)}`}>
-                          {lvl}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="note-chapter-Jumpers" aria-label={`Jump to ${track.title} chapter`}>
-                      {track.modules.slice(0, 5).map(mod => (
-                        <a
-                          key={mod.id}
-                          href={`${track.route}#${mod.id}`}
-                          className="note-chapter-chip"
-                          onClick={e => {
-                            e.preventDefault();
-                            onNavigate(track.route, mod.id);
-                          }}
-                        >
-                          <span>{mod.num}</span> {mod.title.split("(")[0].split("&")[0].trim()}
-                        </a>
-                      ))}
-                      <a
-                        href={track.route}
-                        className="note-chapter-chip note-chapter-more"
-                        onClick={e => {
-                          e.preventDefault();
-                          onNavigate(track.route);
-                        }}
-                      >
-                        +{track.modules.length - 5} more chapters →
-                      </a>
-                    </div>
-
-                    <div className="note-card-metrics">
-                      <span>
-                        <BookOpen size={15} /> {track.modules.length} Step-by-Step Modules
-                      </span>
-                      <span>
-                        <Lightbulb size={15} /> Real-Life Analogies &amp; Fixes
-                      </span>
-                      <span>
-                        <Clock size={15} /> {track.readEstimate}
-                      </span>
-                    </div>
-
-                    {doneCount > 0 && (
-                      <div className="note-progress-mini">
-                        <div className="note-progress-mini-top">
-                          <span>Your saved progress</span>
-                          <strong>
-                            {doneCount} / {track.modules.length} completed
-                          </strong>
                         </div>
-                        <div className="note-progress-bar">
-                          <div
-                            style={{
-                              width: `${Math.round((doneCount / track.modules.length) * 100)}%`,
+
+                        <div className="note-card-metrics">
+                          <span>
+                            <BookOpen size={15} /> {track.modules.length} Step-by-Step Modules
+                          </span>
+                          <span>
+                            <Lightbulb size={15} /> Real-Life Analogies &amp; Fixes
+                          </span>
+                          <span>
+                            <Clock size={15} /> {track.readEstimate}
+                          </span>
+                        </div>
+
+                        {doneCount > 0 && (
+                          <div className="note-progress-mini">
+                            <div className="note-progress-mini-top">
+                              <span>Your saved progress</span>
+                              <strong>
+                                {doneCount} / {track.modules.length} completed
+                              </strong>
+                            </div>
+                            <div className="note-progress-bar">
+                              <div
+                                style={{
+                                  width: `${Math.round((doneCount / track.modules.length) * 100)}%`,
+                                }}
+                              />
+                            </div>
+                          </div>
+                        )}
+
+                        <div className="note-card-actions">
+                          <a
+                            href={track.route}
+                            className="button button-red note-open-btn"
+                            onClick={e => {
+                              e.preventDefault();
+                              onNavigate(track.route);
                             }}
-                          />
+                          >
+                            Open {track.title} <ArrowUpRight size={19} />
+                          </a>
+                          <span className="note-hand-tag">
+                            {idx === 0 ? "beginner favorite! ↖" : "core CS powerhouse! ↖"}
+                          </span>
                         </div>
-                      </div>
-                    )}
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
 
-                    <div className="note-card-actions">
-                      <a
-                        href={track.route}
-                        className="button button-red note-open-btn"
-                        onClick={e => {
-                          e.preventDefault();
-                          onNavigate(track.route);
-                        }}
-                      >
-                        Open {track.title} <ArrowUpRight size={19} />
-                      </a>
-                      <span className="note-hand-tag">
-                        {idx === 0 ? "beginner favorite! ↖" : "core CS powerhouse! ↖"}
-                      </span>
+              {filteredZines.length > 0 && (
+                <div className="notes-zine-gallery-block" aria-labelledby="zine-shelf-heading">
+                  <div className="notes-zine-shelf-head">
+                    <div>
+                      <div className="section-kicker">
+                        <span>02</span> / COMING SOON · UPCOMING ILLUSTRATED HANDBOOKS
+                      </div>
+                      <h3 id="zine-shelf-heading">
+                        More creative handbooks <span>coming soon.</span>
+                      </h3>
+                      <p>
+                        Full multi-chapter handbooks for DSA, Web Craft, Git &amp; Linux, and AI are{" "}
+                        <strong>coming soon</strong>! Until they drop, tap any card below to preview
+                        its instant Pocket Cheat-Card &amp; starter snippet.
+                      </p>
                     </div>
-                  </article>
-                );
-              })}
-            </div>
+                    <span className="notes-coming-soon-pill">
+                      <Clock size={14} /> 4 Full Tracks Coming Soon
+                    </span>
+                  </div>
+
+                  <div className="notes-zine-cards-grid">
+                    {filteredZines.map(card => {
+                      const isExpanded = openZineId === card.id;
+                      const isCopied = copiedZineId === card.id;
+                      return (
+                        <article
+                          key={card.id}
+                          className={`note-pocket-zine-card zine-tone-${card.tone} ${
+                            isExpanded ? "is-expanded" : ""
+                          }`}
+                        >
+                          <div className="note-zine-art-frame pocket-zine-frame">
+                            <img
+                              src={card.coverArt}
+                              alt={card.coverAlt}
+                              width="1120"
+                              height="625"
+                              loading="lazy"
+                              decoding="async"
+                              draggable="false"
+                            />
+                            <span className="note-zine-issue-stamp">{card.issue}</span>
+                            <span className="note-zine-status-tag is-coming-soon">
+                              <Clock size={12} /> {card.status}
+                            </span>
+                          </div>
+
+                          <div className="note-pocket-body">
+                            <div className="note-pocket-meta-row">
+                              <span className="note-pocket-handline">{card.coverNote}</span>
+                              <span className="note-pocket-soon-inline">Full Notes: Coming Soon</span>
+                            </div>
+                            <h4>
+                              {card.title}
+                              <span>.</span>
+                            </h4>
+                            <p className="note-pocket-sub">{card.subtitle}</p>
+                            <p className="note-pocket-desc">{card.desc}</p>
+
+                            <div className="note-pocket-chips">
+                              {card.chips.map(chip => (
+                                <span key={chip}>{chip}</span>
+                              ))}
+                            </div>
+
+                            {isExpanded && (
+                              <div className="note-pocket-peek" role="region" aria-label={card.peekTitle}>
+                                <div className="note-pocket-peek-head">
+                                  <strong>
+                                    <Lightbulb size={14} /> {card.peekTitle}
+                                  </strong>
+                                </div>
+                                <ul className="note-pocket-tips">
+                                  {card.peekTips.map(tip => (
+                                    <li key={tip}>{tip}</li>
+                                  ))}
+                                </ul>
+                                <div className="note-pocket-code">
+                                  <div className="note-pocket-code-bar">
+                                    <span>
+                                      <Terminal size={12} /> pocket-snippet
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={() => copyZineSnippet(card.id, card.peekCode)}
+                                    >
+                                      {isCopied ? <Check size={12} /> : <Copy size={12} />}
+                                      {isCopied ? "Copied!" : "Copy"}
+                                    </button>
+                                  </div>
+                                  <pre>
+                                    <code>{card.peekCode}</code>
+                                  </pre>
+                                </div>
+                              </div>
+                            )}
+
+                            <div className="note-pocket-actions">
+                              <button
+                                type="button"
+                                className={`note-peek-toggle-btn ${isExpanded ? "active" : ""}`}
+                                onClick={() =>
+                                  setOpenZineId(curr => (curr === card.id ? null : card.id))
+                                }
+                                aria-expanded={isExpanded}
+                              >
+                                {isExpanded ? <EyeOff size={15} /> : <Eye size={15} />}
+                                {isExpanded ? "Hide Pocket Cheat-Card" : "Peek Pocket Cheat-Card"}
+                              </button>
+                              <a
+                                href={REPO_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="note-pocket-pr-link"
+                              >
+                                Contribute <ArrowUpRight size={14} />
+                              </a>
+                            </div>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </>
           )}
 
           <aside className="note-contribute-banner">
@@ -1001,15 +1353,7 @@ export function TrackNotesPage({ trackKey = "python", onNavigate, initialTopic }
                 <div>
                   <span className="py-kicker">GARUDA CLUB · {cfg.trackBadge}</span>
                   <h1>
-                    {trackKey === "python" ? (
-                      <>
-                        Python <span>Notes.</span>
-                      </>
-                    ) : (
-                      <>
-                        C Language <span>Notes.</span>
-                      </>
-                    )}
+                    {trackKey === "python" ? <>Python <span>Notes.</span></> : trackKey === "html" ? <>HTML <span>Notes.</span></> : trackKey === "css" ? <>CSS <span>Notes.</span></> : trackKey === "javascript" ? <>JavaScript <span>Notes.</span></> : <>C Language <span>Notes.</span></>}
                   </h1>
                 </div>
               </div>
@@ -1025,7 +1369,7 @@ export function TrackNotesPage({ trackKey = "python", onNavigate, initialTopic }
                     placeholder={
                       trackKey === "python"
                         ? "Search chapters, analogies, or syntax (e.g. input, slice, dict, class)..."
-                        : "Search C topics, analogies, or syntax (e.g. scanf, pointer, struct, malloc)..."
+                        : trackKey === "html" ? "Search HTML topics (e.g. forms, links, accessibility)..." : trackKey === "css" ? "Search CSS topics (e.g. flexbox, grid, responsive)..." : trackKey === "javascript" ? "Search JavaScript topics (e.g. arrays, DOM, promises)..." : "Search C topics, analogies, or syntax (e.g. scanf, pointer, struct, malloc)..."
                     }
                     aria-label={`Filter ${cfg.title}`}
                   />
@@ -1054,6 +1398,19 @@ export function TrackNotesPage({ trackKey = "python", onNavigate, initialTopic }
             </div>
 
             <aside className="py-progress-card" aria-label="Study progress">
+              {cfg.coverArt && (
+                <div className="py-hero-zine-thumb">
+                  <img
+                    src={cfg.coverArt}
+                    alt={cfg.coverAlt}
+                    width="1120"
+                    height="625"
+                    decoding="async"
+                    draggable="false"
+                  />
+                  <span>{cfg.zineIssue}</span>
+                </div>
+              )}
               <div className="py-progress-top">
                 <span>YOUR STUDY PROGRESS</span>
                 <strong>{progressPct}%</strong>
@@ -1084,6 +1441,9 @@ export function TrackNotesPage({ trackKey = "python", onNavigate, initialTopic }
         </div>
       </section>
 
+      {trackKey === "html" && <SectionDivider variant="html-trail" note="every page starts with a tag!" />}
+      {trackKey === "css" && <SectionDivider variant="css-trail" note="style it your way!" />}
+      {trackKey === "javascript" && <SectionDivider variant="js-trail" note="one line at a time!" />}
       <section className="py-body section-plum sprue-backdrop">
         <div className="container py-layout">
           <aside className="py-sidebar" aria-label={`${cfg.title} chapters table of contents`}>
@@ -1112,7 +1472,7 @@ export function TrackNotesPage({ trackKey = "python", onNavigate, initialTopic }
                 </a>
                 <a href="#track-quiz" className="py-toc-link py-toc-extra">
                   <span className="py-toc-num">?</span>
-                  <span className="py-toc-title">5-Question Recall Quiz</span>
+                  <span className="py-toc-title">{cfg.quiz.length}-Question Recall Quiz</span>
                 </a>
               </nav>
             </div>
@@ -1271,7 +1631,10 @@ export function TrackNotesPage({ trackKey = "python", onNavigate, initialTopic }
                 <span className="py-mod-num">SELF CHECK</span>
                 <span className="py-mod-cat">{cfg.quiz.length} Progressive Questions</span>
               </div>
-              <h2>Test Your {trackKey === "python" ? "Python" : "C Language"} Understanding</h2>
+              <h2>
+                Test Your{" "}
+                <span>{trackKey === "python" ? "Python" : trackKey === "html" ? "HTML" : trackKey === "css" ? "CSS" : trackKey === "javascript" ? "JavaScript" : "C Language"} Understanding.</span>
+              </h2>
               <p className="py-mod-summary">
                 Tap an answer on each question — every option explains the why in plain English!
               </p>
@@ -1338,6 +1701,9 @@ export function TrackNotesPage({ trackKey = "python", onNavigate, initialTopic }
         </div>
       </section>
 
+      {trackKey === "html" && <><SectionDivider variant="html-launch" note="build it, test it, share it!" /><div className="html-footer-breathing" /></>}
+      {trackKey === "css" && <><SectionDivider variant="css-launch" note="make the web yours!" /><div className="html-footer-breathing" /></>}
+      {trackKey === "javascript" && <><SectionDivider variant="js-launch" note="keep building, keep exploring!" /><div className="html-footer-breathing" /></>}
       <SectionDivider variant="footer" compact />
     </main>
   );
