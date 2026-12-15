@@ -1,5 +1,7 @@
-import "./styles.css";
+﻿import "./styles.css";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowUpRight,
@@ -365,6 +367,43 @@ function Header({ currentPath, onNavigate, onSectionClick, onJoinFlock }) {
               <ArrowUpRight size={19} />
             </a>
             <a href="/blog" className={onBlog ? "mobile-notes-active" : ""} onClick={e => { e.preventDefault(); setOpen(false); onNavigate("/blog"); }}><span>Blog</span><ArrowUpRight size={19}/></a>
+            <a
+              href="/certifications"
+              className={onCerts ? "mobile-notes-active" : ""}
+              onClick={e => {
+                e.preventDefault();
+                setOpen(false);
+                onNavigate("/certifications");
+              }}
+            >
+              <span>Certifications <small className="mobile-notes-tag">FREE</small></span>
+              <ArrowUpRight size={19} />
+            </a>
+            <a
+              href="/roadmaps"
+              className={onRoadmaps ? "mobile-notes-active" : ""}
+              onClick={e => {
+                e.preventDefault();
+                setOpen(false);
+                onNavigate("/roadmaps");
+              }}
+            >
+              <span>Roadmaps <small className="mobile-notes-tag">SOON</small></span>
+              <ArrowUpRight size={19} />
+            </a>
+            <a
+              href="/cybersecurity"
+              className={onCyber ? "mobile-notes-active" : ""}
+              onClick={e => {
+                e.preventDefault();
+                setOpen(false);
+                onNavigate("/cybersecurity");
+              }}
+            >
+              <span>CyberSec <small className="mobile-notes-tag">LINUX</small></span>
+              <ArrowUpRight size={19} />
+            </a>
+            <a href="/blog" className={onBlog ? "mobile-notes-active" : ""} onClick={e => { e.preventDefault(); setOpen(false); onNavigate("/blog"); }}><span>Blog <small className="mobile-notes-tag">SOON</small></span><ArrowUpRight size={19}/></a>
             <a
               href="/certifications"
               className={onCerts ? "mobile-notes-active" : ""}
@@ -1944,6 +1983,8 @@ function App() {
         </main>
       )}
       <Footer onNavigate={navigate} onSectionClick={goToHomeSection} />
+      <Analytics />
+      <SpeedInsights />
     </>
   );
 }
