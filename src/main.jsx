@@ -1,5 +1,7 @@
-import "./styles.css";
+﻿import "./styles.css";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowUpRight,
@@ -1932,6 +1934,8 @@ function App() {
         </main>
       )}
       <Footer onNavigate={navigate} onSectionClick={goToHomeSection} />
+      <Analytics />
+      <SpeedInsights />
     </>
   );
 }
