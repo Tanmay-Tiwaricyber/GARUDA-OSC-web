@@ -1,10 +1,12 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowUpRight,
   Building2,
+  Check,
   GraduationCap,
   HeartHandshake,
+  Pencil,
   Plus,
   Search,
   Sparkles,
@@ -13,10 +15,13 @@ import {
 } from "lucide-react";
 import SectionDivider from "./section-divider.jsx";
 import {
+  canUserEditRecord,
+  getOwnedMemberIds,
   getVoterId,
   subscribeMembers,
   submitMemberToRTDB,
   toggleMemberCheer,
+  updateMemberInRTDB,
 } from "./firebase.js";
 import {
   COURSE_SUGGESTIONS,
@@ -80,7 +85,7 @@ function getCardTheme(themeId) {
   return MEMBER_CARD_THEMES.find(t => t.id === themeId) || MEMBER_CARD_THEMES[0];
 }
 
-function CreativeMemberCard({ member, index = 0, voterId, onCheer }) {
+function CreativeMemberCard({ member, index = 0, voterId, isOwner = false, onCheer, onEdit }) {
   const [imgFailed, setImgFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const hasGithub = Boolean(member.github && member.github.trim());
@@ -88,6 +93,10 @@ function CreativeMemberCard({ member, index = 0, voterId, onCheer }) {
   const theme = getCardTheme(member.cardTheme);
   const hasCheered = Boolean(member.cheeredBy && member.cheeredBy[voterId]);
   const cardTilt = index % 2 === 0 ? "-0.5deg" : "0.5deg";
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [member.avatar]);
 
   async function handleCheerClick() {
     if (busy) return;
@@ -101,7 +110,7 @@ function CreativeMemberCard({ member, index = 0, voterId, onCheer }) {
 
   return (
     <article
-      className="mc-collector-card"
+      className={`mc-collector-card ${isOwner ? "is-owner-card" : ""}`}
       style={{
         "--mc-accent": theme.accent,
         "--mc-ribbon": theme.ribbon,
@@ -111,8 +120,22 @@ function CreativeMemberCard({ member, index = 0, voterId, onCheer }) {
       <div className="mc-ribbon-strip" aria-hidden="true" />
 
       <div className="mc-lanyard-head">
-        <span className="mc-serial-tag">{member.flockNo}</span>
-        <span className="mc-lanyard-slot" aria-hidden="true" />
+        <div className="mc-head-left">
+          <span className="mc-serial-tag">{member.flockNo}</span>
+          {isOwner && (
+            <button
+              type="button"
+              className="card-owner-edit-btn"
+              onClick={() => onEdit && onEdit(member)}
+              aria-label={`Edit your member pass (${member.name})`}
+              title="Only you can see this — edit your Member Pass"
+            >
+              <Pencil size={11.5} />
+              <span>Edit Pass</span>
+            </button>
+          )}
+        </div>
+        {!isOwner && <span className="mc-lanyard-slot" aria-hidden="true" />}
         <span className="mc-track-pill">{member.wing}</span>
       </div>
 
@@ -224,7 +247,8 @@ function CreativeMemberCard({ member, index = 0, voterId, onCheer }) {
   );
 }
 
-function JoinMembersModal({ isOpen, onClose, onAdded, nextNumber }) {
+function JoinMembersModal({ isOpen, onClose, onAdded, onUpdated, editingMember = null, nextNumber }) {
+  const isEditing = Boolean(editingMember && editingMember.id);
   const [name, setName] = useState("");
   const [course, setCourse] = useState("");
   const [college, setCollege] = useState("");
@@ -239,6 +263,7 @@ function JoinMembersModal({ isOpen, onClose, onAdded, nextNumber }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [mintedMember, setMintedMember] = useState(null);
+  const nameInputRef = useRef(null);
 
   useEffect(() => {
     if (!isOpen) {
@@ -246,12 +271,49 @@ function JoinMembersModal({ isOpen, onClose, onAdded, nextNumber }) {
       setError("");
       return undefined;
     }
+    if (editingMember && editingMember.id) {
+      setName(editingMember.name || "");
+      setCourse(editingMember.course || "");
+      setCollege(editingMember.college || "");
+      setWing(editingMember.wing || "Open Source");
+      setCardTheme(editingMember.cardTheme || MEMBER_CARD_THEMES[0].id);
+      setRole(editingMember.role || "");
+      setProfileBio(editingMember.profileBio || "");
+      setLinkedin(editingMember.linkedin || "");
+      setGithub(editingMember.github || "");
+      const matchedPreset = MEMBER_AVATAR_PRESETS.find(p => p.src === editingMember.avatar);
+      if (matchedPreset) {
+        setAvatarPreset(matchedPreset.id);
+        setCustomPhotoUrl("");
+      } else {
+        setAvatarPreset(MEMBER_AVATAR_PRESETS[0].id);
+        setCustomPhotoUrl(editingMember.avatar || "");
+      }
+    } else {
+      setName("");
+      setCourse("");
+      setCollege("");
+      setWing("Open Source");
+      setCardTheme(MEMBER_CARD_THEMES[0].id);
+      setRole("");
+      setProfileBio("");
+      setAvatarPreset(MEMBER_AVATAR_PRESETS[0].id);
+      setCustomPhotoUrl("");
+      setLinkedin("");
+      setGithub("");
+    }
+    const focusTimer = setTimeout(() => {
+      if (nameInputRef.current) nameInputRef.current.focus();
+    }, 60);
     const onKey = e => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [isOpen, onClose]);
+    return () => {
+      clearTimeout(focusTimer);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen, editingMember, onClose]);
 
   if (!isOpen) return null;
 
@@ -285,22 +347,33 @@ function JoinMembersModal({ isOpen, onClose, onAdded, nextNumber }) {
       MEMBER_AVATAR_PRESETS.find(item => item.id === avatarPreset) || MEMBER_AVATAR_PRESETS[0];
     const cleanPhoto = normalizeUrl(customPhotoUrl);
 
+    const payload = {
+      name: cleanName,
+      role: role.trim() || `${wing} Builder`,
+      wing,
+      cardTheme,
+      course: cleanCourse,
+      college: cleanCollege,
+      profileBio: cleanBio,
+      avatar: cleanPhoto || chosenPreset.src,
+      avatarBg: chosenPreset.bg,
+      techSticker: TRACK_STICKER_MAP[wing] || "/images/stickers/git.webp",
+      linkedin: cleanLinkedin,
+      github: cleanGithub || "",
+    };
+
     setSubmitting(true);
     try {
+      if (isEditing) {
+        const updated = await updateMemberInRTDB(editingMember.id, payload, getVoterId());
+        if (onUpdated) onUpdated(updated);
+        onClose();
+        return;
+      }
+
       const created = await submitMemberToRTDB({
         flockNo: `PASS #${String(nextNumber).padStart(3, "0")}`,
-        name: cleanName,
-        role: role.trim() || `${wing} Builder`,
-        wing,
-        cardTheme,
-        course: cleanCourse,
-        college: cleanCollege,
-        profileBio: cleanBio,
-        avatar: cleanPhoto || chosenPreset.src,
-        avatarBg: chosenPreset.bg,
-        techSticker: TRACK_STICKER_MAP[wing] || "/images/stickers/git.webp",
-        linkedin: cleanLinkedin,
-        github: cleanGithub || "",
+        ...payload,
       });
       setName("");
       setCourse("");
@@ -312,8 +385,11 @@ function JoinMembersModal({ isOpen, onClose, onAdded, nextNumber }) {
       setGithub("");
       if (onAdded) onAdded(created);
       setMintedMember(created);
-    } catch {
-      setError("Could not save to Firebase right now. Please check your connection and try again.");
+    } catch (err) {
+      setError(
+        err?.message ||
+          "Could not save to Firebase right now. Please check your connection and try again."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -340,7 +416,9 @@ function JoinMembersModal({ isOpen, onClose, onAdded, nextNumber }) {
                 <span className="members-modal-kicker">
                   {mintedMember.flockNo} · SAVED LIVE TO FIREBASE RTDB
                 </span>
-                <h2 id="join-members-modal-title">Your Pass is Live!</h2>
+                <h2 id="join-members-modal-title">
+                  Your Pass is <span>Live!</span>
+                </h2>
               </div>
               <button
                 type="button"
@@ -398,8 +476,22 @@ function JoinMembersModal({ isOpen, onClose, onAdded, nextNumber }) {
           <>
         <div className="members-modal-head">
           <div>
-            <span className="members-modal-kicker">COLLECTOR BUILDER PASS · LIVE FIREBASE RTDB</span>
-            <h2 id="join-members-modal-title">Mint your Member Pass.</h2>
+            <span className="members-modal-kicker">
+              {isEditing
+                ? `${editingMember.flockNo || "YOUR PASS"} · EDIT YOUR COLLECTOR PASS`
+                : "COLLECTOR BUILDER PASS · LIVE FIREBASE RTDB"}
+            </span>
+            <h2 id="join-members-modal-title">
+              {isEditing ? (
+                <>
+                  Edit your <span>Member Pass.</span>
+                </>
+              ) : (
+                <>
+                  Mint your <span>Member Pass.</span>
+                </>
+              )}
+            </h2>
           </div>
           <button
             type="button"
@@ -453,6 +545,7 @@ function JoinMembersModal({ isOpen, onClose, onAdded, nextNumber }) {
                 Full Name <em>*</em>
               </span>
               <input
+                ref={nameInputRef}
                 type="text"
                 placeholder="e.g. Aarav Mishra"
                 value={name}
@@ -583,15 +676,23 @@ function JoinMembersModal({ isOpen, onClose, onAdded, nextNumber }) {
 
           <div className="members-modal-foot">
             <span className="members-foot-note">
-              Saved live to Firebase Realtime Database so the whole community can connect with you!
+              {isEditing
+                ? "Changes update your live pass immediately while keeping your cheers & pass number intact!"
+                : "Saved live to Firebase Realtime Database so the whole community can connect with you!"}
             </span>
             <div className="members-foot-btns">
               <button type="button" className="button button-ghost-dark" onClick={onClose}>
                 Cancel
               </button>
               <button type="submit" className="button button-red" disabled={submitting}>
-                <Plus size={17} />
-                {submitting ? "Minting Pass..." : "Mint Member Pass"}
+                {isEditing ? <Check size={17} /> : <Plus size={17} />}
+                {submitting
+                  ? isEditing
+                    ? "Saving Changes..."
+                    : "Minting Pass..."
+                  : isEditing
+                    ? "Save Changes"
+                    : "Mint Member Pass"}
               </button>
             </div>
           </div>
@@ -603,15 +704,50 @@ function JoinMembersModal({ isOpen, onClose, onAdded, nextNumber }) {
   );
 }
 
-export function MembersPage({ onNavigate }) {
+export function MembersPage({ onNavigate, openFormSignal = 0 }) {
   const [members, setMembers] = useState([]);
   const [isLiveSynced, setIsLiveSynced] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTrack, setActiveTrack] = useState("All");
   const [onlyWithGithub, setOnlyWithGithub] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState(() => {
+    if (openFormSignal > 0) return true;
+    const hash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+    const params = new URLSearchParams(window.location.search || "");
+    return hash === "join" || hash === "join-form" || hash === "membership" || params.has("join");
+  });
   const [justAdded, setJustAdded] = useState(null);
+  const [justUpdated, setJustUpdated] = useState(null);
+  const [editingMember, setEditingMember] = useState(null);
+  const [ownedMemberIds, setOwnedMemberIds] = useState(() => getOwnedMemberIds());
   const voterId = useMemo(() => getVoterId(), []);
+
+  useEffect(() => {
+    if (openFormSignal > 0) {
+      setEditingMember(null);
+      setModalOpen(true);
+    }
+  }, [openFormSignal]);
+
+  function openCreateModal() {
+    setEditingMember(null);
+    setModalOpen(true);
+  }
+
+  function openEditModal(member) {
+    setEditingMember(member);
+    setModalOpen(true);
+  }
+
+  function handleCloseModal() {
+    setModalOpen(false);
+    setEditingMember(null);
+    const hash = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+    const params = new URLSearchParams(window.location.search || "");
+    if (hash === "join" || hash === "join-form" || hash === "membership" || params.has("join")) {
+      window.history.replaceState({}, "", "/members");
+    }
+  }
 
   useEffect(() => {
     const unsub = subscribeMembers(list => {
@@ -704,7 +840,7 @@ export function MembersPage({ onNavigate }) {
                 <button
                   type="button"
                   className="button button-red"
-                  onClick={() => setModalOpen(true)}
+                  onClick={openCreateModal}
                 >
                   <Plus size={18} />
                   Mint Your Member Pass
@@ -718,38 +854,53 @@ export function MembersPage({ onNavigate }) {
                   Join WhatsApp Community <ArrowUpRight size={17} />
                 </a>
               </div>
-            </div>
 
-            <aside className="members-hero-card" aria-label="Community snapshot">
-              <div className="members-snapshot-head">
-                <img src="/images/garuda-logo.webp" alt="" draggable="false" />
-                <div>
-                  <strong>LIVE BUILDER ROSTER</strong>
-                  <span>100% real Firebase passes</span>
-                </div>
-              </div>
-              <div className="members-stats-grid">
+              <div className="members-inline-metrics" aria-label="Live community statistics">
                 <div>
                   <strong>{String(members.length).padStart(2, "0")}</strong>
-                  <span>passes minted</span>
+                  <span>Passes Minted</span>
                 </div>
                 <div>
                   <strong>{String(distinctColleges).padStart(2, "0")}</strong>
-                  <span>campuses</span>
+                  <span>Campuses</span>
                 </div>
                 <div>
                   <strong>{String(distinctCourses).padStart(2, "0")}</strong>
-                  <span>courses</span>
+                  <span>Courses</span>
                 </div>
                 <div>
                   <strong>OPEN</strong>
-                  <span>for all students</span>
+                  <span>All Students</span>
                 </div>
               </div>
-              <p className="members-snapshot-note">
-                Don’t have a GitHub account yet? No worries — GitHub is completely optional!
-              </p>
-            </aside>
+            </div>
+
+            <figure className="members-hero-diorama-stage" aria-label="Flock check-in diorama">
+              <div className="members-diorama-aura" aria-hidden="true" />
+
+              <div className="members-float-chip members-chip-top" aria-hidden="true">
+                <span className={`cyb-chip-dot ${isLiveSynced ? "" : "is-amber"}`} />
+                <span>LIVE FIREBASE ROSTER · 100% REAL PASSES</span>
+              </div>
+
+              <img
+                className="members-hero-diorama-img"
+                src="/images/illustrations/members-hero-diorama-v57.webp?v=57"
+                width="1040"
+                height="589"
+                alt="Floating campus check-in booth diorama showing the cartoon Garuda eagle in a red scarf and VIP lanyard holding up a glowing Member ID Pass beneath warm fairy lights, Polaroid snapshots, and two smiling ghost buddies welcoming builders"
+                draggable="false"
+                loading="eager"
+              />
+
+              <div className="members-float-chip members-chip-bottom" aria-hidden="true">
+                <span>🪪 Custom Lanyard · All Branches Welcome</span>
+              </div>
+
+              <figcaption className="members-diorama-handnote">
+                don’t have a GitHub yet? no worries — GitHub is completely optional! ↗
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -758,6 +909,29 @@ export function MembersPage({ onNavigate }) {
 
       <section className="members-directory-section section-plum" aria-label="Community members">
         <div className="container">
+          {justUpdated && (
+            <div className="members-added-banner" role="status">
+              <div className="members-added-text">
+                <Check size={18} />
+                <div>
+                  <strong>Your Member Pass ({justUpdated.name}) has been updated!</strong>
+                  <span>
+                    Saved live in Firebase Realtime Database — your updated profile is live on the
+                    wall.
+                  </span>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="members-banner-dismiss"
+                onClick={() => setJustUpdated(null)}
+                aria-label="Dismiss update notification"
+              >
+                <X size={16} />
+              </button>
+            </div>
+          )}
+
           {justAdded && (
             <div className="members-added-banner" role="status">
               <div className="members-added-text">
@@ -859,7 +1033,9 @@ export function MembersPage({ onNavigate }) {
                 draggable="false"
               />
               <span className="sy-dock-badge">PASS #001 · 100% REAL COMMUNITY WALL</span>
-              <h2>Claim Collector Pass #001.</h2>
+              <h2>
+                Claim <span>Collector Pass #001.</span>
+              </h2>
               <p>
                 No fake filler cards — every pass on this wall is minted live by a real student in
                 the community. Pick a Polaroid avatar &amp; colorway, add your course, college, and
@@ -884,7 +1060,7 @@ export function MembersPage({ onNavigate }) {
               <button
                 type="button"
                 className="button button-red"
-                onClick={() => setModalOpen(true)}
+                onClick={openCreateModal}
               >
                 <HeartHandshake size={18} />
                 Mint Pass #001
@@ -911,7 +1087,7 @@ export function MembersPage({ onNavigate }) {
                 <button
                   type="button"
                   className="button button-red"
-                  onClick={() => setModalOpen(true)}
+                  onClick={openCreateModal}
                 >
                   <Plus size={17} /> Mint Your Member Pass
                 </button>
@@ -925,7 +1101,9 @@ export function MembersPage({ onNavigate }) {
                   member={member}
                   index={idx}
                   voterId={voterId}
+                  isOwner={canUserEditRecord(member, voterId, ownedMemberIds)}
                   onCheer={handleCheer}
+                  onEdit={openEditModal}
                 />
               ))}
 
@@ -949,7 +1127,7 @@ export function MembersPage({ onNavigate }) {
                 <button
                   type="button"
                   className="button button-red"
-                  onClick={() => setModalOpen(true)}
+                  onClick={openCreateModal}
                 >
                   <Plus size={17} />
                   Mint Your Pass
@@ -964,8 +1142,16 @@ export function MembersPage({ onNavigate }) {
 
       <JoinMembersModal
         isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        onAdded={created => setJustAdded(created)}
+        onClose={handleCloseModal}
+        editingMember={editingMember}
+        onAdded={created => {
+          setOwnedMemberIds(getOwnedMemberIds());
+          setJustAdded(created);
+        }}
+        onUpdated={updated => {
+          setOwnedMemberIds(getOwnedMemberIds());
+          setJustUpdated(updated);
+        }}
         nextNumber={members.length + 1}
       />
     </main>
