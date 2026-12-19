@@ -1,0 +1,33 @@
+# Garuda Club
+
+> Garuda Club is an open-for-all student tech community for free coding notes, developer roadmaps, cybersecurity guides, skill certifications, and open-source student builds.
+
+## Main Pages
+
+- [Home](https://garuda-osc.vercel.app/): Overview of Garuda Club, community wings, manifesto, FAQs, and membership pass signup.
+- [Club Notes](https://garuda-osc.vercel.app/notes): Central hub for structured student coding notes from basics to advanced.
+- [The Shipyard](https://garuda-osc.vercel.app/shipyard): Community showcase to launch, discover, and upvote student tech builds and open-source projects.
+- [Cybersecurity Hub](https://garuda-osc.vercel.app/cybersecurity): Cybersecurity and Linux notes hub covering fundamentals, commands, and practical security concepts.
+- [Skill Certifications](https://garuda-osc.vercel.app/certifications): Guided student certification tracks including HackIndia Python and Claude 101.
+- [Tech & Career Roadmaps](https://garuda-osc.vercel.app/roadmaps): Curated developer and tech career roadmaps for students.
+- [Members Wall](https://garuda-osc.vercel.app/members): Showcase of Garuda Club student builders, contributors, and collector passes.
+- [The Garuda Blog](https://garuda-osc.vercel.app/blog): Articles and practical guides for student developers.
+
+## Coding Notes
+
+- [Python Notes](https://garuda-osc.vercel.app/notes/python): Basic to advanced Python programming notes covering syntax, data structures, OOP, and problem-solving.
+- [C Language Notes](https://garuda-osc.vercel.app/notes/c): Basic to advanced C programming notes covering pointers, arrays, functions, structures, and memory management.
+- [HTML Notes](https://garuda-osc.vercel.app/notes/html): Semantic HTML5, forms, tables, accessibility, and document structure notes.
+- [CSS Notes](https://garuda-osc.vercel.app/notes/css): Modern CSS layout, Flexbox, Grid, responsive design, and animations.
+- [JavaScript Notes](https://garuda-osc.vercel.app/notes/javascript): Beginner to advanced JavaScript covering fundamentals, DOM manipulation, ES6+, and async programming.
+- [SQL Notes](https://garuda-osc.vercel.app/notes/sql): Beginner to advanced SQL covering queries, joins, aggregations, subqueries, and database design.
+
+## Blog & Guides
+
+- [How to Choose Project Ideas](https://garuda-osc.vercel.app/blog/how-to-choose-project-ideas): Practical guide for students on selecting impactful coding and hackathon project ideas.
+- [LinkedIn Profile Setup for Students](https://garuda-osc.vercel.app/blog/linkedin-profile-setup): Step-by-step LinkedIn optimization guide for tech students to showcase projects and skills.
+
+## Optional
+
+- [Sitemap](https://garuda-osc.vercel.app/sitemap.xml): XML sitemap listing all public indexable URLs.
+- [Robots](https://garuda-osc.vercel.app/robots.txt): Crawler directives for search engines and bots.
