@@ -854,59 +854,53 @@ export function MembersPage({ onNavigate, openFormSignal = 0 }) {
                   Join WhatsApp Community <ArrowUpRight size={17} />
                 </a>
               </div>
-            </div>
 
-            <aside className="members-hero-card members-hero-illustrated" aria-label="Community snapshot">
-              <span className="founder-tape" aria-hidden="true" />
-              <div className="members-hero-art-frame">
-                <img
-                  src="/images/illustrations/members-flock-eagle.webp?v=36"
-                  width="1280"
-                  height="714"
-                  alt="Hand-drawn cartoon Garuda eagle in a red scarf and ID pass welcoming student builders and ghost buddies at a cozy Polaroid check-in booth hung with collector passes and warm string lights"
-                  draggable="false"
-                  loading="eager"
-                />
-                <span className="members-hero-art-stamp">FLOCK BOOTH · POLAROID CHECK-IN</span>
-                <span className="members-hero-art-doodle">every student welcome! 📸</span>
-              </div>
-
-              <div className="members-snapshot-head">
-                <img
-                  className="members-roster-flag-logo"
-                  src="/images/garuda-flag-logo.webp?v=40"
-                  width="680"
-                  height="303"
-                  alt=""
-                  draggable="false"
-                />
-                <div>
-                  <strong>LIVE BUILDER ROSTER</strong>
-                  <span>100% real Firebase passes</span>
-                </div>
-              </div>
-              <div className="members-stats-grid">
+              <div className="members-inline-metrics" aria-label="Live community statistics">
                 <div>
                   <strong>{String(members.length).padStart(2, "0")}</strong>
-                  <span>passes minted</span>
+                  <span>Passes Minted</span>
                 </div>
                 <div>
                   <strong>{String(distinctColleges).padStart(2, "0")}</strong>
-                  <span>campuses</span>
+                  <span>Campuses</span>
                 </div>
                 <div>
                   <strong>{String(distinctCourses).padStart(2, "0")}</strong>
-                  <span>courses</span>
+                  <span>Courses</span>
                 </div>
                 <div>
                   <strong>OPEN</strong>
-                  <span>for all students</span>
+                  <span>All Students</span>
                 </div>
               </div>
-              <p className="members-snapshot-note">
-                Don’t have a GitHub account yet? No worries — GitHub is completely optional!
-              </p>
-            </aside>
+            </div>
+
+            <figure className="members-hero-diorama-stage" aria-label="Flock check-in diorama">
+              <div className="members-diorama-aura" aria-hidden="true" />
+
+              <div className="members-float-chip members-chip-top" aria-hidden="true">
+                <span className={`cyb-chip-dot ${isLiveSynced ? "" : "is-amber"}`} />
+                <span>LIVE FIREBASE ROSTER · 100% REAL PASSES</span>
+              </div>
+
+              <img
+                className="members-hero-diorama-img"
+                src="/images/illustrations/members-hero-diorama-v57.webp?v=57"
+                width="1040"
+                height="589"
+                alt="Floating campus check-in booth diorama showing the cartoon Garuda eagle in a red scarf and VIP lanyard holding up a glowing Member ID Pass beneath warm fairy lights, Polaroid snapshots, and two smiling ghost buddies welcoming builders"
+                draggable="false"
+                loading="eager"
+              />
+
+              <div className="members-float-chip members-chip-bottom" aria-hidden="true">
+                <span>🪪 Custom Lanyard · All Branches Welcome</span>
+              </div>
+
+              <figcaption className="members-diorama-handnote">
+                don’t have a GitHub yet? no worries — GitHub is completely optional! ↗
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
