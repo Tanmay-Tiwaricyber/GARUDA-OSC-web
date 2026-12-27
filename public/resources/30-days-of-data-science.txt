@@ -1,0 +1,1752 @@
+================================================================================
+GARUDA | THE OPEN SOURCE COLLECTIVE
+30 DAYS OF DATA SCIENCE
+A chapter-wise beginner learning series
+================================================================================
+
+LEARN: Understand the foundations
+BUILD: Practice with Python and data
+INNOVATE: Explore patterns and models
+
+FROM ZERO TO DATA-DRIVEN THINKING
+Beginner level • 30 chapters • Python-first approach
+A practical learning journey through data fundamentals, Python, statistics,
+visualization, machine learning and a final project.
+
+
+================================================================================
+WELCOME TO GARUDA LEARN
+Your 30-day pathway into Data Science
+================================================================================
+
+How to use this handbook
+----------------------
+Study one chapter each day. Read the concept notes, run the examples in Google
+Colab or a local Python environment, complete the assignment, and answer the
+knowledge check. Save your notebooks as you progress.
+
+Learning roadmap
+----------------
+PHASE | DAYS    | CHAPTER THEME
+01    | 01 - 06 | FOUNDATIONS AND PYTHON BASICS
+02    | 07 - 12 | PYTHON DATA TOOLS: STRUCTURES, NUMPY AND PANDAS
+03    | 13 - 18 | STATISTICS AND DATA VISUALIZATION
+04    | 19 - 24 | INTRODUCTION TO MACHINE LEARNING
+05    | 25 - 30 | PROJECTS, PORTFOLIO AND OPEN SOURCE
+
+BEFORE YOU BEGIN
+----------------
+Use Google Colab if you do not want to install Python locally. Some chapters use
+NumPy, Pandas, Matplotlib, Seaborn and Scikit-learn; in Colab they are already
+installed, locally you can install them with pip. Import each library before
+running its examples. Check dataset licenses before reuse. Code examples in
+this edition were run and their outputs recorded; small formatting differences
+(such as a column dtype) can occur between library versions.
+
+Every day follows the same structure: learning objective, concept notes,
+practical example (where applicable), expected result, assignment, quick
+knowledge check.
+
+Contents
+--------
+01 Introduction to Data Science
+02 Understanding Data
+03 Introduction to Python Programming
+04 Python Operators and Input
+05 Conditional Statements in Python
+06 Loops and Functions
+07 Python Data Structures
+08 Introduction to NumPy
+09 NumPy Operations
+10 Introduction to Pandas
+11 Data Selection and Filtering
+12 Data Cleaning
+13 Introduction to Statistics
+14 Mean, Median and Mode
+15 Measures of Dispersion
+16 Introduction to Matplotlib
+17 Introduction to Seaborn
+18 Exploratory Data Analysis (EDA)
+19 What is Machine Learning?
+20 Types of Machine Learning
+21 Introduction to Regression
+22 Introduction to Classification
+23 Introduction to Scikit-learn
+24 Model Evaluation and Overfitting
+25 Finding and Understanding Datasets
+26 Planning Your First Data Science Project
+27 Project Development: Data Collection and Cleaning
+28 Project Development: Visualization and Insights
+29 Git and GitHub for Data Science
+30 Project Presentation and Your Next Steps
+
+
+================================================================================
+CHAPTER 01 / DAY 01: Introduction to Data Science
+================================================================================
+LEARNING GOAL: Understand Data Science, its importance and real-world applications.
+
+What is Data Science?
+Data Science combines programming, mathematics, statistics and analytical
+techniques to extract useful information from data. It helps people understand
+information and make better decisions.
+
+What does a Data Scientist do?
+A Data Scientist typically collects data, cleans and organizes it, analyzes
+information, identifies patterns, builds predictive models when appropriate, and
+communicates findings.
+
+Why is data cleaning important?
+Real data is often messy: values are missing, duplicated or typed
+inconsistently. Wrong or incomplete data leads to wrong conclusions, so
+cleaning comes before analysis. You will practise it on Day 12.
+
+Applications
+Healthcare, education, banking, e-commerce, transportation, sports and
+artificial intelligence. Examples include video recommendations, product
+suggestions, unusual-transaction detection and analysis of healthcare
+information.
+
+Important tools
+Python, SQL, NumPy, Pandas, Matplotlib, Seaborn, Scikit-learn and Jupyter
+Notebook. You can run everything in this series for free in Google Colab
+(colab.research.google.com), with nothing to install.
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Find five applications of Data Science in daily life and explain how
+data is used in each.
+
+QUICK KNOWLEDGE CHECK
+1. What is Data Science?
+2. Name three applications of Data Science.
+3. Why is data cleaning important?
+
+
+================================================================================
+CHAPTER 02 / DAY 02: Understanding Data
+================================================================================
+LEARNING GOAL: Understand what data is and how it is organized.
+
+What is Data?
+Data refers to facts, observations or information collected for analysis.
+Examples include student marks, customer details, weather information, product
+prices and website visitors.
+
+Types of data (by structure)
+Structured data is organized in rows and columns, such as spreadsheets.
+Unstructured data has no fixed tabular structure, such as images, videos and
+audio. Semi-structured data has some organization, such as JSON and XML.
+
+Types of data (by meaning)
+Numerical data are numbers you can calculate with (Marks, Age, Attendance).
+Categorical data are labels or groups (Department, Grade, City). A column such
+as Name or Roll Number is usually an identifier: it labels each record but is
+not used for calculation.
+
+Understanding a dataset
+A dataset can be represented as a table. Rows represent individual records;
+columns represent attributes.
+
+Features and records
+A feature is an individual characteristic or column in a dataset. A record is
+one complete observation or row.
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Create a student dataset containing 10 students with names, ages,
+attendance and marks. Identify the numerical columns, the categorical columns
+and the identifier column.
+
+QUICK KNOWLEDGE CHECK
+1. What is structured data?
+2. What is a dataset?
+3. What is the difference between a feature and a record?
+4. What is the difference between numerical and categorical data?
+
+
+================================================================================
+CHAPTER 03 / DAY 03: Introduction to Python Programming
+================================================================================
+LEARNING GOAL: Understand Python and write your first Python program.
+
+What is Python?
+Python is a high-level, general-purpose programming language known for readable
+syntax. It is used in Data Science, Machine Learning, web development,
+automation and Artificial Intelligence.
+
+Why Python for Data Science?
+Python has libraries that make data analysis and machine learning easier,
+including NumPy, Pandas, Matplotlib, Seaborn and Scikit-learn.
+
+Variables and data types
+Variables store information. Common basic data types are int (whole numbers),
+float (decimal numbers), str (text) and bool (True or False). Use type(x) to
+check a value's type. Anything after # on a line is a comment and is ignored by
+Python.
+
+Running code
+In Google Colab, click a code cell and press Shift+Enter to run it.
+
+PRACTICAL CODE
+--------------
+print("Hello, GARUDA!")
+print("Welcome to Data Science")
+name = "Aryan"
+age = 20
+marks = 85.5
+print(name)
+print(age)
+print(marks)
+print(type(marks))
+
+EXPECTED OUTPUT / RESULT
+------------------------
+Hello, GARUDA!
+Welcome to Data Science
+Aryan
+20
+85.5
+<class 'float'>
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Write a Python program that displays your name, age, college and
+favourite programming language.
+
+QUICK KNOWLEDGE CHECK
+1. What is Python?
+2. What is a variable?
+3. Name four basic Python data types.
+
+
+================================================================================
+CHAPTER 04 / DAY 04: Python Operators and Input
+================================================================================
+LEARNING GOAL: Learn how to perform calculations and receive user input.
+
+What are operators?
+Operators are symbols used to perform operations on values and variables.
+
+Arithmetic operators
++ addition, - subtraction, * multiplication, / division (always gives a float),
+// floor division (drops the decimal part), % modulus (remainder) and **
+exponentiation (power).
+
+Taking user input
+The input() function lets users enter information. It always returns text, so
+convert numerical input with int() or float() before doing calculations.
+
+PRACTICAL CODE
+--------------
+a = 20
+b = 10
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+print(a // 3, a % 3, b ** 2)
+
+EXPECTED OUTPUT / RESULT
+------------------------
+30
+10
+200
+2.0
+6 2 100
+
+PRACTICAL CODE
+--------------
+x = int(input("Enter first number: "))
+y = int(input("Enter second number: "))
+print("Sum:", x + y)
+
+EXPECTED OUTPUT / RESULT
+------------------------
+Enter first number: 5
+Enter second number: 7
+Sum: 12
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Create a simple calculator that performs addition, subtraction,
+multiplication and division on two numbers entered by the user.
+
+QUICK KNOWLEDGE CHECK
+1. What are arithmetic operators?
+2. What does the modulus operator do?
+3. Why do we use int()?
+
+
+================================================================================
+CHAPTER 05 / DAY 05: Conditional Statements in Python
+================================================================================
+LEARNING GOAL: Understand how Python makes decisions using conditions.
+
+What are conditional statements?
+Conditional statements allow a program to execute different instructions
+depending on whether a condition is true or false.
+
+Comparison and logical operators
+Conditions are built with comparison operators: == (equal), != (not equal),
+>, <, >= and <=. Combine conditions with and, or and not. Note that = assigns a
+value while == compares two values.
+
+Types
+Python commonly uses if, if-else and if-elif-else statements. Indentation (four
+spaces) marks the code that belongs to each block, so it must be consistent.
+
+How conditions work
+An if block runs when its condition is true. An else block runs when the if
+condition is false. elif checks another condition when earlier conditions were
+false.
+
+PRACTICAL CODE
+--------------
+age = 18
+if age >= 18:
+    print("Eligible")
+else:
+    print("Not eligible")
+
+marks = 85
+if marks >= 90:
+    print("Grade A")
+elif marks >= 75:
+    print("Grade B")
+elif marks >= 50:
+    print("Grade C")
+else:
+    print("Needs improvement")
+
+EXPECTED OUTPUT / RESULT
+------------------------
+Eligible
+Grade B
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Write a program that checks whether a number is positive, negative or
+zero.
+
+QUICK KNOWLEDGE CHECK
+1. What is an if statement?
+2. Why do we use else?
+3. What is the purpose of elif?
+
+
+================================================================================
+CHAPTER 06 / DAY 06: Loops and Functions
+================================================================================
+LEARNING GOAL: Understand repetition and reusable blocks of Python code.
+
+What are loops?
+Loops execute a block of code repeatedly. Python commonly uses for loops
+(repeat for each item or a set number of times) and while loops (repeat while
+a condition stays true). range(1, 6) produces 1 to 5; the end value is not
+included.
+
+What are functions?
+A function is a reusable block of code designed to perform a specific task.
+Functions help organize programs and avoid repeating code.
+
+Parameters and return values
+Parameters are inputs accepted by a function. return sends a result back to the
+code that called the function.
+
+PRACTICAL CODE
+--------------
+for i in range(1, 6):
+    print(i)
+
+count = 1
+while count <= 5:
+    print(count)
+    count += 1
+
+def add(a, b):
+    return a + b
+
+result = add(10, 20)
+print("Sum:", result)
+
+EXPECTED OUTPUT / RESULT
+------------------------
+1
+2
+3
+4
+5
+1
+2
+3
+4
+5
+Sum: 30
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Create a function that calculates the average of three numbers.
+
+QUICK KNOWLEDGE CHECK
+1. What is a loop?
+2. Differentiate between for and while.
+3. What is a function?
+4. What is the purpose of return?
+
+
+================================================================================
+CHAPTER 07 / DAY 07: Python Data Structures
+================================================================================
+LEARNING GOAL: Learn how Python stores and organizes multiple values.
+
+What are data structures?
+Data structures are ways of organizing and storing information so that it can
+be accessed and modified efficiently.
+
+Lists and tuples
+Lists store multiple items and can be modified (append, remove, sort). Tuples
+store multiple items but cannot be modified after creation.
+
+Sets and dictionaries
+Sets store unique elements, so duplicates disappear. Dictionaries store
+information as key-value pairs and are looked up by key.
+
+PRACTICAL CODE
+--------------
+marks = [80, 90, 75, 85]
+print(marks)
+print(marks[0])
+marks.append(70)
+print(len(marks), marks)
+
+colors = ("Red", "Blue", "Green")
+print(colors)
+
+numbers = {1, 2, 2, 3, 4}
+print(numbers)
+
+student = {"name": "Rahul", "age": 19, "marks": 85}
+print(student["name"])
+
+EXPECTED OUTPUT / RESULT
+------------------------
+[80, 90, 75, 85]
+80
+5 [80, 90, 75, 85, 70]
+('Red', 'Blue', 'Green')
+{1, 2, 3, 4}
+Rahul
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Create a dictionary containing your personal details and a list
+containing five subject marks.
+
+QUICK KNOWLEDGE CHECK
+1. What is a list?
+2. How is a tuple different from a list?
+3. What is a dictionary?
+4. Why are sets useful?
+
+
+================================================================================
+CHAPTER 08 / DAY 08: Introduction to NumPy
+================================================================================
+LEARNING GOAL: Understand NumPy and create numerical arrays.
+
+What is NumPy?
+NumPy stands for Numerical Python. It is a Python library used for numerical
+calculations, multidimensional arrays and mathematical operations. Arrays are
+faster and more convenient than lists for numerical work.
+
+Installation and import
+Install with pip install numpy (already available in Colab). Import it using
+import numpy as np.
+
+Useful functions
+NumPy provides functions such as sum(), mean(), max() and min() for numerical
+summaries.
+
+PRACTICAL CODE
+--------------
+import numpy as np
+
+numbers = np.array([10, 20, 30, 40])
+print(numbers)
+print("Sum:", np.sum(numbers))
+print("Mean:", np.mean(numbers))
+print("Maximum:", np.max(numbers))
+print("Minimum:", np.min(numbers))
+
+EXPECTED OUTPUT / RESULT
+------------------------
+[10 20 30 40]
+Sum: 100
+Mean: 25.0
+Maximum: 40
+Minimum: 10
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Create a NumPy array containing 10 numbers and calculate its sum,
+average, maximum and minimum.
+
+QUICK KNOWLEDGE CHECK
+1. What is NumPy?
+2. What is an array?
+3. What does np.mean() calculate?
+
+
+================================================================================
+CHAPTER 09 / DAY 09: NumPy Operations
+================================================================================
+LEARNING GOAL: Learn how to manipulate and analyze arrays.
+
+Indexing and slicing
+Indexing accesses individual elements. Slicing extracts a portion of an array;
+arr[1:3] returns positions 1 and 2. Python indexing starts at zero.
+
+Reshaping arrays
+reshape() changes an array's dimensions while keeping its elements. The new
+shape must hold the same number of elements.
+
+Mathematical operations
+NumPy supports element-wise operations such as adding or multiplying a number
+or another array of the same shape.
+
+PRACTICAL CODE
+--------------
+import numpy as np
+
+arr = np.array([10, 20, 30, 40])
+print(arr[0])
+print(arr[1:3])
+
+values = np.array([1, 2, 3, 4, 5, 6])
+print(values.reshape(2, 3))
+
+a = np.array([5, 10, 15])
+print(a + 5)
+print(a * 2)
+
+EXPECTED OUTPUT / RESULT
+------------------------
+10
+[20 30]
+[[1 2 3]
+ [4 5 6]]
+[10 15 20]
+[10 20 30]
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Create a 3 x 3 NumPy array and calculate its sum, maximum and minimum
+values.
+
+QUICK KNOWLEDGE CHECK
+1. What is indexing?
+2. What is slicing?
+3. What does reshape() do?
+
+
+================================================================================
+CHAPTER 10 / DAY 10: Introduction to Pandas
+================================================================================
+LEARNING GOAL: Understand Pandas and work with tabular datasets.
+
+What is Pandas?
+Pandas is a Python library used for data manipulation and analysis. Its two
+important data structures are Series and DataFrame.
+
+Series and DataFrame
+A Series is a one-dimensional labelled array. A DataFrame is a two-dimensional
+table with rows and columns.
+
+Reading CSV files
+A CSV (comma-separated values) file stores a table as plain text. read_csv()
+loads it into a DataFrame and to_csv() saves one. head() displays the first
+five rows by default.
+
+PRACTICAL CODE
+--------------
+import pandas as pd
+
+data = {"Name": ["Rahul", "Priya", "Aman"], "Marks": [80, 90, 75]}
+df = pd.DataFrame(data)
+print(df)
+
+EXPECTED OUTPUT / RESULT
+------------------------
+    Name  Marks
+0  Rahul     80
+1  Priya     90
+2   Aman     75
+
+PRACTICAL CODE
+--------------
+# Save the table to a CSV file, then load it back
+df.to_csv("students.csv", index=False)
+df2 = pd.read_csv("students.csv")
+print(df2.head())
+print(df2.shape)
+
+EXPECTED OUTPUT / RESULT
+------------------------
+    Name  Marks
+0  Rahul     80
+1  Priya     90
+2   Aman     75
+(3, 2)
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Create a DataFrame containing five students and their marks. Display
+the first three records.
+
+QUICK KNOWLEDGE CHECK
+1. What is Pandas?
+2. What is a DataFrame?
+3. What is a CSV file?
+
+
+================================================================================
+CHAPTER 11 / DAY 11: Data Selection and Filtering
+================================================================================
+LEARNING GOAL: Learn to select specific information from datasets.
+
+Selecting columns
+Use df['column_name'] to select one column from a DataFrame.
+
+Filtering rows
+A condition inside square brackets selects the rows that satisfy it. Combine
+conditions with & (and) or | (or), putting each condition in parentheses.
+
+loc and iloc
+loc selects using labels; iloc selects using integer positions.
+
+Note
+The dtype shown when printing a text column (object or str) depends on your
+Pandas version.
+
+PRACTICAL CODE
+--------------
+import pandas as pd
+
+data = {"Name": ["Rahul", "Priya", "Aman"],
+        "Marks": [80, 90, 75],
+        "Age": [19, 20, 18]}
+df = pd.DataFrame(data)
+
+print(df["Name"])
+print(df[df["Marks"] > 80])
+print(df[(df["Marks"] > 75) & (df["Age"] >= 19)])
+print(df.loc[0, "Name"])
+print(df.iloc[0, 1])
+
+EXPECTED OUTPUT / RESULT
+------------------------
+0    Rahul
+1    Priya
+2     Aman
+Name: Name, dtype: str
+    Name  Marks  Age
+1  Priya     90   20
+    Name  Marks  Age
+0  Rahul     80   19
+1  Priya     90   20
+Rahul
+80
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Create a student dataset and display only students who scored more
+than 75 marks.
+
+QUICK KNOWLEDGE CHECK
+1. What is filtering?
+2. What is loc?
+3. What is iloc?
+
+
+================================================================================
+CHAPTER 12 / DAY 12: Data Cleaning
+================================================================================
+LEARNING GOAL: Understand why data cleaning is necessary before analysis.
+
+What is data cleaning?
+Data cleaning identifies and corrects incomplete, incorrect, duplicated or
+inconsistent information. Poor-quality data can lead to misleading results.
+
+Common data problems
+Missing values, duplicate records, incorrect formats, inconsistent spelling and
+unusual values.
+
+Handling missing values
+isnull() identifies missing values. dropna() removes rows with missing values.
+fillna() replaces missing values. Choose a method based on the context; do not
+automatically discard useful data.
+
+Removing duplicates
+drop_duplicates() removes duplicate rows. Remove duplicates first, then fill
+missing values, so repeated rows do not distort the average used for filling.
+
+PRACTICAL CODE
+--------------
+import pandas as pd
+
+df = pd.DataFrame({
+    "Name": ["Rahul", "Priya", "Aman", "Aman"],
+    "Marks": [80, None, 75, 75]
+})
+print(df.isnull().sum())
+print("Duplicates:", df.duplicated().sum())
+
+df = df.drop_duplicates()
+df["Marks"] = df["Marks"].fillna(df["Marks"].mean())
+print(df)
+
+EXPECTED OUTPUT / RESULT
+------------------------
+Name     0
+Marks    1
+dtype: int64
+Duplicates: 1
+    Name  Marks
+0  Rahul   80.0
+1  Priya   77.5
+2   Aman   75.0
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Create a dataset containing missing and duplicate records. Identify
+and clean those records.
+
+QUICK KNOWLEDGE CHECK
+1. What is data cleaning?
+2. What are missing values?
+3. What does drop_duplicates() do?
+
+
+================================================================================
+CHAPTER 13 / DAY 13: Introduction to Statistics
+================================================================================
+LEARNING GOAL: Understand the role of statistics in Data Science.
+
+What is Statistics?
+Statistics is the study of collecting, organizing, analyzing and interpreting
+data. It helps us understand information and make evidence-based decisions.
+
+Descriptive statistics
+Descriptive statistics summarizes and describes the characteristics of observed
+data, for example the average marks of a class.
+
+Inferential statistics
+Inferential statistics uses sample information to draw conclusions about a
+larger population, for example estimating the opinion of all students from a
+survey of 100.
+
+Population and sample
+A population is the complete group being studied. A sample is a smaller group
+selected from that population. A good sample is chosen fairly so that it
+represents the population.
+
+Practical example
+This is a concept chapter, so there is no code today. The next chapters turn
+these ideas into Python.
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Give three examples of populations and samples from everyday life.
+
+QUICK KNOWLEDGE CHECK
+1. What is Statistics?
+2. Define population.
+3. What is a sample?
+4. Differentiate between descriptive and inferential statistics.
+
+
+================================================================================
+CHAPTER 14 / DAY 14: Mean, Median and Mode
+================================================================================
+LEARNING GOAL: Understand three important measures of central tendency.
+
+Mean
+Mean is the arithmetic average: sum of all values divided by the number of
+values.
+
+Median
+Median is the middle value after arranging observations in order. With an even
+number of values, it is the average of the two middle values.
+
+Mode
+Mode is the value that appears most frequently. A dataset can have more than
+one mode; st.multimode() lists them all.
+
+Which one to use?
+The mean is pulled towards extreme values, while the median is not. For incomes
+or house prices, which contain a few very large values, the median is often
+more representative.
+
+Example
+For 10, 20, 20, 30, 40: mean = 24, median = 20 and mode = 20.
+
+PRACTICAL CODE
+--------------
+import statistics as st
+
+data = [10, 20, 20, 30, 40]
+print("Mean:", st.mean(data))
+print("Median:", st.median(data))
+print("Mode:", st.mode(data))
+
+with_outlier = [10, 20, 20, 30, 400]
+print("Mean with outlier:", st.mean(with_outlier))
+print("Median with outlier:", st.median(with_outlier))
+
+EXPECTED OUTPUT / RESULT
+------------------------
+Mean: 24
+Median: 20
+Mode: 20
+Mean with outlier: 96
+Median with outlier: 20
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Calculate the mean, median and mode of: 45, 50, 60, 60, 70, 80, 85.
+Check your answers with Python.
+
+QUICK KNOWLEDGE CHECK
+1. Define mean.
+2. What is median?
+3. What is mode?
+4. Which measure is often less affected by extreme values?
+
+
+================================================================================
+CHAPTER 15 / DAY 15: Measures of Dispersion
+================================================================================
+LEARNING GOAL: Understand how data values are spread out.
+
+What is dispersion?
+Dispersion describes how much individual data values differ from a central
+value.
+
+Range
+Range is the maximum value minus the minimum value.
+
+Variance
+Variance measures the average squared deviation from the mean. A larger
+variance indicates greater spread.
+
+Standard deviation
+Standard deviation is the square root of variance and describes how spread out
+observations are around their mean, in the same units as the data.
+
+Population or sample?
+pvariance() and pstdev() treat the data as the whole population (divide by n).
+variance() and stdev() treat it as a sample (divide by n - 1). Use the sample
+versions when your data is a sample of a larger group.
+
+PRACTICAL CODE
+--------------
+import statistics as st
+
+data = [10, 20, 30, 40, 50]
+print("Range:", max(data) - min(data))
+print("Population variance:", st.pvariance(data))
+print("Population standard deviation:", st.pstdev(data))
+print("Sample variance:", st.variance(data))
+print("Sample standard deviation:", st.stdev(data))
+
+EXPECTED OUTPUT / RESULT
+------------------------
+Range: 40
+Population variance: 200
+Population standard deviation: 14.142135623730951
+Sample variance: 250
+Sample standard deviation: 15.811388300841896
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Calculate the range and standard deviation of five numbers of your
+choice.
+
+QUICK KNOWLEDGE CHECK
+1. What is dispersion?
+2. Define range.
+3. What does variance measure?
+4. How is standard deviation calculated from variance?
+
+
+================================================================================
+CHAPTER 16 / DAY 16: Introduction to Matplotlib
+================================================================================
+LEARNING GOAL: Create basic charts and graphs using Python.
+
+What is Matplotlib?
+Matplotlib is a Python library used to create data visualizations. It
+transforms numerical information into understandable charts.
+
+Chart types
+A line chart shows change or trends, often over time. A bar chart compares
+values across categories. A scatter plot displays the relationship between two
+numerical variables. Always add a title and label both axes.
+
+PRACTICAL CODE
+--------------
+import matplotlib.pyplot as plt
+
+days = [1, 2, 3, 4, 5]
+marks = [50, 60, 65, 75, 85]
+plt.plot(days, marks)
+plt.xlabel("Days")
+plt.ylabel("Marks")
+plt.title("Student Progress")
+plt.show()
+
+subjects = ["Maths", "Physics", "Chemistry"]
+scores = [80, 75, 90]
+plt.bar(subjects, scores)
+plt.title("Subject Performance")
+plt.show()
+
+hours = [1, 2, 3, 4, 5, 6]
+exam = [40, 48, 55, 63, 72, 80]
+plt.scatter(hours, exam)
+plt.xlabel("Study hours")
+plt.ylabel("Exam marks")
+plt.title("Study Hours vs Marks")
+plt.show()
+
+EXPECTED OUTPUT / RESULT
+------------------------
+Displays three charts:
+1. Line chart: "Student Progress" (Days vs Marks)
+2. Bar chart: "Subject Performance" (Maths: 80, Physics: 75, Chemistry: 90)
+3. Scatter plot: "Study Hours vs Marks" (Study hours vs Exam marks)
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Create a bar chart showing marks obtained in five different
+subjects.
+
+QUICK KNOWLEDGE CHECK
+1. What is Matplotlib?
+2. When is a line chart useful?
+3. What does a scatter plot show?
+
+
+================================================================================
+CHAPTER 17 / DAY 17: Introduction to Seaborn
+================================================================================
+LEARNING GOAL: Understand how to create statistical visualizations.
+
+What is Seaborn?
+Seaborn is a Python visualization library built on Matplotlib. It provides
+convenient functions for creating statistical graphs.
+
+Histogram
+A histogram shows the distribution of numerical data by grouping values into
+intervals.
+
+Box plot
+A box plot visualizes the median, spread and potential outliers.
+
+Heatmap
+A heatmap uses colors to represent numerical values in a matrix.
+
+PRACTICAL CODE
+--------------
+import seaborn as sns
+import matplotlib.pyplot as plt
+import numpy as np
+
+marks = [45, 50, 55, 60, 65, 70, 75, 80]
+
+sns.histplot(marks)
+plt.title("Marks Distribution")
+plt.show()
+
+sns.boxplot(x=marks)
+plt.title("Marks Box Plot")
+plt.show()
+
+data = np.array([[1, 2], [3, 4]])
+sns.heatmap(data, annot=True)
+plt.title("Heatmap of a 2 x 2 matrix")
+plt.show()
+
+EXPECTED OUTPUT / RESULT
+------------------------
+Displays three plots:
+1. Histogram: "Marks Distribution"
+2. Box plot: "Marks Box Plot"
+3. Heatmap: "Heatmap of a 2 x 2 matrix"
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Create a histogram and box plot using a dataset containing student
+marks.
+
+QUICK KNOWLEDGE CHECK
+1. What is Seaborn?
+2. What does a histogram represent?
+3. What information can a box plot provide?
+
+
+================================================================================
+CHAPTER 18 / DAY 18: Exploratory Data Analysis (EDA)
+================================================================================
+LEARNING GOAL: Understand how to explore a dataset before building models.
+
+What is EDA?
+Exploratory Data Analysis is the process of examining and understanding a
+dataset using statistics and visualizations. It helps identify patterns,
+relationships, missing values and unusual observations.
+
+Why EDA matters
+EDA helps us understand the dataset, identify quality issues, discover
+patterns, find relationships and prepare data for further analysis.
+
+Typical EDA workflow
+Load data, inspect columns and data types, check missing values, examine
+numerical statistics, create visualizations and write observations.
+
+Correlation
+Correlation measures how strongly two numerical columns move together, from -1
+to +1. Values near +1 mean both rise together, near -1 mean one rises as the
+other falls, and near 0 mean no linear relationship. Correlation does not prove
+that one thing causes the other.
+
+PRACTICAL CODE
+--------------
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Create a small sample file (skip this if you already have students.csv)
+pd.DataFrame({
+    "Name": ["Rahul", "Priya", "Aman", "Neha", "Riya", "Kabir", "Sara", "Dev"],
+    "Attendance": [82, 95, 70, 90, 98, 65, 88, 75],
+    "Marks": [75, 88, 62, 84, 93, 55, 80, 68]
+}).to_csv("students.csv", index=False)
+
+df = pd.read_csv("students.csv")
+print(df.head())
+print(df.info())
+print(df.describe())
+
+EXPECTED OUTPUT / RESULT
+------------------------
+    Name  Attendance  Marks
+0  Rahul          82     75
+1  Priya          95     88
+2   Aman          70     62
+3   Neha          90     84
+4   Riya          98     93
+<class 'pandas.DataFrame'>
+RangeIndex: 8 entries, 0 to 7
+Data columns (total 3 columns):
+ #   Column      Non-Null Count  Dtype
+---  ------      --------------  -----
+ 0   Name        8 non-null      str
+ 1   Attendance  8 non-null      int64
+ 2   Marks       8 non-null      int64
+dtypes: int64(2), str(1)
+memory usage: 324.0 bytes
+None
+       Attendance     Marks
+count    8.000000   8.00000
+mean    82.875000  75.62500
+std     11.957514  13.16855
+min     65.000000  55.00000
+25%     73.750000  66.50000
+50%     85.000000  77.50000
+75%     91.250000  85.00000
+max     98.000000  93.00000
+
+PRACTICAL CODE (continued)
+--------------------------
+print(df.isnull().sum())
+print(df[["Attendance", "Marks"]].corr())
+
+df["Marks"].hist()
+plt.title("Student Marks Distribution")
+plt.xlabel("Marks")
+plt.ylabel("Number of Students")
+plt.show()
+
+EXPECTED OUTPUT / RESULT
+------------------------
+Name          0
+Attendance    0
+Marks         0
+dtype: int64
+            Attendance     Marks
+Attendance    1.000000  0.997626
+Marks         0.997626  1.000000
+(Also displays a histogram titled "Student Marks Distribution")
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Perform basic EDA on a student dataset and write five observations.
+
+QUICK KNOWLEDGE CHECK
+1. What is EDA?
+2. Why do we perform EDA?
+3. What does describe() do?
+4. What does a correlation close to +1 mean?
+
+
+================================================================================
+CHAPTER 19 / DAY 19: What is Machine Learning?
+================================================================================
+LEARNING GOAL: Understand the concept and working of Machine Learning.
+
+Definition
+Machine Learning is a branch of Artificial Intelligence that allows computers
+to learn patterns from data and use those patterns to make predictions or
+decisions.
+
+Applications
+Email spam detection, recommendation systems, image recognition, fraud
+detection and weather forecasting.
+
+How it works
+A typical workflow includes collecting data, preparing data, selecting an
+algorithm, training a model, testing it and evaluating performance.
+
+Important terms
+A dataset contains information; an algorithm is a learning method; a model is
+the learned system; a prediction is an output generated by the model. Training
+data is the set of examples the model learns from. Features are the input
+columns and the label (target) is the answer the model should predict.
+
+Practical example
+This is a concept chapter, so there is no code today. You will train real models
+from Day 21.
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Identify five applications of Machine Learning and explain what each
+system learns from data.
+
+QUICK KNOWLEDGE CHECK
+1. What is Machine Learning?
+2. What is a model?
+3. What is training data?
+
+
+================================================================================
+CHAPTER 20 / DAY 20: Types of Machine Learning
+================================================================================
+LEARNING GOAL: Understand the three major categories of Machine Learning.
+
+Supervised learning
+The model learns from labelled examples. Examples include predicting house
+prices and classifying emails. Common tasks are regression and classification,
+with algorithms such as Linear Regression and Decision Trees.
+
+Unsupervised learning
+The model identifies patterns in data without labelled target answers. Customer
+grouping is one example. Common tasks are clustering and dimensionality
+reduction, with algorithms such as K-Means and PCA.
+
+Reinforcement learning
+An agent learns by interacting with an environment and receiving rewards or
+penalties. Training an agent to play a game is an example.
+
+Practical example
+This is a concept chapter, so there is no code today.
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Classify these examples: email spam detection, customer grouping and
+an AI agent learning a game.
+
+QUICK KNOWLEDGE CHECK
+1. What is supervised learning?
+2. What is clustering?
+3. How does reinforcement learning work?
+
+
+================================================================================
+CHAPTER 21 / DAY 21: Introduction to Regression
+================================================================================
+LEARNING GOAL: Understand regression and how it predicts numerical values.
+
+What is regression?
+Regression is a supervised Machine Learning technique used to predict
+continuous numerical values, such as house prices, sales or temperature.
+
+Linear Regression
+Linear Regression models the relationship between an input variable and a
+numerical output using a straight line.
+
+Equation
+y = mx + c, where y is the predicted output, x is the input, m is the slope and
+c is the intercept.
+
+Interpreting a model
+A trained model learns a relationship from examples and uses it to estimate an
+output for a new input. Real-world data may not follow a perfectly
+straight-line relationship.
+
+About the example
+The data below follows y = 10x + 2 exactly, so the model recovers slope 10 and
+intercept 2. Real data is noisier.
+
+PRACTICAL CODE
+--------------
+from sklearn.linear_model import LinearRegression
+
+X = [[1], [2], [3], [4], [5]]
+y = [12, 22, 32, 42, 52]
+
+model = LinearRegression()
+model.fit(X, y)
+
+prediction = model.predict([[6]])
+print(prediction)
+print("Slope:", round(model.coef_[0], 2))
+print("Intercept:", round(model.intercept_, 2))
+
+EXPECTED OUTPUT / RESULT
+------------------------
+[62.]
+Slope: 10.0
+Intercept: 2.0
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Explain how a model could predict house prices using property size.
+
+QUICK KNOWLEDGE CHECK
+1. What is regression?
+2. What is Linear Regression?
+3. What does a model predict?
+
+
+================================================================================
+CHAPTER 22 / DAY 22: Introduction to Classification
+================================================================================
+LEARNING GOAL: Understand how Machine Learning predicts categories.
+
+What is classification?
+Classification is a supervised Machine Learning task in which a model predicts
+a category or class.
+
+Examples
+Spam or not spam, positive or negative sentiment, and approved or rejected
+applications.
+
+Classification vs regression
+Regression predicts numerical values, while classification predicts categories.
+
+Common algorithms
+Logistic Regression, Decision Tree, Random Forest, K-Nearest Neighbors and
+Support Vector Machine.
+
+PRACTICAL CODE
+--------------
+from sklearn.tree import DecisionTreeClassifier
+
+X = [[1], [2], [3], [4]]
+y = ["Low", "Low", "High", "High"]
+
+model = DecisionTreeClassifier(random_state=42)
+model.fit(X, y)
+
+prediction = model.predict([[3]])
+print(prediction)
+
+EXPECTED OUTPUT / RESULT
+------------------------
+['High']
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Write five examples of classification problems in everyday life.
+
+QUICK KNOWLEDGE CHECK
+1. What is classification?
+2. How is classification different from regression?
+3. Name two classification algorithms.
+
+
+================================================================================
+CHAPTER 23 / DAY 23: Introduction to Scikit-learn
+================================================================================
+LEARNING GOAL: Learn how to build a basic Machine Learning model.
+
+What is Scikit-learn?
+Scikit-learn is a popular Python library used for classification, regression,
+clustering, preprocessing and model evaluation.
+
+Important functions
+fit() trains a model, predict() generates predictions and score() returns a
+model-specific performance score (for regression models it is R-squared, where
+1.0 is a perfect fit).
+
+Training and testing data
+Training data is used to train the model. Testing data is used to evaluate
+performance on unseen examples. train_test_split() divides a dataset into the
+two parts; random_state makes the split repeatable. A separate test set helps
+estimate generalization.
+
+Note
+A score of exactly 1.0 happens here only because the toy data is a perfect
+line. Real datasets almost never give this.
+
+PRACTICAL CODE
+--------------
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+
+X = [[i] for i in range(1, 11)]
+y = [2 * i for i in range(1, 11)]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+print("Prediction for 11:", model.predict([[11]]))
+print("Test score:", model.score(X_test, y_test))
+
+EXPECTED OUTPUT / RESULT
+------------------------
+Prediction for 11: [22.]
+Test score: 1.0
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Explore Scikit-learn and create a basic Linear Regression model using
+your own small dataset, with a train/test split.
+
+QUICK KNOWLEDGE CHECK
+1. What is Scikit-learn?
+2. What does fit() do?
+3. Why do we split data into training and testing sets?
+
+
+================================================================================
+CHAPTER 24 / DAY 24: Model Evaluation and Overfitting
+================================================================================
+LEARNING GOAL: Understand how to evaluate Machine Learning models.
+
+Model evaluation
+Model evaluation measures how well a trained model performs. A model should
+perform well not only on training data but also on unseen data.
+
+Accuracy
+Accuracy is the proportion of correct predictions: correct predictions divided
+by total predictions. It can mislead when one class is much rarer than the
+other.
+
+Confusion matrix
+A confusion matrix summarizes classification predictions using true positives,
+true negatives, false positives and false negatives. In scikit-learn, rows are
+actual classes and columns are predicted classes.
+
+Overfitting and underfitting
+Overfitting occurs when a model learns training data too closely, including
+noise, and performs poorly on unseen data. Underfitting occurs when a model is
+too simple to capture important patterns. A big gap between training and test
+scores is a sign of overfitting.
+
+PRACTICAL CODE
+--------------
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+actual    = [1, 0, 1, 1, 0]
+predicted = [1, 0, 1, 0, 0]
+
+print("Accuracy:", accuracy_score(actual, predicted))
+print(confusion_matrix(actual, predicted))
+
+EXPECTED OUTPUT / RESULT
+------------------------
+Accuracy: 0.8
+[[2 0]
+ [1 2]]
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Explain the difference between overfitting and underfitting with one
+example each.
+
+QUICK KNOWLEDGE CHECK
+1. What is accuracy?
+2. What is a confusion matrix?
+3. Define overfitting.
+4. What is underfitting?
+
+
+================================================================================
+CHAPTER 25 / DAY 25: Finding and Understanding Datasets
+================================================================================
+LEARNING GOAL: Learn how to find, download and understand datasets.
+
+What is a dataset?
+A dataset is a collection of related information organized for analysis.
+
+Where to find datasets
+Kaggle Datasets, the UCI Machine Learning Repository, Google Dataset Search and
+government open-data portals are useful sources.
+
+Inspecting a dataset
+Check the number of rows and columns, column names, data types, missing values,
+source and documentation.
+
+Responsible dataset use
+Check the dataset's license, source, collection method and permitted use before
+reusing or publishing it.
+
+PRACTICAL CODE
+--------------
+import pandas as pd
+
+# Replace "data.csv" with the name of the file you downloaded
+df = pd.read_csv("data.csv")
+print(df.head())
+print(df.shape)
+print(df.columns)
+print(df.info())
+
+EXPECTED OUTPUT / RESULT
+------------------------
+    Name  Maths  Science
+0  Rahul     80       75
+1  Priya     90       85
+2   Aman     75       80
+(3, 3)
+Index(['Name', 'Maths', 'Science'], dtype='str')
+<class 'pandas.DataFrame'>
+RangeIndex: 3 entries, 0 to 2
+Data columns (total 3 columns):
+ #   Column   Non-Null Count  Dtype
+---  ------   --------------  -----
+ 0   Name     3 non-null      str
+ 1   Maths    3 non-null      int64
+ 2   Science  3 non-null      int64
+dtypes: int64(2), str(1)
+memory usage: 204.0 bytes
+None
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Find a beginner-friendly dataset on Kaggle and explain what
+information it contains.
+
+QUICK KNOWLEDGE CHECK
+1. What is a dataset?
+2. Name two dataset platforms.
+3. Why should we check a dataset's source?
+
+
+================================================================================
+CHAPTER 26 / DAY 26: Planning Your First Data Science Project
+================================================================================
+LEARNING GOAL: Learn how to plan a project before writing code.
+
+Why project planning matters
+A good project starts with a clear problem rather than randomly analyzing data.
+
+Project steps
+Identify the problem, define the objective, find a dataset, select tools and
+plan the analysis.
+
+Example project questions
+What is the average student score? Which subject has the highest average? Are
+attendance and marks related (use correlation from Day 18)? How are scores
+distributed?
+
+Project proposal
+A proposal should state the project title, problem statement, objectives,
+dataset source, tools and expected outcome. Keep it to one page.
+
+Practical example
+This is a planning chapter, so there is no code today.
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Write a one-page project proposal containing a title, problem
+statement, objectives, dataset source, tools and expected outcome.
+
+QUICK KNOWLEDGE CHECK
+1. Why is project planning important?
+2. What is a problem statement?
+3. Why should we define project objectives?
+
+
+================================================================================
+CHAPTER 27 / DAY 27: Project Development: Data Collection and Cleaning
+================================================================================
+LEARNING GOAL: Start building a practical Student Performance Analysis project.
+
+Project objective
+Analyze a small student dataset and calculate subject scores and student
+averages.
+
+Explore, then calculate
+Create or obtain a suitable dataset, inspect its columns and check for missing
+or duplicate records before calculating anything. Pandas can then calculate a
+row-wise average across subject columns using mean(axis=1): axis=1 means across
+the columns of each row; axis=0 would mean down each column.
+
+Interpret carefully
+A small example dataset is useful for learning code, but it is not sufficient
+to make broad claims about student performance.
+
+PRACTICAL CODE
+--------------
+import pandas as pd
+
+data = {
+    "Name": ["Rahul", "Priya", "Aman", "Neha", "Riya"],
+    "Maths": [80, 90, 75, 85, 95],
+    "Science": [75, 85, 80, 90, 88]
+}
+df = pd.DataFrame(data)
+
+print("Missing values:", df.isnull().sum().sum())
+print("Duplicates:", df.duplicated().sum())
+
+df["Average"] = df[["Maths", "Science"]].mean(axis=1)
+print(df[["Name", "Average"]])
+
+top_student = df.loc[df["Average"].idxmax()]
+print(top_student)
+
+EXPECTED OUTPUT / RESULT
+------------------------
+Missing values: 0
+Duplicates: 0
+    Name  Average
+0  Rahul     77.5
+1  Priya     87.5
+2   Aman     77.5
+3   Neha     87.5
+4   Riya     91.5
+Name       Riya
+Maths        95
+Science      88
+Average    91.5
+Name: 4, dtype: object
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Expand the dataset to include at least 10 students and three
+subjects. Check for missing and duplicate records.
+
+QUICK KNOWLEDGE CHECK
+1. What does DataFrame mean?
+2. What does axis=1 represent in the example?
+3. Why do we explore data before visualization?
+
+
+================================================================================
+CHAPTER 28 / DAY 28: Project Development: Visualization and Insights
+================================================================================
+LEARNING GOAL: Create visualizations and communicate meaningful findings.
+
+Why visualization?
+Visualizations help people understand patterns and comparisons without reading
+large amounts of numerical information.
+
+Create charts
+Use a bar chart to compare average marks by subject and another to compare
+student averages. A scatter plot can show whether two subjects are related.
+This code rebuilds the Day 27 DataFrame so it runs on its own; in your
+notebook, simply continue from your existing df.
+
+Write findings
+Identify which subject has the highest average, which student has the highest
+average, how scores differ and whether there are unusual observations. Report
+only conclusions supported by the dataset.
+
+PRACTICAL CODE
+--------------
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.DataFrame({
+    "Name": ["Rahul", "Priya", "Aman", "Neha", "Riya"],
+    "Maths": [80, 90, 75, 85, 95],
+    "Science": [75, 85, 80, 90, 88]
+})
+df["Average"] = df[["Maths", "Science"]].mean(axis=1)
+print("Maths average:", df["Maths"].mean())
+print("Science average:", df["Science"].mean())
+
+plt.bar(["Maths", "Science"], [df["Maths"].mean(), df["Science"].mean()])
+plt.title("Average Marks by Subject")
+plt.xlabel("Subjects")
+plt.ylabel("Average Marks")
+plt.show()
+
+plt.bar(df["Name"], df["Average"])
+plt.title("Student Average Performance")
+plt.xlabel("Students")
+plt.ylabel("Average Marks")
+plt.show()
+
+plt.scatter(df["Maths"], df["Science"])
+plt.title("Maths vs Science")
+plt.xlabel("Maths")
+plt.ylabel("Science")
+plt.show()
+
+EXPECTED OUTPUT / RESULT
+------------------------
+Maths average: 85.0
+Science average: 83.6
+(Also displays three charts: "Average Marks by Subject", "Student Average
+Performance", and "Maths vs Science")
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Create at least three visualizations and write five findings from
+your project.
+
+QUICK KNOWLEDGE CHECK
+1. Why are visualizations useful?
+2. What does a bar chart show?
+3. Why should findings be based on actual data?
+
+
+================================================================================
+CHAPTER 29 / DAY 29: Git and GitHub for Data Science
+================================================================================
+LEARNING GOAL: Understand how to publish and collaborate on Data Science projects.
+
+What is Git?
+Git is a version control system that tracks changes in files and helps
+developers collaborate.
+
+What is GitHub?
+GitHub is a platform for hosting Git repositories and collaborating on software
+projects.
+
+Repository and README
+A repository stores project files and version history. A README explains what a
+project does, how to use it and how others can contribute.
+
+Open-source contribution
+You can contribute by improving documentation, fixing bugs, adding features,
+reporting issues and reviewing code.
+
+Before you start
+Create an empty repository on github.com first and copy its URL. Install Git
+and set your identity once with git config. Commands are typed in a terminal,
+not in a Python cell.
+
+PRACTICAL CODE
+--------------
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+
+git init
+git add .
+git commit -m "Initial project"
+git branch -M main
+git remote add origin YOUR_REPOSITORY_URL
+git push -u origin main
+
+EXPECTED OUTPUT / RESULT
+------------------------
+The commands set your identity, initialize a repository, stage files, create a
+commit, name the branch main, connect the remote and push the project.
+Replace YOUR_REPOSITORY_URL with your repository address.
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Create a GitHub repository for your student performance project and
+upload your notebook and README.
+
+QUICK KNOWLEDGE CHECK
+1. What is Git?
+2. What is GitHub?
+3. What is a repository?
+4. Why is README important?
+
+
+================================================================================
+CHAPTER 30 / DAY 30: Project Presentation and Your Next Steps
+================================================================================
+LEARNING GOAL: Present your first Data Science project and plan further learning.
+
+Congratulations
+You have explored Data Science fundamentals, Python, NumPy, Pandas, statistics,
+visualization, Machine Learning, project development and Git/GitHub.
+
+Present your project
+Include the project title, problem statement, dataset description, tools,
+cleaning process, visualizations, findings, conclusion and limitations.
+
+What to learn next
+Continue with advanced Pandas, SQL, statistics, feature engineering, Machine
+Learning algorithms, Deep Learning, neural networks, TensorFlow, PyTorch,
+Natural Language Processing and Generative AI.
+
+Professional development
+Build a portfolio, participate in Kaggle activities, contribute to open-source
+projects and prepare for internships.
+
+YOUR DAILY ASSIGNMENT
+PRACTICE: Publish your completed project on GitHub and explain the problem,
+what you learned, challenges faced and what you would improve.
+
+QUICK KNOWLEDGE CHECK
+1. What is the difference between Data Science and Machine Learning?
+2. What are NumPy and Pandas used for?
+3. What is Exploratory Data Analysis?
+4. What is the difference between regression and classification?
+5. Why is GitHub useful?
+
+
+================================================================================
+FINAL CAPSTONE: Student Performance Data Analysis
+================================================================================
+Bring together the skills from all 30 chapters to explore a suitable student
+dataset and communicate evidence-based findings.
+
+Project objective
+Analyze a student dataset and explore how selected factors (for example
+attendance and marks) relate to academic results. Treat the dataset as a
+learning sample; avoid making broad claims from a small or unrepresentative
+dataset.
+
+Recommended tools
+Python, NumPy, Pandas, Matplotlib, Seaborn, Google Colab
+
+Project workflow
+1. Collect or download a suitable student dataset and check its license.
+2. Load the dataset using Pandas and inspect its rows, columns and data types.
+3. Identify and handle missing values and duplicate records.
+4. Calculate average marks and useful descriptive statistics.
+5. Create bar charts and other appropriate visualizations.
+6. Identify patterns (for example with correlation) and write findings
+   supported by the data.
+7. Write a conclusion and document limitations.
+8. Upload the notebook and project documentation to GitHub.
+
+Final deliverables
+Python notebook (.ipynb) • Dataset or source link • Visualizations • Project
+README • Findings and conclusion
+
+Starter README outline
+----------------------
+# Student Performance Data Analysis
+## Problem statement
+## Dataset (source and license)
+## Tools used
+## Data cleaning steps
+## Key visualizations
+## Findings
+## Limitations
+## How to run the notebook
+
+
+================================================================================
+FREE LEARNING RESOURCES
+================================================================================
+RESOURCE        | USE                       | WEBSITE
+Python Tutorial | Python fundamentals       | https://docs.python.org/3/tutorial/
+NumPy           | Numerical computing       | https://numpy.org/doc/
+Pandas          | Data manipulation         | https://pandas.pydata.org/docs/
+Matplotlib      | Data visualization        | https://matplotlib.org/stable/
+Seaborn         | Statistical visualization | https://seaborn.pydata.org/
+Scikit-learn    | Machine Learning          | https://scikit-learn.org/stable/
+Kaggle          | Datasets and practice     | https://kaggle.com/
+Google Colab    | Online Python notebooks   | https://colab.research.google.com/
+GitHub          | Open-source collaboration | https://github.com/
+
+PUBLISHING CHECKLIST
+--------------------
+Before publishing a GARUDA LEARN lesson, include its day number and title,
+learning objectives, beginner-friendly explanations, tested code examples,
+expected output, practical assignment, quiz questions, further resources,
+author and publication date. Test all code, attribute datasets, verify
+licenses, and review technical accuracy and accessibility.
+
+================================================================================
+YOU COMPLETED THE 30-DAY JOURNEY
+You started with data. You learned to understand it. Now it is time to build with it.
+GARUDA — THE OPEN SOURCE COLLECTIVE
+LEARN • BUILD • INNOVATE • CONTRIBUTE
+================================================================================
